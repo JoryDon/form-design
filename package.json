@@ -1,5 +1,5 @@
 {
-  "name": "form-design",
+  "name": "ef-design",
   "version": "1.0.0",
   "private": false,
   "description": "一个基于element plus的的可拖拽表单组件",
@@ -10,6 +10,6 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["formDesign", "vForm3"],
+  "keywords": ["ef-design", "form-design", "vue3-form-design", "formDesign"],
   "license": "ISC"
 }

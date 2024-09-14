@@ -6435,9 +6435,7 @@ const _sfc_main$38 = {
         var _a;
         ((_a = this.selectedList) == null ? void 0 : _a.length) > 0 && this.selectedList.forEach((item) => {
           var _a2, _b;
-          console.log(item);
           if ((_a2 = item.widgetList) == null ? void 0 : _a2.length) {
-            console.log("--------\u5BBE\u5229", item.widgetList[0].options.name, this.alwaysRequire, this.alwaysRequire.includes(item.widgetList[0].options.name));
             if (((_b = item.widgetList[0].options) == null ? void 0 : _b.name) && this.alwaysRequire.includes(item.widgetList[0].options.name)) {
               item.widgetList[0].options.required = true;
             }
@@ -6549,25 +6547,29 @@ const _sfc_main$38 = {
       console.log("\u5F85\u9009-panel", this.noSelectedList);
     },
     setRequired(item, index2) {
-      if (this.alwaysRequire.indexOf(item.widgetList[0].options.name) > -1) {
-        ElNotification({
-          type: "warning",
-          title: "\u63D0\u793A",
-          message: "\u5FC5\u586B\u9879\u4E0D\u53EF\u5220\u9664",
-          position: "bottom-right"
-        });
-      } else {
-        item.widgetList[0].options.required = !item.widgetList[0].options.required;
-        if (item.widgetList[0].options.required) {
-          item.widgetList[0].options.onValidate = false;
+      this.$nextTick(() => {
+        if (this.alwaysRequire.indexOf(item.widgetList[0].options.name) > -1) {
+          ElNotification({
+            type: "warning",
+            title: "\u63D0\u793A",
+            message: "\u5FC5\u586B\u9879\u4E0D\u53EF\u5220\u9664",
+            position: "bottom-right"
+          });
+        } else {
+          item.widgetList[0].options.required = !item.widgetList[0].options.required;
+          if (item.widgetList[0].options.required) {
+            item.widgetList[0].options.onValidate = false;
+          }
         }
-      }
+      });
     },
     setRemind(item) {
-      item.widgetList[0].options.onValidate = !item.widgetList[0].options.onValidate;
-      if (item.widgetList[0].options.onValidate) {
-        item.widgetList[0].options.required = false;
-      }
+      this.$nextTick(() => {
+        item.widgetList[0].options.onValidate = !item.widgetList[0].options.onValidate;
+        if (item.widgetList[0].options.onValidate) {
+          item.widgetList[0].options.required = false;
+        }
+      });
     },
     isBanned(wName) {
       return this.getBannedWidgets().indexOf(wName) > -1;
@@ -6894,7 +6896,7 @@ function _sfc_render$38(_ctx, _cache, $props, $setup, $data, $options) {
     _: 1
   });
 }
-var WidgetPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$38, [["render", _sfc_render$38], ["__scopeId", "data-v-39d7a0e8"]]);
+var WidgetPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$38, [["render", _sfc_render$38], ["__scopeId", "data-v-95bc8322"]]);
 var emitter = {
   data() {
     return {
@@ -65518,13 +65520,13 @@ function registerIcon(app) {
 if (typeof window !== "undefined") {
   let loadSvg = function() {
     var body = document.body;
-    var svgDom = document.getElementById("__svg__icons__dom__1726211813252__");
+    var svgDom = document.getElementById("__svg__icons__dom__1726284957535__");
     if (!svgDom) {
       svgDom = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svgDom.style.position = "absolute";
       svgDom.style.width = "0";
       svgDom.style.height = "0";
-      svgDom.id = "__svg__icons__dom__1726211813252__";
+      svgDom.id = "__svg__icons__dom__1726284957535__";
       svgDom.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       svgDom.setAttribute("xmlns:link", "http://www.w3.org/1999/xlink");
     }

@@ -1,6 +1,6 @@
 {
   "name": "ef-design",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "private": false,
   "description": "一个基于element plus的的可拖拽表单组件",
   "main": "dist/design.umd.js",

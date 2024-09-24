@@ -17,8 +17,7 @@ var __spreadValues = (a, b) => {
   return a;
 };
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
-import require$$0$1, { reactive, openBlock, createElementBlock, normalizeClass, createElementVNode, toDisplayString, createCommentVNode, resolveComponent, createBlock, withCtx, createVNode, createTextVNode, withKeys, Fragment, renderList, renderSlot, normalizeStyle, withModifiers, resolveDirective, withDirectives, createSlots, watch, ref, onBeforeUnmount, onMounted, onUnmounted, mergeProps, resolveDynamicComponent, vShow, defineComponent, isVNode } from "vue";
-import { ElNotification, ElMessage } from "element-plus";
+import "vue";
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
 function getDefaultExportFromCjs(x) {
   return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
@@ -5531,7 +5530,7 @@ function get(object, path) {
   });
   return result;
 }
-let locale = reactive({
+let locale = Vue.reactive({
   lang: localStorage.getItem("v_form_locale") || "zh-CN"
 });
 function createI18n(options) {
@@ -6355,12 +6354,12 @@ const _sfc_main$39 = {
 const _hoisted_1$E = ["xlink:href"];
 const _hoisted_2$q = { key: 0 };
 function _sfc_render$39(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", {
-    class: normalizeClass($options.svgClass),
+  return Vue.openBlock(), Vue.createElementBlock("svg", {
+    class: Vue.normalizeClass($options.svgClass),
     "aria-hidden": "true"
   }, [
-    createElementVNode("use", { "xlink:href": $options.iconName }, null, 8, _hoisted_1$E),
-    !!$props.title ? (openBlock(), createElementBlock("title", _hoisted_2$q, toDisplayString($props.title), 1)) : createCommentVNode("", true)
+    Vue.createElementVNode("use", { "xlink:href": $options.iconName }, null, 8, _hoisted_1$E),
+    !!$props.title ? (Vue.openBlock(), Vue.createElementBlock("title", _hoisted_2$q, Vue.toDisplayString($props.title), 1)) : Vue.createCommentVNode("", true)
   ], 2);
 }
 var SvgIcon = /* @__PURE__ */ _export_sfc$1(_sfc_main$39, [["render", _sfc_render$39], ["__scopeId", "data-v-2a03d21b"]]);
@@ -6532,7 +6531,7 @@ const _sfc_main$38 = {
     },
     drawingItemDelete(index2, list, listKey) {
       if (list[index2].options.name === "coopName" || list[index2].options.name === "salesName" || list[index2].options.name === "expectDeparture" || list[index2].options.name === "controllerName" || list[index2].options.name === "routingPersonName" || list[index2].options.name === "servicerName") {
-        ElNotification({
+        ElementPlus.ElNotification({
           type: "warning",
           title: "\u63D0\u793A",
           message: "\u5FC5\u586B\u9879\u4E0D\u53EF\u5220\u9664",
@@ -6549,7 +6548,7 @@ const _sfc_main$38 = {
     setRequired(item, index2) {
       this.$nextTick(() => {
         if (this.alwaysRequire.indexOf(item.widgetList[0].options.name) > -1) {
-          ElNotification({
+          ElementPlus.ElNotification({
             type: "warning",
             title: "\u63D0\u793A",
             message: "\u5FC5\u586B\u9879\u4E0D\u53EF\u5220\u9664",
@@ -6685,28 +6684,28 @@ const _hoisted_11$2 = {
 };
 const _hoisted_12$1 = ["onClick"];
 function _sfc_render$38(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_draggable = resolveComponent("draggable");
-  const _component_el_collapse_item = resolveComponent("el-collapse-item");
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_collapse = resolveComponent("el-collapse");
-  const _component_el_scrollbar = resolveComponent("el-scrollbar");
-  return openBlock(), createBlock(_component_el_scrollbar, { class: "side-scroll-bar" }, {
-    default: withCtx(() => [
-      createElementVNode("div", _hoisted_1$D, [
-        createVNode(_component_el_collapse, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_el_collapse_item = Vue.resolveComponent("el-collapse-item");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_collapse = Vue.resolveComponent("el-collapse");
+  const _component_el_scrollbar = Vue.resolveComponent("el-scrollbar");
+  return Vue.openBlock(), Vue.createBlock(_component_el_scrollbar, { class: "side-scroll-bar" }, {
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", _hoisted_1$D, [
+        Vue.createVNode(_component_el_collapse, {
           modelValue: $data.activeNames,
           "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $data.activeNames = $event),
           class: "widget-collapse"
         }, {
-          default: withCtx(() => [
-            createVNode(_component_el_collapse_item, {
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_el_collapse_item, {
               name: "1",
               title: _ctx.i18nt("designer.containerTitle")
             }, {
-              default: withCtx(() => [
-                createVNode(_component_draggable, {
+              default: Vue.withCtx(() => [
+                Vue.createVNode(_component_draggable, {
                   tag: "ul",
                   list: $data.containers,
                   "item-key": "id",
@@ -6717,18 +6716,18 @@ function _sfc_render$38(_ctx, _cache, $props, $setup, $data, $options) {
                   move: $options.checkContainerMove,
                   onEnd: $options.onContainerDragEnd
                 }, {
-                  item: withCtx(({ element: ctn }) => [
-                    createElementVNode("li", {
+                  item: Vue.withCtx(({ element: ctn }) => [
+                    Vue.createElementVNode("li", {
                       class: "container-widget-item",
                       title: ctn.displayName,
                       onDblclick: ($event) => $options.addContainerByDbClick(ctn)
                     }, [
-                      createElementVNode("span", null, [
-                        createVNode(_component_svg_icon, {
+                      Vue.createElementVNode("span", null, [
+                        Vue.createVNode(_component_svg_icon, {
                           "icon-class": ctn.icon,
                           "class-name": "color-svg-icon"
                         }, null, 8, ["icon-class"]),
-                        createTextVNode(toDisplayString(ctn.options.label), 1)
+                        Vue.createTextVNode(Vue.toDisplayString(ctn.options.label), 1)
                       ])
                     ], 40, _hoisted_2$p)
                   ]),
@@ -6737,24 +6736,24 @@ function _sfc_render$38(_ctx, _cache, $props, $setup, $data, $options) {
               ]),
               _: 1
             }, 8, ["title"]),
-            createVNode(_component_el_collapse_item, {
+            Vue.createVNode(_component_el_collapse_item, {
               name: "2",
               title: "\u5F85\u9009\u9879",
               class: "search-item"
             }, {
-              default: withCtx(() => [
-                createElementVNode("div", _hoisted_3$l, [
-                  createVNode(_component_el_input, {
+              default: Vue.withCtx(() => [
+                Vue.createElementVNode("div", _hoisted_3$l, [
+                  Vue.createVNode(_component_el_input, {
                     placeholder: "\u641C\u7D22\u5173\u952E\u5B57",
                     modelValue: $data.position1,
                     "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.position1 = $event),
                     class: "input-with-select",
                     onBlur: _cache[1] || (_cache[1] = ($event) => $options.scrollToView(1)),
-                    onKeyup: _cache[2] || (_cache[2] = withKeys(($event) => $options.scrollToView(1), ["enter", "native"]))
+                    onKeyup: _cache[2] || (_cache[2] = Vue.withKeys(($event) => $options.scrollToView(1), ["enter", "native"]))
                   }, null, 8, ["modelValue"])
                 ]),
-                createElementVNode("div", _hoisted_4$e, [
-                  createVNode(_component_draggable, {
+                Vue.createElementVNode("div", _hoisted_4$e, [
+                  Vue.createVNode(_component_draggable, {
                     tag: "ul",
                     list: $props.noSelectedList,
                     "item-key": "id",
@@ -6764,21 +6763,21 @@ function _sfc_render$38(_ctx, _cache, $props, $setup, $data, $options) {
                     "ghost-class": "ghost",
                     sort: false
                   }, {
-                    item: withCtx(({ element: fld, index: index2 }) => {
+                    item: Vue.withCtx(({ element: fld, index: index2 }) => {
                       var _a, _b, _c;
                       return [
-                        createElementVNode("li", {
+                        Vue.createElementVNode("li", {
                           class: "field-widget-item",
                           title: (_a = fld.options) == null ? void 0 : _a.label,
                           onDblclick: ($event) => $options.addFieldByDbClick(fld),
                           id: ((_b = fld.options) == null ? void 0 : _b.name) || "divider"
                         }, [
-                          createElementVNode("span", null, [
-                            createVNode(_component_svg_icon, {
+                          Vue.createElementVNode("span", null, [
+                            Vue.createVNode(_component_svg_icon, {
                               "icon-class": fld.icon,
                               "class-name": "color-svg-icon"
                             }, null, 8, ["icon-class"]),
-                            createTextVNode(toDisplayString((_c = fld.options) == null ? void 0 : _c.label), 1)
+                            Vue.createTextVNode(Vue.toDisplayString((_c = fld.options) == null ? void 0 : _c.label), 1)
                           ])
                         ], 40, _hoisted_5$c)
                       ];
@@ -6789,98 +6788,98 @@ function _sfc_render$38(_ctx, _cache, $props, $setup, $data, $options) {
               ]),
               _: 1
             }),
-            createVNode(_component_el_collapse_item, {
+            Vue.createVNode(_component_el_collapse_item, {
               class: "search-item",
               name: "3",
               title: "\u5DF2\u9009\u9879"
             }, {
-              default: withCtx(() => [
-                createElementVNode("div", _hoisted_6$b, [
-                  createVNode(_component_el_input, {
+              default: Vue.withCtx(() => [
+                Vue.createElementVNode("div", _hoisted_6$b, [
+                  Vue.createVNode(_component_el_input, {
                     placeholder: "\u641C\u7D22\u5173\u952E\u5B57",
                     modelValue: $data.position2,
                     "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $data.position2 = $event),
                     class: "input-with-select",
                     onBlur: _cache[4] || (_cache[4] = ($event) => $options.scrollToView(2)),
-                    onKeyup: _cache[5] || (_cache[5] = withKeys(($event) => $options.scrollToView(2), ["enter", "native"]))
+                    onKeyup: _cache[5] || (_cache[5] = Vue.withKeys(($event) => $options.scrollToView(2), ["enter", "native"]))
                   }, null, 8, ["modelValue"])
                 ]),
-                createElementVNode("div", _hoisted_7$8, [
-                  createElementVNode("ul", null, [
-                    (openBlock(true), createElementBlock(Fragment, null, renderList($props.selectedList, (item, index2) => {
+                Vue.createElementVNode("div", _hoisted_7$8, [
+                  Vue.createElementVNode("ul", null, [
+                    (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.selectedList, (item, index2) => {
                       var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
-                      return openBlock(), createElementBlock("p", {
+                      return Vue.openBlock(), Vue.createElementBlock("p", {
                         key: index2,
                         class: "selected-p",
                         id: (_b = (_a = item.widgetList[0]) == null ? void 0 : _a.options) == null ? void 0 : _b.name
                       }, [
-                        item.widgetList.length > 0 ? (openBlock(), createElementBlock("li", _hoisted_9$3, [
-                          createElementVNode("span", null, [
-                            $data.alwaysRequire.indexOf((_d = (_c = item.widgetList[0]) == null ? void 0 : _c.options) == null ? void 0 : _d.name) == -1 ? (openBlock(), createElementBlock("img", {
+                        item.widgetList.length > 0 ? (Vue.openBlock(), Vue.createElementBlock("li", _hoisted_9$3, [
+                          Vue.createElementVNode("span", null, [
+                            $data.alwaysRequire.indexOf((_d = (_c = item.widgetList[0]) == null ? void 0 : _c.options) == null ? void 0 : _d.name) == -1 ? (Vue.openBlock(), Vue.createElementBlock("img", {
                               key: 0,
                               class: "del-img",
                               src: _imports_0,
                               onClick: ($event) => $options.drawingItemDelete(index2, $props.selectedList, "formDataNoselected")
-                            }, null, 8, _hoisted_10$2)) : (openBlock(), createElementBlock("span", _hoisted_11$2)),
-                            createTextVNode(" " + toDisplayString((_f = (_e = item.widgetList[0]) == null ? void 0 : _e.options) == null ? void 0 : _f.label), 1)
+                            }, null, 8, _hoisted_10$2)) : (Vue.openBlock(), Vue.createElementBlock("span", _hoisted_11$2)),
+                            Vue.createTextVNode(" " + Vue.toDisplayString((_f = (_e = item.widgetList[0]) == null ? void 0 : _e.options) == null ? void 0 : _f.label), 1)
                           ]),
-                          createElementVNode("span", null, [
-                            ((_h = (_g = item.widgetList[0]) == null ? void 0 : _g.options) == null ? void 0 : _h.label) ? (openBlock(), createBlock(_component_el_button, {
+                          Vue.createElementVNode("span", null, [
+                            ((_h = (_g = item.widgetList[0]) == null ? void 0 : _g.options) == null ? void 0 : _h.label) ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
                               key: 0,
                               disabled: $data.alwaysRequire.indexOf((_j = (_i = item.widgetList[0]) == null ? void 0 : _i.options) == null ? void 0 : _j.name) > -1,
-                              class: normalizeClass({
+                              class: Vue.normalizeClass({
                                 "s-required": true,
                                 "s-required-active": (_l = (_k = item.widgetList[0]) == null ? void 0 : _k.options) == null ? void 0 : _l.required
                               }),
                               onClick: ($event) => $options.setRequired(item, index2)
                             }, {
-                              default: withCtx(() => _cache[7] || (_cache[7] = [
-                                createTextVNode(" \u5FC5\u586B ")
+                              default: Vue.withCtx(() => _cache[7] || (_cache[7] = [
+                                Vue.createTextVNode(" \u5FC5\u586B ")
                               ])),
                               _: 2
-                            }, 1032, ["disabled", "class", "onClick"])) : createCommentVNode("", true),
-                            createVNode(_component_el_button, {
+                            }, 1032, ["disabled", "class", "onClick"])) : Vue.createCommentVNode("", true),
+                            Vue.createVNode(_component_el_button, {
                               disabled: $data.alwaysRequire.indexOf((_n = (_m = item.widgetList[0]) == null ? void 0 : _m.options) == null ? void 0 : _n.name) > -1,
-                              class: normalizeClass({
+                              class: Vue.normalizeClass({
                                 "s-required": true,
                                 "s-remind-active": (_p = (_o = item.widgetList[0]) == null ? void 0 : _o.options) == null ? void 0 : _p.onValidate
                               }),
                               onClick: ($event) => $options.setRemind(item, index2)
                             }, {
-                              default: withCtx(() => _cache[8] || (_cache[8] = [
-                                createTextVNode(" \u63D0\u9192 ")
+                              default: Vue.withCtx(() => _cache[8] || (_cache[8] = [
+                                Vue.createTextVNode(" \u63D0\u9192 ")
                               ])),
                               _: 2
                             }, 1032, ["disabled", "class", "onClick"])
                           ])
-                        ])) : createCommentVNode("", true),
-                        !item.widgetList.length > 1 ? (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList((_q = item.options) == null ? void 0 : _q.children, (item1, index1) => {
-                          return openBlock(), createElementBlock("li", { key: index1 }, [
-                            createElementVNode("span", null, [
-                              createElementVNode("img", {
+                        ])) : Vue.createCommentVNode("", true),
+                        !item.widgetList.length > 1 ? (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 1 }, Vue.renderList((_q = item.options) == null ? void 0 : _q.children, (item1, index1) => {
+                          return Vue.openBlock(), Vue.createElementBlock("li", { key: index1 }, [
+                            Vue.createElementVNode("span", null, [
+                              Vue.createElementVNode("img", {
                                 class: "del-img",
                                 src: _imports_0,
                                 onClick: ($event) => $options.drawingItemDelete(index1, item.options.children, "children")
                               }, null, 8, _hoisted_12$1),
-                              createTextVNode(" " + toDisplayString(item1.options.label), 1)
+                              Vue.createTextVNode(" " + Vue.toDisplayString(item1.options.label), 1)
                             ]),
-                            createElementVNode("span", null, [
-                              createVNode(_component_el_button, {
+                            Vue.createElementVNode("span", null, [
+                              Vue.createVNode(_component_el_button, {
                                 disabled: "",
-                                class: normalizeClass({
+                                class: Vue.normalizeClass({
                                   "s-required": true,
                                   "s-required-active": item.options.required
                                 }),
                                 onClick: ($event) => $options.setRequired(item1, index1)
                               }, {
-                                default: withCtx(() => _cache[9] || (_cache[9] = [
-                                  createTextVNode(" \u5FC5\u586B ")
+                                default: Vue.withCtx(() => _cache[9] || (_cache[9] = [
+                                  Vue.createTextVNode(" \u5FC5\u586B ")
                                 ])),
                                 _: 2
                               }, 1032, ["class", "onClick"])
                             ])
                           ]);
-                        }), 128)) : createCommentVNode("", true)
+                        }), 128)) : Vue.createCommentVNode("", true)
                       ], 8, _hoisted_8$5);
                     }), 128))
                   ])
@@ -6981,10 +6980,10 @@ const _sfc_main$37 = {
   }
 };
 function _sfc_render$37(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", {
-    class: normalizeClass(["container-wrapper", [$options.customClass]])
+  return Vue.openBlock(), Vue.createElementBlock("div", {
+    class: Vue.normalizeClass(["container-wrapper", [$options.customClass]])
   }, [
-    renderSlot(_ctx.$slots, "default")
+    Vue.renderSlot(_ctx.$slots, "default")
   ], 2);
 }
 var ContainerItemWrapper = /* @__PURE__ */ _export_sfc$1(_sfc_main$37, [["render", _sfc_render$37]]);
@@ -7119,60 +7118,60 @@ const _hoisted_6$a = {
 const _hoisted_7$7 = ["title"];
 const _hoisted_8$4 = { key: 0 };
 function _sfc_render$36(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  return openBlock(), createElementBlock("div", {
-    class: normalizeClass(["field-wrapper", { "design-time-bottom-margin": !!this.designer }]),
-    style: normalizeStyle({ display: $props.displayStyle })
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  return Vue.openBlock(), Vue.createElementBlock("div", {
+    class: Vue.normalizeClass(["field-wrapper", { "design-time-bottom-margin": !!this.designer }]),
+    style: Vue.normalizeStyle({ display: $props.displayStyle })
   }, [
-    !$props.field.options.hidden || $props.designState === true ? (openBlock(), createElementBlock("div", {
+    !$props.field.options.hidden || $props.designState === true ? (Vue.openBlock(), Vue.createElementBlock("div", {
       key: 0,
-      class: normalizeClass(["static-content-item", [$options.selected ? "selected" : "", $options.customClass]]),
-      style: normalizeStyle({ display: $props.displayStyle }),
-      onClick: _cache[0] || (_cache[0] = withModifiers(($event) => $options.selectField($props.field), ["stop"]))
+      class: Vue.normalizeClass(["static-content-item", [$options.selected ? "selected" : "", $options.customClass]]),
+      style: Vue.normalizeStyle({ display: $props.displayStyle }),
+      onClick: _cache[0] || (_cache[0] = Vue.withModifiers(($event) => $options.selectField($props.field), ["stop"]))
     }, [
-      renderSlot(_ctx.$slots, "default", {}, void 0, true)
-    ], 6)) : createCommentVNode("", true),
-    !!this.designer ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-      $props.designer.selectedId === $props.field.id ? (openBlock(), createElementBlock("div", _hoisted_1$C, [
-        createElementVNode("i", {
+      Vue.renderSlot(_ctx.$slots, "default", {}, void 0, true)
+    ], 6)) : Vue.createCommentVNode("", true),
+    !!this.designer ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+      $props.designer.selectedId === $props.field.id ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$C, [
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.selectParentWidget"),
-          onClick: _cache[1] || (_cache[1] = withModifiers(($event) => $options.selectParentWidget($props.field), ["stop"]))
+          onClick: _cache[1] || (_cache[1] = Vue.withModifiers(($event) => $options.selectParentWidget($props.field), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-back" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-back" })
         ], 8, _hoisted_2$o),
-        !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+        !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
           key: 0,
           title: _ctx.i18nt("designer.hint.moveUpWidget"),
-          onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $options.moveUpWidget($props.field), ["stop"]))
+          onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => $options.moveUpWidget($props.field), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-move-up" })
-        ], 8, _hoisted_3$k)) : createCommentVNode("", true),
-        !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-move-up" })
+        ], 8, _hoisted_3$k)) : Vue.createCommentVNode("", true),
+        !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
           key: 1,
           title: _ctx.i18nt("designer.hint.moveDownWidget"),
-          onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $options.moveDownWidget($props.field), ["stop"]))
+          onClick: _cache[3] || (_cache[3] = Vue.withModifiers(($event) => $options.moveDownWidget($props.field), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-move-down" })
-        ], 8, _hoisted_4$d)) : createCommentVNode("", true),
-        createElementVNode("i", {
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-move-down" })
+        ], 8, _hoisted_4$d)) : Vue.createCommentVNode("", true),
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.remove"),
-          onClick: _cache[4] || (_cache[4] = withModifiers((...args) => $options.removeFieldWidget && $options.removeFieldWidget(...args), ["stop"]))
+          onClick: _cache[4] || (_cache[4] = Vue.withModifiers((...args) => $options.removeFieldWidget && $options.removeFieldWidget(...args), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
         ], 8, _hoisted_5$b)
-      ])) : createCommentVNode("", true),
-      $props.designer.selectedId === $props.field.id ? (openBlock(), createElementBlock("div", _hoisted_6$a, [
-        createElementVNode("i", {
+      ])) : Vue.createCommentVNode("", true),
+      $props.designer.selectedId === $props.field.id ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_6$a, [
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.dragHandler")
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-drag-move" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-drag-move" })
         ], 8, _hoisted_7$7),
-        createElementVNode("i", null, toDisplayString(_ctx.i18n2t(`designer.widgetLabel.${$props.field.type}`, `extension.widgetLabel.${$props.field.type}`)), 1),
-        $props.field.options.hidden === true ? (openBlock(), createElementBlock("i", _hoisted_8$4, [
-          createVNode(_component_svg_icon, { "icon-class": "el-hide" })
-        ])) : createCommentVNode("", true)
-      ])) : createCommentVNode("", true)
-    ], 64)) : createCommentVNode("", true)
+        Vue.createElementVNode("i", null, Vue.toDisplayString(_ctx.i18n2t(`designer.widgetLabel.${$props.field.type}`, `extension.widgetLabel.${$props.field.type}`)), 1),
+        $props.field.options.hidden === true ? (Vue.openBlock(), Vue.createElementBlock("i", _hoisted_8$4, [
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-hide" })
+        ])) : Vue.createCommentVNode("", true)
+      ])) : Vue.createCommentVNode("", true)
+    ], 64)) : Vue.createCommentVNode("", true)
   ], 6);
 }
 var StaticContentWrapper = /* @__PURE__ */ _export_sfc$1(_sfc_main$36, [["render", _sfc_render$36], ["__scopeId", "data-v-40b65808"]]);
@@ -7781,9 +7780,9 @@ const _sfc_main$35 = {
   methods: {}
 };
 function _sfc_render$35(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_static_content_wrapper = resolveComponent("static-content-wrapper");
-  return openBlock(), createBlock(_component_static_content_wrapper, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_static_content_wrapper = Vue.resolveComponent("static-content-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_static_content_wrapper, {
     designer: $props.designer,
     field: $props.field,
     "design-state": $props.designState,
@@ -7795,8 +7794,8 @@ function _sfc_render$35(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         ref: "fieldEditor",
         type: $props.field.options.type,
         size: _ctx.widgetSize,
@@ -7807,8 +7806,8 @@ function _sfc_render$35(_ctx, _cache, $props, $setup, $data, $options) {
         disabled: $props.field.options.disabled,
         onClick: _ctx.handleButtonWidgetClick
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString($props.field.options.label), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString($props.field.options.label), 1)
         ]),
         _: 1
       }, 8, ["type", "size", "plain", "round", "circle", "icon", "disabled", "onClick"])
@@ -7977,113 +7976,113 @@ const _hoisted_7$6 = {
 const _hoisted_8$3 = ["title"];
 const _hoisted_9$2 = { key: 0 };
 function _sfc_render$34(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_tooltip = resolveComponent("el-tooltip");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createElementBlock("div", {
-    class: normalizeClass(["field-wrapper", { "design-time-bottom-margin": !!this.designer, "field-required": $props.field.options.label === "\u822A\u73ED\u65E5\u671F" }])
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_tooltip = Vue.resolveComponent("el-tooltip");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createElementBlock("div", {
+    class: Vue.normalizeClass(["field-wrapper", { "design-time-bottom-margin": !!this.designer, "field-required": $props.field.options.label === "\u822A\u73ED\u65E5\u671F" }])
   }, [
-    !!$props.field.formItemFlag && (!$props.field.options.hidden || $props.designState === true) ? (openBlock(), createBlock(_component_el_form_item, {
+    !!$props.field.formItemFlag && (!$props.field.options.hidden || $props.designState === true) ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
       key: 0,
       label: "",
       "label-width": "0px",
       title: $props.field.options.labelTooltip,
       rules: $props.rules,
       prop: $options.getPropName(),
-      class: normalizeClass([$options.selected ? "selected" : "", $options.labelAlign, $options.customClass, $props.field.options.required ? "required" : ""]),
-      onClick: _cache[0] || (_cache[0] = withModifiers(($event) => $options.selectField($props.field), ["stop"]))
+      class: Vue.normalizeClass([$options.selected ? "selected" : "", $options.labelAlign, $options.customClass, $props.field.options.required ? "required" : ""]),
+      onClick: _cache[0] || (_cache[0] = Vue.withModifiers(($event) => $options.selectField($props.field), ["stop"]))
     }, {
-      label: withCtx(() => [
-        !!$props.field.options.labelIconClass ? (openBlock(), createElementBlock("span", _hoisted_1$B, [
-          $props.field.options.labelIconPosition === "front" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-            !!$props.field.options.labelTooltip ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-              createVNode(_component_el_tooltip, {
+      label: Vue.withCtx(() => [
+        !!$props.field.options.labelIconClass ? (Vue.openBlock(), Vue.createElementBlock("span", _hoisted_1$B, [
+          $props.field.options.labelIconPosition === "front" ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 0 }, [
+            !!$props.field.options.labelTooltip ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 0 }, [
+              Vue.createVNode(_component_el_tooltip, {
                 content: $props.field.options.labelTooltip,
                 effect: "light"
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_svg_icon, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_svg_icon, {
                     "icon-class": $props.field.options.labelIconClass
                   }, null, 8, ["icon-class"])
                 ]),
                 _: 1
               }, 8, ["content"]),
-              createTextVNode(toDisplayString($options.label), 1)
-            ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-              createVNode(_component_svg_icon, {
+              Vue.createTextVNode(Vue.toDisplayString($options.label), 1)
+            ], 64)) : (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+              Vue.createVNode(_component_svg_icon, {
                 "icon-class": $props.field.options.labelIconClass
               }, null, 8, ["icon-class"]),
-              createTextVNode(toDisplayString($options.label), 1)
+              Vue.createTextVNode(Vue.toDisplayString($options.label), 1)
             ], 64))
-          ], 64)) : $props.field.options.labelIconPosition === "rear" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-            !!$props.field.options.labelTooltip ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-              createTextVNode(toDisplayString($options.label), 1),
-              createVNode(_component_el_tooltip, {
+          ], 64)) : $props.field.options.labelIconPosition === "rear" ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+            !!$props.field.options.labelTooltip ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 0 }, [
+              Vue.createTextVNode(Vue.toDisplayString($options.label), 1),
+              Vue.createVNode(_component_el_tooltip, {
                 content: $props.field.options.labelTooltip,
                 effect: "light"
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_svg_icon, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_svg_icon, {
                     "icon-class": $props.field.options.labelIconClass
                   }, null, 8, ["icon-class"])
                 ]),
                 _: 1
               }, 8, ["content"])
-            ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-              createTextVNode(toDisplayString($options.label), 1),
-              createVNode(_component_svg_icon, {
+            ], 64)) : (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+              Vue.createTextVNode(Vue.toDisplayString($options.label), 1),
+              Vue.createVNode(_component_svg_icon, {
                 "icon-class": $props.field.options.labelIconClass
               }, null, 8, ["icon-class"])
             ], 64))
-          ], 64)) : createCommentVNode("", true)
-        ])) : createCommentVNode("", true)
+          ], 64)) : Vue.createCommentVNode("", true)
+        ])) : Vue.createCommentVNode("", true)
       ]),
-      default: withCtx(() => [
-        renderSlot(_ctx.$slots, "default", {}, void 0, true)
+      default: Vue.withCtx(() => [
+        Vue.renderSlot(_ctx.$slots, "default", {}, void 0, true)
       ]),
       _: 3
-    }, 8, ["title", "rules", "prop", "class"])) : createCommentVNode("", true),
-    !!this.designer ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-      $props.designer.selectedId === $props.field.id ? (openBlock(), createElementBlock("div", _hoisted_2$n, [
-        createElementVNode("i", {
+    }, 8, ["title", "rules", "prop", "class"])) : Vue.createCommentVNode("", true),
+    !!this.designer ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+      $props.designer.selectedId === $props.field.id ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_2$n, [
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.selectParentWidget"),
-          onClick: _cache[1] || (_cache[1] = withModifiers(($event) => $options.selectParentWidget($props.field), ["stop"]))
+          onClick: _cache[1] || (_cache[1] = Vue.withModifiers(($event) => $options.selectParentWidget($props.field), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-back" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-back" })
         ], 8, _hoisted_3$j),
-        !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+        !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
           key: 0,
           title: _ctx.i18nt("designer.hint.moveUpWidget"),
-          onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $options.moveUpWidget($props.field), ["stop"]))
+          onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => $options.moveUpWidget($props.field), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-move-up" })
-        ], 8, _hoisted_4$c)) : createCommentVNode("", true),
-        !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-move-up" })
+        ], 8, _hoisted_4$c)) : Vue.createCommentVNode("", true),
+        !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
           key: 1,
           title: _ctx.i18nt("designer.hint.moveDownWidget"),
-          onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $options.moveDownWidget($props.field), ["stop"]))
+          onClick: _cache[3] || (_cache[3] = Vue.withModifiers(($event) => $options.moveDownWidget($props.field), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-move-down" })
-        ], 8, _hoisted_5$a)) : createCommentVNode("", true),
-        createElementVNode("i", {
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-move-down" })
+        ], 8, _hoisted_5$a)) : Vue.createCommentVNode("", true),
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.remove"),
-          onClick: _cache[4] || (_cache[4] = withModifiers((...args) => $options.removeFieldWidget && $options.removeFieldWidget(...args), ["stop"]))
+          onClick: _cache[4] || (_cache[4] = Vue.withModifiers((...args) => $options.removeFieldWidget && $options.removeFieldWidget(...args), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
         ], 8, _hoisted_6$9)
-      ])) : createCommentVNode("", true),
-      $props.designer.selectedId === $props.field.id ? (openBlock(), createElementBlock("div", _hoisted_7$6, [
-        createElementVNode("i", {
+      ])) : Vue.createCommentVNode("", true),
+      $props.designer.selectedId === $props.field.id ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_7$6, [
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.dragHandler")
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-drag-move" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-drag-move" })
         ], 8, _hoisted_8$3),
-        createElementVNode("i", null, toDisplayString(_ctx.i18n2t(`designer.widgetLabel.${$props.field.type}`, `extension.widgetLabel.${$props.field.type}`)), 1),
-        $props.field.options.hidden === true ? (openBlock(), createElementBlock("i", _hoisted_9$2, [
-          createVNode(_component_svg_icon, { "icon-class": "el-hide" })
-        ])) : createCommentVNode("", true)
-      ])) : createCommentVNode("", true)
-    ], 64)) : createCommentVNode("", true)
+        Vue.createElementVNode("i", null, Vue.toDisplayString(_ctx.i18n2t(`designer.widgetLabel.${$props.field.type}`, `extension.widgetLabel.${$props.field.type}`)), 1),
+        $props.field.options.hidden === true ? (Vue.openBlock(), Vue.createElementBlock("i", _hoisted_9$2, [
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-hide" })
+        ])) : Vue.createCommentVNode("", true)
+      ])) : Vue.createCommentVNode("", true)
+    ], 64)) : Vue.createCommentVNode("", true)
   ], 2);
 }
 var FormItemWrapper = /* @__PURE__ */ _export_sfc$1(_sfc_main$34, [["render", _sfc_render$34], ["__scopeId", "data-v-af0ccf40"]]);
@@ -8154,9 +8153,9 @@ const _sfc_main$33 = {
 };
 const _hoisted_1$A = { class: "full-width-input" };
 function _sfc_render$33(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_cascader = resolveComponent("el-cascader");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_cascader = Vue.resolveComponent("el-cascader");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -8168,9 +8167,9 @@ function _sfc_render$33(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", _hoisted_1$A, [
-        createVNode(_component_el_cascader, {
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", _hoisted_1$A, [
+        Vue.createVNode(_component_el_cascader, {
           ref: "fieldEditor",
           options: $props.field.options.optionItems,
           modelValue: $data.fieldModel,
@@ -8254,11 +8253,11 @@ const _sfc_main$32 = {
   methods: {}
 };
 function _sfc_render$32(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_checkbox_button = resolveComponent("el-checkbox-button");
-  const _component_el_checkbox = resolveComponent("el-checkbox");
-  const _component_el_checkbox_group = resolveComponent("el-checkbox-group");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_checkbox_button = Vue.resolveComponent("el-checkbox-button");
+  const _component_el_checkbox = Vue.resolveComponent("el-checkbox");
+  const _component_el_checkbox_group = Vue.resolveComponent("el-checkbox-group");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -8270,8 +8269,8 @@ function _sfc_render$32(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_checkbox_group, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_checkbox_group, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -8279,30 +8278,30 @@ function _sfc_render$32(_ctx, _cache, $props, $setup, $data, $options) {
         size: _ctx.widgetSize,
         onChange: _ctx.handleChangeEvent
       }, {
-        default: withCtx(() => [
-          !!$props.field.options.buttonStyle ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList($props.field.options.optionItems, (item, index2) => {
-            return openBlock(), createBlock(_component_el_checkbox_button, {
+        default: Vue.withCtx(() => [
+          !!$props.field.options.buttonStyle ? (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 0 }, Vue.renderList($props.field.options.optionItems, (item, index2) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_checkbox_button, {
               key: index2,
               label: item.value,
               disabled: item.disabled,
               border: $props.field.options.border,
-              style: normalizeStyle({ display: $props.field.options.displayStyle })
+              style: Vue.normalizeStyle({ display: $props.field.options.displayStyle })
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(item.label), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(item.label), 1)
               ]),
               _: 2
             }, 1032, ["label", "disabled", "border", "style"]);
-          }), 128)) : (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList($props.field.options.optionItems, (item, index2) => {
-            return openBlock(), createBlock(_component_el_checkbox, {
+          }), 128)) : (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 1 }, Vue.renderList($props.field.options.optionItems, (item, index2) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_checkbox, {
               key: index2,
               label: item.value,
               disabled: item.disabled,
               border: $props.field.options.border,
-              style: normalizeStyle({ display: $props.field.options.displayStyle })
+              style: Vue.normalizeStyle({ display: $props.field.options.displayStyle })
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(item.label), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(item.label), 1)
               ]),
               _: 2
             }, 1032, ["label", "disabled", "border", "style"]);
@@ -8376,9 +8375,9 @@ const _sfc_main$31 = {
   methods: {}
 };
 function _sfc_render$31(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_color_picker = resolveComponent("el-color-picker");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_color_picker = Vue.resolveComponent("el-color-picker");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -8390,8 +8389,8 @@ function _sfc_render$31(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_color_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_color_picker, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -8465,9 +8464,9 @@ const _sfc_main$30 = {
   methods: {}
 };
 function _sfc_render$30(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_date_picker = resolveComponent("el-date-picker");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_date_picker = Vue.resolveComponent("el-date-picker");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -8479,11 +8478,11 @@ function _sfc_render$30(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", {
-        class: normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""])
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", {
+        class: Vue.normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""])
       }, [
-        createVNode(_component_el_date_picker, {
+        Vue.createVNode(_component_el_date_picker, {
           ref: "fieldEditor",
           type: $props.field.options.type,
           modelValue: $data.fieldModel,
@@ -8568,9 +8567,9 @@ const _sfc_main$2$ = {
   methods: {}
 };
 function _sfc_render$2$(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_date_picker = resolveComponent("el-date-picker");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_date_picker = Vue.resolveComponent("el-date-picker");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -8582,13 +8581,13 @@ function _sfc_render$2$(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_date_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_date_picker, {
         ref: "fieldEditor",
         type: $props.field.options.type,
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
-        class: normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""]),
+        class: Vue.normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""]),
         readonly: $props.field.options.readonly,
         disabled: $props.field.options.disabled,
         size: _ctx.widgetSize,
@@ -8658,9 +8657,9 @@ const _sfc_main$2_ = {
   methods: {}
 };
 function _sfc_render$2_(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_static_content_wrapper = resolveComponent("static-content-wrapper");
-  return openBlock(), createBlock(_component_static_content_wrapper, {
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_static_content_wrapper = Vue.resolveComponent("static-content-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_static_content_wrapper, {
     designer: $props.designer,
     field: $props.field,
     "design-state": $props.designState,
@@ -8671,8 +8670,8 @@ function _sfc_render$2_(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_divider, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_divider, {
         ref: "fieldEditor",
         direction: "horizontal",
         "content-position": $props.field.options.contentPosition
@@ -8895,10 +8894,10 @@ const _hoisted_4$b = ["href"];
 const _hoisted_5$9 = ["title"];
 const _hoisted_6$8 = ["title", "onClick"];
 function _sfc_render$2Z(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_upload = resolveComponent("el-upload");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_upload = Vue.resolveComponent("el-upload");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -8910,12 +8909,12 @@ function _sfc_render$2Z(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_upload, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_upload, {
         ref: "fieldEditor",
         disabled: $props.field.options.disabled,
-        style: normalizeStyle($data.styleVariables),
-        class: normalizeClass(["dynamicPseudoAfter", { "hideUploadDiv": $data.uploadBtnHidden }]),
+        style: Vue.normalizeStyle($data.styleVariables),
+        class: Vue.normalizeClass(["dynamicPseudoAfter", { "hideUploadDiv": $data.uploadBtnHidden }]),
         action: $options.realUploadURL,
         headers: $data.uploadHeaders,
         data: $data.uploadData,
@@ -8929,39 +8928,39 @@ function _sfc_render$2Z(_ctx, _cache, $props, $setup, $data, $options) {
         "on-success": $options.handleFileUpload,
         "on-error": $options.handleUploadError
       }, {
-        tip: withCtx(() => [
-          !!$props.field.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_1$z, toDisplayString($props.field.options.uploadTip), 1)) : createCommentVNode("", true)
+        tip: Vue.withCtx(() => [
+          !!$props.field.options.uploadTip ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$z, Vue.toDisplayString($props.field.options.uploadTip), 1)) : Vue.createCommentVNode("", true)
         ]),
-        default: withCtx(() => [
-          createVNode(_component_svg_icon, { "icon-class": "el-plus" }),
-          _cache[0] || (_cache[0] = createElementVNode("i", { class: "el-icon-plus avatar-uploader-icon" }, null, -1))
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-plus" }),
+          _cache[0] || (_cache[0] = Vue.createElementVNode("i", { class: "el-icon-plus avatar-uploader-icon" }, null, -1))
         ]),
-        file: withCtx(({ file }) => [
-          createElementVNode("div", _hoisted_2$m, [
-            createElementVNode("span", {
+        file: Vue.withCtx(({ file }) => [
+          Vue.createElementVNode("div", _hoisted_2$m, [
+            Vue.createElementVNode("span", {
               class: "upload-file-name",
               title: file.name
-            }, toDisplayString(file.name), 9, _hoisted_3$i),
-            createElementVNode("a", {
+            }, Vue.toDisplayString(file.name), 9, _hoisted_3$i),
+            Vue.createElementVNode("a", {
               href: file.url,
               download: "",
               target: "_blank"
             }, [
-              createElementVNode("span", {
+              Vue.createElementVNode("span", {
                 class: "el-icon-download file-action",
                 title: _ctx.i18nt("render.hint.downloadFile")
               }, [
-                createVNode(_component_svg_icon, { "icon-class": "el-download" })
+                Vue.createVNode(_component_svg_icon, { "icon-class": "el-download" })
               ], 8, _hoisted_5$9)
             ], 8, _hoisted_4$b),
-            !$props.field.options.disabled ? (openBlock(), createElementBlock("span", {
+            !$props.field.options.disabled ? (Vue.openBlock(), Vue.createElementBlock("span", {
               key: 0,
               class: "file-action",
               title: _ctx.i18nt("render.hint.removeFile"),
               onClick: ($event) => $options.removeUploadFile(file.name, file.url, file.uid)
             }, [
-              createVNode(_component_svg_icon, { "icon-class": "el-delete" })
-            ], 8, _hoisted_6$8)) : createCommentVNode("", true)
+              Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+            ], 8, _hoisted_6$8)) : Vue.createCommentVNode("", true)
           ])
         ]),
         _: 1
@@ -9024,8 +9023,8 @@ const _sfc_main$2Y = {
 };
 const _hoisted_1$y = ["innerHTML"];
 function _sfc_render$2Y(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_static_content_wrapper = resolveComponent("static-content-wrapper");
-  return openBlock(), createBlock(_component_static_content_wrapper, {
+  const _component_static_content_wrapper = Vue.resolveComponent("static-content-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_static_content_wrapper, {
     designer: $props.designer,
     field: $props.field,
     "design-state": $props.designState,
@@ -9036,8 +9035,8 @@ function _sfc_render$2Y(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", {
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", {
         ref: "fieldEditor",
         innerHTML: $props.field.options.htmlContent
       }, null, 8, _hoisted_1$y)
@@ -9115,12 +9114,12 @@ const _sfc_main$2X = {
   methods: {}
 };
 function _sfc_render$2X(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_input = resolveComponent("el-input");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  const _directive_left_label = resolveDirective("left-label");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  const _directive_left_label = Vue.resolveDirective("left-label");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -9132,8 +9131,8 @@ function _sfc_render$2X(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createBlock(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createBlock(_component_el_input, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -9154,16 +9153,16 @@ function _sfc_render$2X(_ctx, _cache, $props, $setup, $data, $options) {
         onBlur: _ctx.handleBlurCustomEvent,
         onInput: _ctx.handleInputCustomEvent,
         onChange: _ctx.handleChangeEvent
-      }, createSlots({ _: 2 }, [
+      }, Vue.createSlots({ _: 2 }, [
         $props.field.options.appendButton ? {
           name: "append",
-          fn: withCtx(() => [
-            createVNode(_component_el_button, {
+          fn: Vue.withCtx(() => [
+            Vue.createVNode(_component_el_button, {
               disabled: $props.field.options.disabled || $props.field.options.appendButtonDisabled,
               onClick: _ctx.emitAppendButtonClick
             }, {
-              default: withCtx(() => [
-                createVNode(_component_svg_icon, {
+              default: Vue.withCtx(() => [
+                Vue.createVNode(_component_svg_icon, {
                   "icon-class": $props.field.options.buttonIcon
                 }, null, 8, ["icon-class"])
               ]),
@@ -9241,9 +9240,9 @@ const _sfc_main$2W = {
   methods: {}
 };
 function _sfc_render$2W(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -9255,8 +9254,8 @@ function _sfc_render$2W(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -9492,11 +9491,11 @@ const _hoisted_6$7 = {
 };
 const _hoisted_7$5 = { class: "uploader-icon" };
 function _sfc_render$2V(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_image = resolveComponent("el-image");
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_upload = resolveComponent("el-upload");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_image = Vue.resolveComponent("el-image");
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_upload = Vue.resolveComponent("el-upload");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -9508,8 +9507,8 @@ function _sfc_render$2V(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_upload, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_upload, {
         ref: "fieldEditor",
         disabled: $props.field.options.disabled,
         action: $options.realUploadURL,
@@ -9520,7 +9519,7 @@ function _sfc_render$2V(_ctx, _cache, $props, $setup, $data, $options) {
         "file-list": $data.fileList,
         "show-file-list": $props.field.options.showFileList,
         "list-type": "picture-card",
-        class: normalizeClass({ "hideUploadDiv": $data.uploadBtnHidden }),
+        class: Vue.normalizeClass({ "hideUploadDiv": $data.uploadBtnHidden }),
         limit: $props.field.options.limit,
         "on-exceed": $options.handlePictureExceed,
         "before-upload": $options.beforePictureUpload,
@@ -9528,8 +9527,8 @@ function _sfc_render$2V(_ctx, _cache, $props, $setup, $data, $options) {
         "on-success": $options.handlePictureUpload,
         "on-error": $options.handleUploadError
       }, {
-        file: withCtx(({ file }) => [
-          createVNode(_component_el_image, {
+        file: Vue.withCtx(({ file }) => [
+          Vue.createVNode(_component_el_image, {
             ref: "imageRef",
             style: { "width": "100%", "height": "100%" },
             src: file.url,
@@ -9538,35 +9537,35 @@ function _sfc_render$2V(_ctx, _cache, $props, $setup, $data, $options) {
             fit: "cover",
             "preview-teleported": ""
           }, null, 8, ["src", "preview-src-list", "initial-index"]),
-          createElementVNode("label", _hoisted_1$x, [
-            createElementVNode("i", _hoisted_2$l, [
-              createVNode(_component_svg_icon, {
+          Vue.createElementVNode("label", _hoisted_1$x, [
+            Vue.createElementVNode("i", _hoisted_2$l, [
+              Vue.createVNode(_component_svg_icon, {
                 class: "",
                 "icon-class": "el-check"
               })
             ])
           ]),
-          createElementVNode("span", _hoisted_3$h, [
-            createElementVNode("span", {
+          Vue.createElementVNode("span", _hoisted_3$h, [
+            Vue.createElementVNode("span", {
               class: "el-upload-list__item-preview",
               onClick: ($event) => $options.handlePictureCardPreview(file)
             }, [
-              createVNode(_component_svg_icon, { "icon-class": "el-zoom-in" })
+              Vue.createVNode(_component_svg_icon, { "icon-class": "el-zoom-in" })
             ], 8, _hoisted_4$a),
-            createElementVNode("span", {
+            Vue.createElementVNode("span", {
               class: "el-upload-list__item-delete",
               onClick: ($event) => $options.handlePictureRemove(file)
             }, [
-              createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+              Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
             ], 8, _hoisted_5$8)
           ])
         ]),
-        tip: withCtx(() => [
-          !!$props.field.options.uploadTip ? (openBlock(), createElementBlock("div", _hoisted_6$7, toDisplayString($props.field.options.uploadTip), 1)) : createCommentVNode("", true)
+        tip: Vue.withCtx(() => [
+          !!$props.field.options.uploadTip ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_6$7, Vue.toDisplayString($props.field.options.uploadTip), 1)) : Vue.createCommentVNode("", true)
         ]),
-        default: withCtx(() => [
-          createElementVNode("div", _hoisted_7$5, [
-            createVNode(_component_svg_icon, { "icon-class": "el-plus" })
+        default: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_7$5, [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-plus" })
           ])
         ]),
         _: 1
@@ -9638,11 +9637,11 @@ const _sfc_main$2U = {
   methods: {}
 };
 function _sfc_render$2U(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_radio_button = resolveComponent("el-radio-button");
-  const _component_el_radio = resolveComponent("el-radio");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_radio_button = Vue.resolveComponent("el-radio-button");
+  const _component_el_radio = Vue.resolveComponent("el-radio");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -9654,40 +9653,40 @@ function _sfc_render$2U(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_radio_group, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_radio_group, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
-        class: normalizeClass({ "radio-group-block": $props.field.options.displayStyle === "block" }),
+        class: Vue.normalizeClass({ "radio-group-block": $props.field.options.displayStyle === "block" }),
         disabled: $props.field.options.disabled,
         size: _ctx.widgetSize,
         onChange: _ctx.handleChangeEvent
       }, {
-        default: withCtx(() => [
-          !!$props.field.options.buttonStyle ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList($props.field.options.optionItems, (item, index2) => {
-            return openBlock(), createBlock(_component_el_radio_button, {
+        default: Vue.withCtx(() => [
+          !!$props.field.options.buttonStyle ? (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 0 }, Vue.renderList($props.field.options.optionItems, (item, index2) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_radio_button, {
               key: index2,
               label: item.value,
               disabled: item.disabled,
               border: $props.field.options.border,
-              style: normalizeStyle({ display: $props.field.options.displayStyle })
+              style: Vue.normalizeStyle({ display: $props.field.options.displayStyle })
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(item.label), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(item.label), 1)
               ]),
               _: 2
             }, 1032, ["label", "disabled", "border", "style"]);
-          }), 128)) : (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList($props.field.options.optionItems, (item, index2) => {
-            return openBlock(), createBlock(_component_el_radio, {
+          }), 128)) : (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 1 }, Vue.renderList($props.field.options.optionItems, (item, index2) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_radio, {
               key: index2,
               label: item.value,
               disabled: item.disabled,
               border: $props.field.options.border,
-              style: normalizeStyle({ display: $props.field.options.displayStyle })
+              style: Vue.normalizeStyle({ display: $props.field.options.displayStyle })
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(item.label), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(item.label), 1)
               ]),
               _: 2
             }, 1032, ["label", "disabled", "border", "style"]);
@@ -9761,9 +9760,9 @@ const _sfc_main$2T = {
   methods: {}
 };
 function _sfc_render$2T(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_rate = resolveComponent("el-rate");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_rate = Vue.resolveComponent("el-rate");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -9775,8 +9774,8 @@ function _sfc_render$2T(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_rate, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_rate, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -10629,9 +10628,9 @@ var quill = { exports: {} };
             }
           }, {
             key: "insertBefore",
-            value: function insertBefore(blot, ref2) {
+            value: function insertBefore(blot, ref) {
               var head = this.children.head;
-              _get(Block2.prototype.__proto__ || Object.getPrototypeOf(Block2.prototype), "insertBefore", this).call(this, blot, ref2);
+              _get(Block2.prototype.__proto__ || Object.getPrototypeOf(Block2.prototype), "insertBefore", this).call(this, blot, ref);
               if (head instanceof _break2.default) {
                 head.remove();
               }
@@ -10647,8 +10646,8 @@ var quill = { exports: {} };
             }
           }, {
             key: "moveChildren",
-            value: function moveChildren(target, ref2) {
-              _get(Block2.prototype.__proto__ || Object.getPrototypeOf(Block2.prototype), "moveChildren", this).call(this, target, ref2);
+            value: function moveChildren(target, ref) {
+              _get(Block2.prototype.__proto__ || Object.getPrototypeOf(Block2.prototype), "moveChildren", this).call(this, target, ref);
               this.cache = {};
             }
           }, {
@@ -13081,9 +13080,9 @@ var quill = { exports: {} };
           }
           _createClass(Break2, [{
             key: "insertInto",
-            value: function insertInto(parent, ref2) {
+            value: function insertInto(parent, ref) {
               if (parent.children.length === 0) {
-                _get(Break2.prototype.__proto__ || Object.getPrototypeOf(Break2.prototype), "insertInto", this).call(this, parent, ref2);
+                _get(Break2.prototype.__proto__ || Object.getPrototypeOf(Break2.prototype), "insertInto", this).call(this, parent, ref);
               } else {
                 this.remove();
               }
@@ -14004,8 +14003,8 @@ var quill = { exports: {} };
                     last.split(_newlineIndex + 1);
                   }
                 }
-                var ref2 = last.children.head instanceof _break2.default ? null : last.children.head;
-                first.moveChildren(last, ref2);
+                var ref = last.children.head instanceof _break2.default ? null : last.children.head;
+                first.moveChildren(last, ref);
                 first.remove();
               }
               this.optimize();
@@ -14048,13 +14047,13 @@ var quill = { exports: {} };
             }
           }, {
             key: "insertBefore",
-            value: function insertBefore(blot, ref2) {
+            value: function insertBefore(blot, ref) {
               if (blot.statics.scope === _parchment2.default.Scope.INLINE_BLOT) {
                 var wrapper = _parchment2.default.create(this.statics.defaultChild);
                 wrapper.appendChild(blot);
                 blot = wrapper;
               }
-              _get(Scroll2.prototype.__proto__ || Object.getPrototypeOf(Scroll2.prototype), "insertBefore", this).call(this, blot, ref2);
+              _get(Scroll2.prototype.__proto__ || Object.getPrototypeOf(Scroll2.prototype), "insertBefore", this).call(this, blot, ref);
             }
           }, {
             key: "leaf",
@@ -15570,8 +15569,8 @@ var quill = { exports: {} };
           };
           ShadowBlot2.prototype.insertAt = function(index2, value2, def) {
             var blot = def == null ? Registry.create("text", value2) : Registry.create(value2, def);
-            var ref2 = this.split(index2);
-            this.parent.insertBefore(blot, ref2);
+            var ref = this.split(index2);
+            this.parent.insertBefore(blot, ref);
           };
           ShadowBlot2.prototype.insertInto = function(parentBlot, refBlot) {
             if (refBlot === void 0) {
@@ -20006,11 +20005,11 @@ var quill = { exports: {} };
             }
           }, {
             key: "insertBefore",
-            value: function insertBefore(blot, ref2) {
+            value: function insertBefore(blot, ref) {
               if (blot instanceof ListItem) {
-                _get(List2.prototype.__proto__ || Object.getPrototypeOf(List2.prototype), "insertBefore", this).call(this, blot, ref2);
+                _get(List2.prototype.__proto__ || Object.getPrototypeOf(List2.prototype), "insertBefore", this).call(this, blot, ref);
               } else {
-                var index2 = ref2 == null ? this.length() : ref2.offset(this);
+                var index2 = ref == null ? this.length() : ref.offset(this);
                 var after = this.split(index2);
                 after.parent.insertBefore(blot, after);
               }
@@ -21151,7 +21150,7 @@ const _sfc_main$2S = {
       quill: null
     };
     let _content = "";
-    watch(() => props.value, (val) => {
+    Vue.watch(() => props.value, (val) => {
       if (state.quill) {
         if (val && val !== _content) {
           _content = val;
@@ -21161,7 +21160,7 @@ const _sfc_main$2S = {
         }
       }
     });
-    watch(() => props.content, (val) => {
+    Vue.watch(() => props.content, (val) => {
       if (state.quill) {
         if (val && val !== _content) {
           _content = val;
@@ -21171,12 +21170,12 @@ const _sfc_main$2S = {
         }
       }
     });
-    watch(() => props.disabled, (val) => {
+    Vue.watch(() => props.disabled, (val) => {
       if (state.quill) {
         state.quill.enable(!val);
       }
     });
-    const editor = ref(null);
+    const editor = Vue.ref(null);
     const mergeOptions = (def, custom) => {
       for (const key in custom) {
         if (!def[key] || key !== "modules") {
@@ -21218,16 +21217,16 @@ const _sfc_main$2S = {
         context.emit("ready", state.quill);
       }
     };
-    onBeforeUnmount(() => {
+    Vue.onBeforeUnmount(() => {
       const editorToolbar = editor.value.previousSibling;
       if (editorToolbar && editorToolbar.className.indexOf("ql-toolbar") > -1) {
         editorToolbar.parentNode.removeChild(editorToolbar);
       }
     });
-    onMounted(() => {
+    Vue.onMounted(() => {
       initialize();
     });
-    onUnmounted(() => {
+    Vue.onUnmounted(() => {
       state.quill = null;
     });
     return { editor };
@@ -21235,7 +21234,7 @@ const _sfc_main$2S = {
 };
 const _hoisted_1$w = { ref: "editor" };
 function _sfc_render$2S(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("section", _hoisted_1$w, null, 512);
+  return Vue.openBlock(), Vue.createElementBlock("section", _hoisted_1$w, null, 512);
 }
 var quillEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$2S, [["render", _sfc_render$2S]]);
 quillEditor.install = function(app) {
@@ -21322,9 +21321,9 @@ const _sfc_main$2R = {
   }
 };
 function _sfc_render$2R(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_quill_editor = resolveComponent("quill-editor");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_quill_editor = Vue.resolveComponent("quill-editor");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -21336,9 +21335,9 @@ function _sfc_render$2R(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", null, [
-        createVNode(_component_quill_editor, {
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", null, [
+        Vue.createVNode(_component_quill_editor, {
           value: $data.fieldModel,
           "onUpdate:value": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
           options: $options.editorOption,
@@ -21346,7 +21345,7 @@ function _sfc_render$2R(_ctx, _cache, $props, $setup, $data, $options) {
           onBlur: $options.handleRichEditorBlurEvent,
           onFocus: $options.handleRichEditorFocusEvent,
           onChange: $options.handleRichEditorChangeEvent,
-          style: normalizeStyle(!!$props.field.options.contentHeight ? `height: ${$props.field.options.contentHeight};` : "")
+          style: Vue.normalizeStyle(!!$props.field.options.contentHeight ? `height: ${$props.field.options.contentHeight};` : "")
         }, null, 8, ["value", "options", "disabled", "onBlur", "onFocus", "onChange", "style"])
       ])
     ]),
@@ -21427,11 +21426,11 @@ const _sfc_main$2Q = {
   methods: {}
 };
 function _sfc_render$2Q(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  const _directive_left_label = resolveDirective("left-label");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  const _directive_left_label = Vue.resolveDirective("left-label");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -21443,8 +21442,8 @@ function _sfc_render$2Q(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createBlock(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createBlock(_component_el_select, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -21465,9 +21464,9 @@ function _sfc_render$2Q(_ctx, _cache, $props, $setup, $data, $options) {
         onBlur: _ctx.handleBlurCustomEvent,
         onChange: _ctx.handleChangeEvent
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($props.field.options.optionItems, (item) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.field.options.optionItems, (item) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: item.value,
               label: item.label,
               value: item.value,
@@ -21545,9 +21544,9 @@ const _sfc_main$2P = {
   methods: {}
 };
 function _sfc_render$2P(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_slider = resolveComponent("el-slider");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_slider = Vue.resolveComponent("el-slider");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -21559,8 +21558,8 @@ function _sfc_render$2P(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_slider, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_slider, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -21634,8 +21633,8 @@ const _hoisted_1$v = {
   class: "slot-title"
 };
 function _sfc_render$2O(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_static_content_wrapper = resolveComponent("static-content-wrapper");
-  return openBlock(), createBlock(_component_static_content_wrapper, {
+  const _component_static_content_wrapper = Vue.resolveComponent("static-content-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_static_content_wrapper, {
     designer: $props.designer,
     field: $props.field,
     "design-state": $props.designState,
@@ -21646,12 +21645,12 @@ function _sfc_render$2O(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", {
-        class: normalizeClass([!!$props.designState ? "slot-wrapper-design" : "slot-wrapper-render"])
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", {
+        class: Vue.normalizeClass([!!$props.designState ? "slot-wrapper-design" : "slot-wrapper-render"])
       }, [
-        renderSlot(_ctx.$slots, $props.field.options.name, { formModel: _ctx.formModel }, void 0, true),
-        !!$props.designState ? (openBlock(), createElementBlock("div", _hoisted_1$v, toDisplayString($props.field.options.label), 1)) : createCommentVNode("", true)
+        Vue.renderSlot(_ctx.$slots, $props.field.options.name, { formModel: _ctx.formModel }, void 0, true),
+        !!$props.designState ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$v, Vue.toDisplayString($props.field.options.label), 1)) : Vue.createCommentVNode("", true)
       ], 2)
     ]),
     _: 3
@@ -21710,8 +21709,8 @@ const _sfc_main$2N = {
   methods: {}
 };
 function _sfc_render$2N(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_static_content_wrapper = resolveComponent("static-content-wrapper");
-  return openBlock(), createBlock(_component_static_content_wrapper, {
+  const _component_static_content_wrapper = Vue.resolveComponent("static-content-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_static_content_wrapper, {
     designer: $props.designer,
     field: $props.field,
     "design-state": $props.designState,
@@ -21722,14 +21721,14 @@ function _sfc_render$2N(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", {
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", {
         ref: "fieldEditor",
-        style: normalizeStyle(!!$props.field.options.fontSize ? `font-size: ${$props.field.options.fontSize};` : "")
+        style: Vue.normalizeStyle(!!$props.field.options.fontSize ? `font-size: ${$props.field.options.fontSize};` : "")
       }, [
-        createElementVNode("pre", {
-          style: normalizeStyle({ "white-space": !!$props.field.options.preWrap ? "pre-wrap" : "pre", "text-align": !!$props.field.options.textAlign ? $props.field.options.textAlign : "left" })
-        }, toDisplayString($props.field.options.textContent), 5)
+        Vue.createElementVNode("pre", {
+          style: Vue.normalizeStyle({ "white-space": !!$props.field.options.preWrap ? "pre-wrap" : "pre", "text-align": !!$props.field.options.textAlign ? $props.field.options.textAlign : "left" })
+        }, Vue.toDisplayString($props.field.options.textContent), 5)
       ], 4)
     ]),
     _: 1
@@ -21797,9 +21796,9 @@ const _sfc_main$2M = {
   methods: {}
 };
 function _sfc_render$2M(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -21811,8 +21810,8 @@ function _sfc_render$2M(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
@@ -21890,10 +21889,10 @@ const _sfc_main$2L = {
   methods: {}
 };
 function _sfc_render$2L(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  const _directive_left_label = resolveDirective("left-label");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  const _directive_left_label = Vue.resolveDirective("left-label");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -21905,8 +21904,8 @@ function _sfc_render$2L(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      withDirectives(createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives(Vue.createVNode(_component_el_input, {
         type: "textarea",
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
@@ -21992,9 +21991,9 @@ const _sfc_main$2K = {
   methods: {}
 };
 function _sfc_render$2K(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_time_picker = resolveComponent("el-time-picker");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_time_picker = Vue.resolveComponent("el-time-picker");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -22006,16 +22005,16 @@ function _sfc_render$2K(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createElementVNode("div", {
-        class: normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""])
+    default: Vue.withCtx(() => [
+      Vue.createElementVNode("div", {
+        class: Vue.normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""])
       }, [
-        createVNode(_component_el_time_picker, {
+        Vue.createVNode(_component_el_time_picker, {
           ref: "fieldEditor",
           "is-range": "",
           modelValue: $data.fieldModel,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
-          class: normalizeClass([!!$props.field.options.autoFullWidth ? "full-width-input" : ""]),
+          class: Vue.normalizeClass([!!$props.field.options.autoFullWidth ? "full-width-input" : ""]),
           disabled: $props.field.options.disabled,
           readonly: $props.field.options.readonly,
           size: _ctx.widgetSize,
@@ -22096,9 +22095,9 @@ const _sfc_main$2J = {
   methods: {}
 };
 function _sfc_render$2J(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_time_picker = resolveComponent("el-time-picker");
-  const _component_form_item_wrapper = resolveComponent("form-item-wrapper");
-  return openBlock(), createBlock(_component_form_item_wrapper, {
+  const _component_el_time_picker = Vue.resolveComponent("el-time-picker");
+  const _component_form_item_wrapper = Vue.resolveComponent("form-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_form_item_wrapper, {
     designer: $props.designer,
     field: $props.field,
     rules: $data.rules,
@@ -22110,12 +22109,12 @@ function _sfc_render$2J(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_time_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_time_picker, {
         ref: "fieldEditor",
         modelValue: $data.fieldModel,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.fieldModel = $event),
-        class: normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""]),
+        class: Vue.normalizeClass([!!$props.field.options.autoFullWidth ? "auto-full-width" : ""]),
         disabled: $props.field.options.disabled,
         readonly: $props.field.options.readonly,
         size: _ctx.widgetSize,
@@ -22217,53 +22216,53 @@ const _sfc_main$2I = {
 const _hoisted_1$u = { class: "blank-cell" };
 const _hoisted_2$k = { class: "invisible-content" };
 function _sfc_render$2I(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_col = resolveComponent("el-col");
-  return withDirectives((openBlock(), createBlock(_component_el_col, mergeProps({
+  const _component_el_col = Vue.resolveComponent("el-col");
+  return Vue.withDirectives((Vue.openBlock(), Vue.createBlock(_component_el_col, Vue.mergeProps({
     class: ["grid-cell", [$options.customClass]]
   }, $data.layoutProps, {
     style: $options.colHeightStyle,
     key: $props.widget.id
   }), {
-    default: withCtx(() => [
-      !!$props.widget.widgetList && $props.widget.widgetList.length > 0 ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList($props.widget.widgetList, (subWidget, swIdx) => {
-        return openBlock(), createElementBlock(Fragment, null, [
-          subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
+    default: Vue.withCtx(() => [
+      !!$props.widget.widgetList && $props.widget.widgetList.length > 0 ? (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 0 }, Vue.renderList($props.widget.widgetList, (subWidget, swIdx) => {
+        return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+          subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
             widget: subWidget,
             key: swIdx,
             "parent-list": $props.widget.widgetList,
             "index-of-parent-list": swIdx,
             "parent-widget": $props.widget
-          }, createSlots({ _: 2 }, [
-            renderList(Object.keys(_ctx.$slots), (slot) => {
+          }, Vue.createSlots({ _: 2 }, [
+            Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
               return {
                 name: slot,
-                fn: withCtx((scope) => [
-                  renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                fn: Vue.withCtx((scope) => [
+                  Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                 ])
               };
             })
-          ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+          ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
             field: subWidget,
             designer: null,
             key: swIdx,
             "parent-list": $props.widget.widgetList,
             "index-of-parent-list": swIdx,
             "parent-widget": $props.widget
-          }, createSlots({ _: 2 }, [
-            renderList(Object.keys(_ctx.$slots), (slot) => {
+          }, Vue.createSlots({ _: 2 }, [
+            Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
               return {
                 name: slot,
-                fn: withCtx((scope) => [
-                  renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                fn: Vue.withCtx((scope) => [
+                  Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                 ])
               };
             })
           ]), 1032, ["field", "parent-list", "index-of-parent-list", "parent-widget"]))
         ], 64);
-      }), 256)) : (openBlock(), createBlock(_component_el_col, { key: 1 }, {
-        default: withCtx(() => [
-          createElementVNode("div", _hoisted_1$u, [
-            createElementVNode("span", _hoisted_2$k, toDisplayString(_ctx.i18nt("render.hint.blankCellContent")), 1)
+      }), 256)) : (Vue.openBlock(), Vue.createBlock(_component_el_col, { key: 1 }, {
+        default: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_1$u, [
+            Vue.createElementVNode("span", _hoisted_2$k, Vue.toDisplayString(_ctx.i18nt("render.hint.blankCellContent")), 1)
           ])
         ]),
         _: 1
@@ -22271,7 +22270,7 @@ function _sfc_render$2I(_ctx, _cache, $props, $setup, $data, $options) {
     ]),
     _: 3
   }, 16, ["class", "style"])), [
-    [vShow, !$props.widget.options.hidden]
+    [Vue.vShow, !$props.widget.options.hidden]
   ]);
 }
 var GridColItem = /* @__PURE__ */ _export_sfc$1(_sfc_main$2I, [["render", _sfc_render$2I], ["__scopeId", "data-v-6c64446c"]]);
@@ -22458,32 +22457,32 @@ const _sfc_main$2H = {
   methods: {}
 };
 function _sfc_render$2H(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_grid_col_item = resolveComponent("grid-col-item");
-  const _component_el_row = resolveComponent("el-row");
-  const _component_container_item_wrapper = resolveComponent("container-item-wrapper");
-  return openBlock(), createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createBlock(_component_el_row, {
+  const _component_grid_col_item = Vue.resolveComponent("grid-col-item");
+  const _component_el_row = Vue.resolveComponent("el-row");
+  const _component_container_item_wrapper = Vue.resolveComponent("container-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createBlock(_component_el_row, {
         key: $props.widget.id,
         gutter: $props.widget.options.gutter,
-        class: normalizeClass(["grid-container", [_ctx.customClass]]),
+        class: Vue.normalizeClass(["grid-container", [_ctx.customClass]]),
         ref: $props.widget.id
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.cols, (colWidget, colIdx) => {
-            return openBlock(), createBlock(_component_grid_col_item, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.cols, (colWidget, colIdx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_grid_col_item, {
               key: colIdx,
               widget: colWidget,
               "parent-list": $props.widget.cols,
               "index-of-parent-list": colIdx,
               "parent-widget": $props.widget,
               "col-height": $props.widget.options.colHeight
-            }, createSlots({ _: 2 }, [
-              renderList(Object.keys(_ctx.$slots), (slot) => {
+            }, Vue.createSlots({ _: 2 }, [
+              Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
                 return {
                   name: slot,
-                  fn: withCtx((scope) => [
-                    renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope))
+                  fn: Vue.withCtx((scope) => [
+                    Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope))
                   ])
                 };
               })
@@ -22492,7 +22491,7 @@ function _sfc_render$2H(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 3
       }, 8, ["gutter", "class"])), [
-        [vShow, !$props.widget.options.hidden]
+        [Vue.vShow, !$props.widget.options.hidden]
       ])
     ]),
     _: 3
@@ -22719,22 +22718,22 @@ const _hoisted_7$4 = {
   class: "row-number-span"
 };
 function _sfc_render$2G(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_tooltip = resolveComponent("el-tooltip");
-  const _component_el_row = resolveComponent("el-row");
-  const _component_container_item_wrapper = resolveComponent("container-item-wrapper");
-  return openBlock(), createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createElementBlock("div", {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_tooltip = Vue.resolveComponent("el-tooltip");
+  const _component_el_row = Vue.resolveComponent("el-row");
+  const _component_container_item_wrapper = Vue.resolveComponent("container-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", {
         key: $props.widget.id,
         class: "sub-form-container"
       }, [
-        createVNode(_component_el_row, { class: "header-row" }, {
-          default: withCtx(() => [
-            createElementVNode("div", _hoisted_1$t, [
-              createElementVNode("span", _hoisted_2$j, toDisplayString(_ctx.i18nt("render.hint.subFormAction")), 1),
-              createVNode(_component_el_button, {
+        Vue.createVNode(_component_el_row, { class: "header-row" }, {
+          default: Vue.withCtx(() => [
+            Vue.createElementVNode("div", _hoisted_1$t, [
+              Vue.createElementVNode("span", _hoisted_2$j, Vue.toDisplayString(_ctx.i18nt("render.hint.subFormAction")), 1),
+              Vue.createVNode(_component_el_button, {
                 disabled: $data.actionDisabled,
                 round: "",
                 type: "primary",
@@ -22743,110 +22742,110 @@ function _sfc_render$2G(_ctx, _cache, $props, $setup, $data, $options) {
                 onClick: $options.addSubFormRow,
                 title: _ctx.i18nt("render.hint.subFormAddActionHint")
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("render.hint.subFormAddAction")), 1),
-                  createVNode(_component_svg_icon, { "icon-class": "el-plus" })
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("render.hint.subFormAddAction")), 1),
+                  Vue.createVNode(_component_svg_icon, { "icon-class": "el-plus" })
                 ]),
                 _: 1
               }, 8, ["disabled", "onClick", "title"])
             ]),
-            (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.widgetList, (subWidget) => {
-              return openBlock(), createElementBlock("div", {
+            (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.widgetList, (subWidget) => {
+              return Vue.openBlock(), Vue.createElementBlock("div", {
                 key: subWidget.id + "thc",
-                class: normalizeClass(["field-header-column", [$options.getLabelAlign($props.widget, subWidget), !!subWidget.options.required ? "is-required" : ""]]),
-                style: normalizeStyle({ width: subWidget.options.columnWidth })
+                class: Vue.normalizeClass(["field-header-column", [$options.getLabelAlign($props.widget, subWidget), !!subWidget.options.required ? "is-required" : ""]]),
+                style: Vue.normalizeStyle({ width: subWidget.options.columnWidth })
               }, [
-                !!subWidget.options.labelIconClass ? (openBlock(), createElementBlock("span", _hoisted_3$g, [
-                  subWidget.options.labelIconPosition === "front" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                    !!subWidget.options.labelTooltip ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      createVNode(_component_el_tooltip, {
+                !!subWidget.options.labelIconClass ? (Vue.openBlock(), Vue.createElementBlock("span", _hoisted_3$g, [
+                  subWidget.options.labelIconPosition === "front" ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 0 }, [
+                    !!subWidget.options.labelTooltip ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 0 }, [
+                      Vue.createVNode(_component_el_tooltip, {
                         content: subWidget.options.labelTooltip,
                         effect: "light"
                       }, {
-                        default: withCtx(() => [
-                          createVNode(_component_svg_icon, {
+                        default: Vue.withCtx(() => [
+                          Vue.createVNode(_component_svg_icon, {
                             "icon-class": subWidget.options.labelIconClass
                           }, null, 8, ["icon-class"])
                         ]),
                         _: 2
                       }, 1032, ["content"]),
-                      createTextVNode(toDisplayString(subWidget.options.label), 1)
-                    ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                      createVNode(_component_svg_icon, {
+                      Vue.createTextVNode(Vue.toDisplayString(subWidget.options.label), 1)
+                    ], 64)) : (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+                      Vue.createVNode(_component_svg_icon, {
                         "icon-class": subWidget.options.labelIconClass
                       }, null, 8, ["icon-class"]),
-                      createTextVNode(toDisplayString(subWidget.options.label), 1)
+                      Vue.createTextVNode(Vue.toDisplayString(subWidget.options.label), 1)
                     ], 64))
-                  ], 64)) : subWidget.options.labelIconPosition === "rear" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    !!subWidget.options.labelTooltip ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      createTextVNode(toDisplayString(subWidget.options.label), 1),
-                      createVNode(_component_el_tooltip, {
+                  ], 64)) : subWidget.options.labelIconPosition === "rear" ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+                    !!subWidget.options.labelTooltip ? (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 0 }, [
+                      Vue.createTextVNode(Vue.toDisplayString(subWidget.options.label), 1),
+                      Vue.createVNode(_component_el_tooltip, {
                         content: subWidget.options.labelTooltip,
                         effect: "light"
                       }, {
-                        default: withCtx(() => [
-                          createVNode(_component_svg_icon, {
+                        default: Vue.withCtx(() => [
+                          Vue.createVNode(_component_svg_icon, {
                             "icon-class": subWidget.options.labelIconClass
                           }, null, 8, ["icon-class"])
                         ]),
                         _: 2
                       }, 1032, ["content"])
-                    ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                      createTextVNode(toDisplayString(subWidget.options.label), 1),
-                      createVNode(_component_svg_icon, {
+                    ], 64)) : (Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, { key: 1 }, [
+                      Vue.createTextVNode(Vue.toDisplayString(subWidget.options.label), 1),
+                      Vue.createVNode(_component_svg_icon, {
                         "icon-class": subWidget.options.labelIconClass
                       }, null, 8, ["icon-class"])
                     ], 64))
-                  ], 64)) : createCommentVNode("", true)
-                ])) : (openBlock(), createElementBlock("span", {
+                  ], 64)) : Vue.createCommentVNode("", true)
+                ])) : (Vue.openBlock(), Vue.createElementBlock("span", {
                   key: 1,
                   title: subWidget.options.labelTooltip
-                }, toDisplayString(subWidget.options.label), 9, _hoisted_4$9))
+                }, Vue.toDisplayString(subWidget.options.label), 9, _hoisted_4$9))
               ], 6);
             }), 128))
           ]),
           _: 1
         }),
-        (openBlock(true), createElementBlock(Fragment, null, renderList($data.rowIdData, (subFormRowId, sfrIdx) => {
-          return openBlock(), createBlock(_component_el_row, {
+        (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.rowIdData, (subFormRowId, sfrIdx) => {
+          return Vue.openBlock(), Vue.createBlock(_component_el_row, {
             class: "sub-form-row",
             key: subFormRowId
           }, {
-            default: withCtx(() => [
-              createElementVNode("div", _hoisted_5$7, [
-                createElementVNode("div", _hoisted_6$6, [
-                  createVNode(_component_el_button, {
+            default: Vue.withCtx(() => [
+              Vue.createElementVNode("div", _hoisted_5$7, [
+                Vue.createElementVNode("div", _hoisted_6$6, [
+                  Vue.createVNode(_component_el_button, {
                     disabled: $data.actionDisabled,
                     circle: "",
                     onClick: ($event) => $options.insertSubFormRow(sfrIdx),
                     title: _ctx.i18nt("render.hint.insertSubFormRow")
                   }, {
-                    default: withCtx(() => [
-                      createVNode(_component_svg_icon, { "icon-class": "el-plus" })
+                    default: Vue.withCtx(() => [
+                      Vue.createVNode(_component_svg_icon, { "icon-class": "el-plus" })
                     ]),
                     _: 2
                   }, 1032, ["disabled", "onClick", "title"]),
-                  createVNode(_component_el_button, {
+                  Vue.createVNode(_component_el_button, {
                     disabled: $data.actionDisabled,
                     circle: "",
                     onClick: ($event) => $options.deleteSubFormRow(sfrIdx),
                     title: _ctx.i18nt("render.hint.deleteSubFormRow")
                   }, {
-                    default: withCtx(() => [
-                      createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+                    default: Vue.withCtx(() => [
+                      Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
                     ]),
                     _: 2
                   }, 1032, ["disabled", "onClick", "title"]),
-                  $props.widget.options.showRowNumber ? (openBlock(), createElementBlock("span", _hoisted_7$4, "#" + toDisplayString(sfrIdx + 1), 1)) : createCommentVNode("", true)
+                  $props.widget.options.showRowNumber ? (Vue.openBlock(), Vue.createElementBlock("span", _hoisted_7$4, "#" + Vue.toDisplayString(sfrIdx + 1), 1)) : Vue.createCommentVNode("", true)
                 ])
               ]),
-              (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.widgetList, (subWidget, swIdx) => {
-                return openBlock(), createElementBlock("div", {
+              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.widgetList, (subWidget, swIdx) => {
+                return Vue.openBlock(), Vue.createElementBlock("div", {
                   key: subWidget.id + "tc" + subFormRowId,
                   class: "sub-form-table-column hide-label",
-                  style: normalizeStyle({ width: subWidget.options.columnWidth })
+                  style: Vue.normalizeStyle({ width: subWidget.options.columnWidth })
                 }, [
-                  (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+                  (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                     field: $data.fieldSchemaData[sfrIdx][swIdx],
                     key: $data.fieldSchemaData[sfrIdx][swIdx].id,
                     "parent-list": $props.widget.widgetList,
@@ -22863,7 +22862,7 @@ function _sfc_render$2G(_ctx, _cache, $props, $setup, $data, $options) {
           }, 1024);
         }), 128))
       ])), [
-        [vShow, !$props.widget.options.hidden]
+        [Vue.vShow, !$props.widget.options.hidden]
       ])
     ]),
     _: 1
@@ -22922,60 +22921,60 @@ const _sfc_main$2F = {
   }
 };
 function _sfc_render$2F(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_tab_pane = resolveComponent("el-tab-pane");
-  const _component_el_tabs = resolveComponent("el-tabs");
-  const _component_container_item_wrapper = resolveComponent("container-item-wrapper");
-  return openBlock(), createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createElementBlock("div", {
+  const _component_el_tab_pane = Vue.resolveComponent("el-tab-pane");
+  const _component_el_tabs = Vue.resolveComponent("el-tabs");
+  const _component_container_item_wrapper = Vue.resolveComponent("container-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", {
         key: $props.widget.id,
         class: "tab-container"
       }, [
-        createVNode(_component_el_tabs, {
+        Vue.createVNode(_component_el_tabs, {
           modelValue: $data.activeTabName,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.activeTabName = $event),
           type: $props.widget.displayType,
           ref: $props.widget.id,
-          class: normalizeClass([_ctx.customClass])
+          class: Vue.normalizeClass([_ctx.customClass])
         }, {
-          default: withCtx(() => [
-            (openBlock(true), createElementBlock(Fragment, null, renderList($options.visibleTabs, (tab, index2) => {
-              return openBlock(), createBlock(_component_el_tab_pane, {
+          default: Vue.withCtx(() => [
+            (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($options.visibleTabs, (tab, index2) => {
+              return Vue.openBlock(), Vue.createBlock(_component_el_tab_pane, {
                 key: index2,
                 label: tab.options.label,
                 disabled: tab.options.disabled,
                 name: tab.options.name
               }, {
-                default: withCtx(() => [
-                  (openBlock(true), createElementBlock(Fragment, null, renderList(tab.widgetList, (subWidget, swIdx) => {
-                    return openBlock(), createElementBlock(Fragment, null, [
-                      subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
+                default: Vue.withCtx(() => [
+                  (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList(tab.widgetList, (subWidget, swIdx) => {
+                    return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                      subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
                         widget: subWidget,
                         key: swIdx,
                         "parent-list": tab.widgetList,
                         "index-of-parent-list": swIdx,
                         "parent-widget": $props.widget
-                      }, createSlots({ _: 2 }, [
-                        renderList(Object.keys(_ctx.$slots), (slot) => {
+                      }, Vue.createSlots({ _: 2 }, [
+                        Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
                           return {
                             name: slot,
-                            fn: withCtx((scope) => [
-                              renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope))
+                            fn: Vue.withCtx((scope) => [
+                              Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope))
                             ])
                           };
                         })
-                      ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+                      ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                         field: subWidget,
                         key: swIdx,
                         "parent-list": tab.widgetList,
                         "index-of-parent-list": swIdx,
                         "parent-widget": $props.widget
-                      }, createSlots({ _: 2 }, [
-                        renderList(Object.keys(_ctx.$slots), (slot) => {
+                      }, Vue.createSlots({ _: 2 }, [
+                        Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
                           return {
                             name: slot,
-                            fn: withCtx((scope) => [
-                              renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope))
+                            fn: Vue.withCtx((scope) => [
+                              Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope))
                             ])
                           };
                         })
@@ -22990,7 +22989,7 @@ function _sfc_render$2F(_ctx, _cache, $props, $setup, $data, $options) {
           _: 3
         }, 8, ["modelValue", "type", "class"])
       ])), [
-        [vShow, !$props.widget.options.hidden]
+        [Vue.vShow, !$props.widget.options.hidden]
       ])
     ]),
     _: 3
@@ -23024,41 +23023,41 @@ const _sfc_main$2E = {
 };
 const _hoisted_1$s = ["colspan", "rowspan"];
 function _sfc_render$2E(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("td", {
-    class: normalizeClass(["table-cell", [$options.customClass]]),
+  return Vue.openBlock(), Vue.createElementBlock("td", {
+    class: Vue.normalizeClass(["table-cell", [$options.customClass]]),
     colspan: $props.widget.options.colspan || 1,
     rowspan: $props.widget.options.rowspan || 1,
-    style: normalizeStyle({ width: $props.widget.options.cellWidth + " !important" || "", height: $props.widget.options.cellHeight + " !important" || "", "word-break": !!$props.widget.options.wordBreak ? "break-all" : "normal" })
+    style: Vue.normalizeStyle({ width: $props.widget.options.cellWidth + " !important" || "", height: $props.widget.options.cellHeight + " !important" || "", "word-break": !!$props.widget.options.wordBreak ? "break-all" : "normal" })
   }, [
-    (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.widgetList, (subWidget, swIdx) => {
-      return openBlock(), createElementBlock(Fragment, null, [
-        subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
+    (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.widgetList, (subWidget, swIdx) => {
+      return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+        subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
           widget: subWidget,
           key: swIdx,
           "parent-list": $props.widget.widgetList,
           "index-of-parent-list": swIdx,
           "parent-widget": $props.widget
-        }, createSlots({ _: 2 }, [
-          renderList(Object.keys(_ctx.$slots), (slot) => {
+        }, Vue.createSlots({ _: 2 }, [
+          Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
             return {
               name: slot,
-              fn: withCtx((scope) => [
-                renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+              fn: Vue.withCtx((scope) => [
+                Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
               ])
             };
           })
-        ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+        ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
           field: subWidget,
           key: swIdx,
           "parent-list": $props.widget.widgetList,
           "index-of-parent-list": swIdx,
           "parent-widget": $props.widget
-        }, createSlots({ _: 2 }, [
-          renderList(Object.keys(_ctx.$slots), (slot) => {
+        }, Vue.createSlots({ _: 2 }, [
+          Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
             return {
               name: slot,
-              fn: withCtx((scope) => [
-                renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+              fn: Vue.withCtx((scope) => [
+                Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
               ])
             };
           })
@@ -23096,42 +23095,42 @@ const _sfc_main$2D = {
   methods: {}
 };
 function _sfc_render$2D(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_table_cell_item = resolveComponent("table-cell-item");
-  const _component_container_item_wrapper = resolveComponent("container-item-wrapper");
-  return openBlock(), createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createElementBlock("div", {
+  const _component_table_cell_item = Vue.resolveComponent("table-cell-item");
+  const _component_container_item_wrapper = Vue.resolveComponent("container-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", {
         key: $props.widget.id,
         class: "table-container"
       }, [
-        createElementVNode("table", {
+        Vue.createElementVNode("table", {
           ref: $props.widget.id,
-          class: normalizeClass(["table-layout", [_ctx.customClass]])
+          class: Vue.normalizeClass(["table-layout", [_ctx.customClass]])
         }, [
-          createElementVNode("tbody", null, [
-            (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.rows, (row, rowIdx) => {
-              return openBlock(), createElementBlock("tr", {
+          Vue.createElementVNode("tbody", null, [
+            (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.rows, (row, rowIdx) => {
+              return Vue.openBlock(), Vue.createElementBlock("tr", {
                 key: row.id
               }, [
-                (openBlock(true), createElementBlock(Fragment, null, renderList(row.cols, (colWidget, colIdx) => {
-                  return openBlock(), createElementBlock(Fragment, null, [
-                    !colWidget.merged ? (openBlock(), createBlock(_component_table_cell_item, {
+                (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList(row.cols, (colWidget, colIdx) => {
+                  return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                    !colWidget.merged ? (Vue.openBlock(), Vue.createBlock(_component_table_cell_item, {
                       widget: colWidget,
                       key: colIdx,
                       "parent-list": $props.widget.cols,
                       "row-index": rowIdx,
                       "col-index": colIdx,
                       "parent-widget": $props.widget
-                    }, createSlots({ _: 2 }, [
-                      renderList(Object.keys(_ctx.$slots), (slot) => {
+                    }, Vue.createSlots({ _: 2 }, [
+                      Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
                         return {
                           name: slot,
-                          fn: withCtx((scope) => [
-                            renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                          fn: Vue.withCtx((scope) => [
+                            Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                           ])
                         };
                       })
-                    ]), 1032, ["widget", "parent-list", "row-index", "col-index", "parent-widget"])) : createCommentVNode("", true)
+                    ]), 1032, ["widget", "parent-list", "row-index", "col-index", "parent-widget"])) : Vue.createCommentVNode("", true)
                   ], 64);
                 }), 256))
               ]);
@@ -23139,7 +23138,7 @@ function _sfc_render$2D(_ctx, _cache, $props, $setup, $data, $options) {
           ])
         ], 2)
       ])), [
-        [vShow, !$props.widget.options.hidden]
+        [Vue.vShow, !$props.widget.options.hidden]
       ])
     ]),
     _: 3
@@ -23689,37 +23688,37 @@ const _sfc_main$2C = {
   }
 };
 function _sfc_render$2C(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_form = resolveComponent("el-form");
-  return openBlock(), createBlock(_component_el_form, {
+  const _component_el_form = Vue.resolveComponent("el-form");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form, {
     "label-position": $options.labelPosition,
     size: $options.size,
-    class: normalizeClass([[$options.customClass], "render-form"]),
+    class: Vue.normalizeClass([[$options.customClass], "render-form"]),
     "label-width": $options.labelWidth,
     "validate-on-rule-change": false,
     model: $data.formDataModel,
     ref: "renderForm",
-    onSubmit: _cache[0] || (_cache[0] = withModifiers(() => {
+    onSubmit: _cache[0] || (_cache[0] = Vue.withModifiers(() => {
     }, ["prevent"]))
   }, {
-    default: withCtx(() => [
-      (openBlock(true), createElementBlock(Fragment, null, renderList($options.widgetList, (widget, index2) => {
-        return openBlock(), createElementBlock(Fragment, null, [
-          widget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent($options.getContainerWidgetName(widget)), {
+    default: Vue.withCtx(() => [
+      (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($options.widgetList, (widget, index2) => {
+        return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+          widget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getContainerWidgetName(widget)), {
             widget,
             key: widget.id,
             "parent-list": $options.widgetList,
             "index-of-parent-list": index2,
             "parent-widget": null
-          }, createSlots({ _: 2 }, [
-            renderList(Object.keys(_ctx.$slots), (slot) => {
+          }, Vue.createSlots({ _: 2 }, [
+            Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
               return {
                 name: slot,
-                fn: withCtx((scope) => [
-                  renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                fn: Vue.withCtx((scope) => [
+                  Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                 ])
               };
             })
-          ]), 1032, ["widget", "parent-list", "index-of-parent-list"])) : (openBlock(), createBlock(resolveDynamicComponent($options.getWidgetName(widget)), {
+          ]), 1032, ["widget", "parent-list", "index-of-parent-list"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getWidgetName(widget)), {
             field: widget,
             "form-model": $data.formDataModel,
             designer: null,
@@ -23727,12 +23726,12 @@ function _sfc_render$2C(_ctx, _cache, $props, $setup, $data, $options) {
             "parent-list": $options.widgetList,
             "index-of-parent-list": index2,
             "parent-widget": null
-          }, createSlots({ _: 2 }, [
-            renderList(Object.keys(_ctx.$slots), (slot) => {
+          }, Vue.createSlots({ _: 2 }, [
+            Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
               return {
                 name: slot,
-                fn: withCtx((scope) => [
-                  renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                fn: Vue.withCtx((scope) => [
+                  Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                 ])
               };
             })
@@ -47504,7 +47503,7 @@ var extLanguage_tools = { exports: {} };
     });
   })();
 })(extLanguage_tools);
-const VARIANT_FORM_VERSION = "3.0.10";
+const VARIANT_FORM_VERSION = "1.0.2";
 const MOCK_CASE_URL = "https://ks3-cn-beijing.ksyuncs.com/vform-static/vcase/";
 const ACE_BASE_PATH = "https://ks3-cn-beijing.ksyun.com/vform2021/ace-mini";
 const BEAUTIFIER_PATH = "https://ks3-cn-beijing.ksyun.com/vform2021/js-beautify/1.14.0/beautifier.min.js";
@@ -47606,8 +47605,8 @@ const _hoisted_2$i = {
   ref: "ace"
 };
 function _sfc_render$2B(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$r, [
-    createElementVNode("div", _hoisted_2$i, null, 512)
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$r, [
+    Vue.createElementVNode("div", _hoisted_2$i, null, 512)
   ]);
 }
 var CodeEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$2B, [["render", _sfc_render$2B], ["__scopeId", "data-v-35f2b510"]]);
@@ -49057,88 +49056,88 @@ const _hoisted_15 = {
 };
 const _hoisted_16 = { class: "dialog-footer" };
 function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_button_group = resolveComponent("el-button-group");
-  const _component_el_tree = resolveComponent("el-tree");
-  const _component_el_drawer = resolveComponent("el-drawer");
-  const _component_VFormRender = resolveComponent("VFormRender");
-  const _component_el_dialog = resolveComponent("el-dialog");
-  const _component_el_alert = resolveComponent("el-alert");
-  const _component_code_editor = resolveComponent("code-editor");
-  const _component_el_tab_pane = resolveComponent("el-tab-pane");
-  const _component_el_tabs = resolveComponent("el-tabs");
-  const _directive_drag = resolveDirective("drag");
-  return openBlock(), createElementBlock("div", _hoisted_1$q, [
-    createElementVNode("div", _hoisted_2$h, [
-      createVNode(_component_el_button, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_button_group = Vue.resolveComponent("el-button-group");
+  const _component_el_tree = Vue.resolveComponent("el-tree");
+  const _component_el_drawer = Vue.resolveComponent("el-drawer");
+  const _component_VFormRender = Vue.resolveComponent("VFormRender");
+  const _component_el_dialog = Vue.resolveComponent("el-dialog");
+  const _component_el_alert = Vue.resolveComponent("el-alert");
+  const _component_code_editor = Vue.resolveComponent("code-editor");
+  const _component_el_tab_pane = Vue.resolveComponent("el-tab-pane");
+  const _component_el_tabs = Vue.resolveComponent("el-tabs");
+  const _directive_drag = Vue.resolveDirective("drag");
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$q, [
+    Vue.createElementVNode("div", _hoisted_2$h, [
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         disabled: $options.undoDisabled,
         title: _ctx.i18nt("designer.toolbar.undoHint"),
         onClick: $options.undoHistory
       }, {
-        default: withCtx(() => [
-          createVNode(_component_svg_icon, { "icon-class": "undo" })
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_svg_icon, { "icon-class": "undo" })
         ]),
         _: 1
       }, 8, ["disabled", "title", "onClick"]),
-      createVNode(_component_el_button, {
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         disabled: $options.redoDisabled,
         title: _ctx.i18nt("designer.toolbar.redoHint"),
         onClick: $options.redoHistory
       }, {
-        default: withCtx(() => [
-          createVNode(_component_svg_icon, { "icon-class": "redo" })
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_svg_icon, { "icon-class": "redo" })
         ]),
         _: 1
       }, 8, ["disabled", "title", "onClick"]),
-      createVNode(_component_el_button_group, { style: { "margin-left": "20px" } }, {
-        default: withCtx(() => [
-          createVNode(_component_el_button, {
+      Vue.createVNode(_component_el_button_group, { style: { "margin-left": "20px" } }, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_button, {
             type: $options.layoutType === "PC" ? "info" : "",
             onClick: _cache[0] || (_cache[0] = ($event) => $options.changeLayoutType("PC"))
           }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.pcLayout")), 1)
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.pcLayout")), 1)
             ]),
             _: 1
           }, 8, ["type"]),
-          createVNode(_component_el_button, {
+          Vue.createVNode(_component_el_button, {
             type: $options.layoutType === "Pad" ? "info" : "",
             onClick: _cache[1] || (_cache[1] = ($event) => $options.changeLayoutType("Pad"))
           }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.padLayout")), 1)
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.padLayout")), 1)
             ]),
             _: 1
           }, 8, ["type"]),
-          createVNode(_component_el_button, {
+          Vue.createVNode(_component_el_button, {
             type: $options.layoutType === "H5" ? "info" : "",
             onClick: _cache[2] || (_cache[2] = ($event) => $options.changeLayoutType("H5"))
           }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.mobileLayout")), 1)
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.mobileLayout")), 1)
             ]),
             _: 1
           }, 8, ["type"])
         ]),
         _: 1
       }),
-      createVNode(_component_el_button, {
+      Vue.createVNode(_component_el_button, {
         style: { "margin-left": "20px" },
         title: _ctx.i18nt("designer.toolbar.nodeTreeHint"),
         onClick: $options.showNodeTreeDrawer
       }, {
-        default: withCtx(() => [
-          createVNode(_component_svg_icon, { "icon-class": "node-tree" })
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_svg_icon, { "icon-class": "node-tree" })
         ]),
         _: 1
       }, 8, ["title", "onClick"])
     ]),
-    createVNode(_component_el_drawer, {
+    Vue.createVNode(_component_el_drawer, {
       title: _ctx.i18nt("designer.toolbar.nodeTreeTitle"),
       direction: "ltr",
       modelValue: $data.showNodeTreeDrawerFlag,
@@ -49148,8 +49147,8 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       "destroy-on-close": true,
       class: "node-tree-drawer"
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_tree, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_tree, {
           ref: "nodeTree",
           data: $data.nodeTreeData,
           "node-key": "id",
@@ -49162,87 +49161,87 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 1
     }, 8, ["title", "modelValue"]),
-    createElementVNode("div", {
+    Vue.createElementVNode("div", {
       class: "right-toolbar",
-      style: normalizeStyle({ width: $data.toolbarWidth + "px" })
+      style: Vue.normalizeStyle({ width: $data.toolbarWidth + "px" })
     }, [
-      createElementVNode("div", _hoisted_3$f, [
-        $options.showToolButton("clearDesignerButton") ? (openBlock(), createBlock(_component_el_button, {
+      Vue.createElementVNode("div", _hoisted_3$f, [
+        $options.showToolButton("clearDesignerButton") ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
           key: 0,
           link: "",
           type: "primary",
           onClick: $options.clearFormWidget
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "el-delete" }),
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.clear")), 1)
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" }),
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.clear")), 1)
           ]),
           _: 1
-        }, 8, ["onClick"])) : createCommentVNode("", true),
-        $options.showToolButton("previewFormButton") ? (openBlock(), createBlock(_component_el_button, {
+        }, 8, ["onClick"])) : Vue.createCommentVNode("", true),
+        $options.showToolButton("previewFormButton") ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
           key: 1,
           link: "",
           type: "primary",
           onClick: $options.previewForm
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "el-view" }),
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.preview")), 1)
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-view" }),
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.preview")), 1)
           ]),
           _: 1
-        }, 8, ["onClick"])) : createCommentVNode("", true),
-        $options.showToolButton("importJsonButton") ? (openBlock(), createBlock(_component_el_button, {
+        }, 8, ["onClick"])) : Vue.createCommentVNode("", true),
+        $options.showToolButton("importJsonButton") ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
           key: 2,
           link: "",
           type: "primary",
           onClick: $options.importJson
         }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.importJson")), 1)
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.importJson")), 1)
           ]),
           _: 1
-        }, 8, ["onClick"])) : createCommentVNode("", true),
-        $options.showToolButton("exportJsonButton") ? (openBlock(), createBlock(_component_el_button, {
+        }, 8, ["onClick"])) : Vue.createCommentVNode("", true),
+        $options.showToolButton("exportJsonButton") ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
           key: 3,
           link: "",
           type: "primary",
           onClick: $options.exportJson
         }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.exportJson")), 1)
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.exportJson")), 1)
           ]),
           _: 1
-        }, 8, ["onClick"])) : createCommentVNode("", true),
-        $options.showToolButton("exportCodeButton") ? (openBlock(), createBlock(_component_el_button, {
+        }, 8, ["onClick"])) : Vue.createCommentVNode("", true),
+        $options.showToolButton("exportCodeButton") ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
           key: 4,
           link: "",
           type: "primary",
           onClick: $options.exportCode
         }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.exportCode")), 1)
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.exportCode")), 1)
           ]),
           _: 1
-        }, 8, ["onClick"])) : createCommentVNode("", true),
-        $options.showToolButton("generateSFCButton") ? (openBlock(), createBlock(_component_el_button, {
+        }, 8, ["onClick"])) : Vue.createCommentVNode("", true),
+        $options.showToolButton("generateSFCButton") ? (Vue.openBlock(), Vue.createBlock(_component_el_button, {
           key: 5,
           link: "",
           type: "primary",
           onClick: $options.generateSFC
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "vue-sfc" }),
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.toolbar.generateSFC")), 1)
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "vue-sfc" }),
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.toolbar.generateSFC")), 1)
           ]),
           _: 1
-        }, 8, ["onClick"])) : createCommentVNode("", true),
-        (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.$slots, (idx, slotName) => {
-          return renderSlot(_ctx.$slots, slotName, {}, void 0, true);
+        }, 8, ["onClick"])) : Vue.createCommentVNode("", true),
+        (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList(_ctx.$slots, (idx, slotName) => {
+          return Vue.renderSlot(_ctx.$slots, slotName, {}, void 0, true);
         }), 256))
       ])
     ], 4),
-    $data.showPreviewDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_4$8, [
-      createVNode(_component_el_dialog, {
+    $data.showPreviewDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_4$8, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.toolbar.preview"),
         modelValue: $data.showPreviewDialogFlag,
         "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.showPreviewDialogFlag = $event),
@@ -49256,64 +49255,64 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
         width: "75%",
         fullscreen: $options.layoutType === "H5" || $options.layoutType === "Pad"
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_5$6, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_5$6, [
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.getFormData
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.getFormData")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.getFormData")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.resetForm
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.resetForm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.resetForm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.setFormDisabled
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.disableForm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.disableForm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.setFormEnabled
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.enableForm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.enableForm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[4] || (_cache[4] = ($event) => $data.showPreviewDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
               ]),
               _: 1
             }),
-            createCommentVNode("", true),
-            createCommentVNode("", true),
-            createCommentVNode("", true),
-            createCommentVNode("", true)
+            Vue.createCommentVNode("", true),
+            Vue.createCommentVNode("", true),
+            Vue.createCommentVNode("", true),
+            Vue.createCommentVNode("", true)
           ])
         ]),
-        default: withCtx(() => [
-          createElementVNode("div", null, [
-            createElementVNode("div", {
-              class: normalizeClass(["form-render-wrapper", [$options.layoutType === "H5" ? "h5-layout" : $options.layoutType === "Pad" ? "pad-layout" : ""]])
+        default: Vue.withCtx(() => [
+          Vue.createElementVNode("div", null, [
+            Vue.createElementVNode("div", {
+              class: Vue.normalizeClass(["form-render-wrapper", [$options.layoutType === "H5" ? "h5-layout" : $options.layoutType === "Pad" ? "pad-layout" : ""]])
             }, [
-              createVNode(_component_VFormRender, {
+              Vue.createVNode(_component_VFormRender, {
                 ref: "preForm",
                 "form-json": $options.formJson,
                 "form-data": $data.testFormData,
@@ -49332,9 +49331,9 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue", "fullscreen"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showImportJsonDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_6$5, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showImportJsonDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_6$5, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.toolbar.importJson"),
         modelValue: $data.showImportJsonDialogFlag,
         "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => $data.showImportJsonDialogFlag = $event),
@@ -49346,35 +49345,35 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_7$3, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_7$3, [
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.doJsonImport
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.import")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.import")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[7] || (_cache[7] = ($event) => $data.showImportJsonDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_el_alert, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_alert, {
             type: "info",
             title: _ctx.i18nt("designer.hint.importJsonHint"),
             "show-icon": "",
             class: "alert-padding"
           }, null, 8, ["title"]),
-          createVNode(_component_code_editor, {
+          Vue.createVNode(_component_code_editor, {
             mode: "json",
             readonly: false,
             modelValue: $data.importTemplate,
@@ -49385,9 +49384,9 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showExportJsonDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_8$2, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showExportJsonDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_8$2, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.toolbar.exportJson"),
         modelValue: $data.showExportJsonDialogFlag,
         "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => $data.showExportJsonDialogFlag = $event),
@@ -49399,37 +49398,37 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_9$1, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_9$1, [
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               class: "copy-json-btn",
               "data-clipboard-text": $data.jsonRawContent,
               onClick: $options.copyFormJson
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.copyJson")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.copyJson")), 1)
               ]),
               _: 1
             }, 8, ["data-clipboard-text", "onClick"]),
-            createVNode(_component_el_button, { onClick: $options.saveFormJson }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.saveFormJson")), 1)
+            Vue.createVNode(_component_el_button, { onClick: $options.saveFormJson }, {
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.saveFormJson")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[10] || (_cache[10] = ($event) => $data.showExportJsonDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_code_editor, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_code_editor, {
             mode: "json",
             readonly: true,
             modelValue: $data.jsonContent,
@@ -49440,9 +49439,9 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showExportCodeDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_10$1, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showExportCodeDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_10$1, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.toolbar.exportCode"),
         modelValue: $data.showExportCodeDialogFlag,
         "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => $data.showExportCodeDialogFlag = $event),
@@ -49455,66 +49454,66 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_11$1, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_11$1, [
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               class: "copy-vue-btn",
               "data-clipboard-text": $data.vueCode,
               onClick: $options.copyVueCode
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.copyVueCode")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.copyVueCode")), 1)
               ]),
               _: 1
             }, 8, ["data-clipboard-text", "onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               class: "copy-html-btn",
               "data-clipboard-text": $data.htmlCode,
               onClick: $options.copyHtmlCode
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.copyHtmlCode")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.copyHtmlCode")), 1)
               ]),
               _: 1
             }, 8, ["data-clipboard-text", "onClick"]),
-            createVNode(_component_el_button, { onClick: $options.saveVueCode }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.saveVueCode")), 1)
+            Vue.createVNode(_component_el_button, { onClick: $options.saveVueCode }, {
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.saveVueCode")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, { onClick: $options.saveHtmlCode }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.saveHtmlCode")), 1)
+            Vue.createVNode(_component_el_button, { onClick: $options.saveHtmlCode }, {
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.saveHtmlCode")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[15] || (_cache[15] = ($event) => $data.showExportCodeDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_el_tabs, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_tabs, {
             type: "border-card",
             class: "no-box-shadow no-padding",
             modelValue: $data.activeCodeTab,
             "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => $data.activeCodeTab = $event)
           }, {
-            default: withCtx(() => [
-              createVNode(_component_el_tab_pane, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_tab_pane, {
                 label: "Vue",
                 name: "vue"
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_code_editor, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_code_editor, {
                     mode: "html",
                     readonly: true,
                     modelValue: $data.vueCode,
@@ -49524,12 +49523,12 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_tab_pane, {
+              Vue.createVNode(_component_el_tab_pane, {
                 label: "HTML",
                 name: "html"
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_code_editor, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_code_editor, {
                     mode: "html",
                     readonly: true,
                     modelValue: $data.htmlCode,
@@ -49547,9 +49546,9 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showFormDataDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_12, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showFormDataDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_12, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.hint.exportFormData"),
         modelValue: $data.showFormDataDialogFlag,
         "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => $data.showFormDataDialogFlag = $event),
@@ -49561,38 +49560,38 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
         "destroy-on-close": true,
         "append-to-body": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_14, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_14, [
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               class: "copy-form-data-json-btn",
               "data-clipboard-text": $data.formDataRawJson,
               onClick: $options.copyFormDataJson
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.copyFormData")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.copyFormData")), 1)
               ]),
               _: 1
             }, 8, ["data-clipboard-text", "onClick"]),
-            createVNode(_component_el_button, { onClick: $options.saveFormData }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.saveFormData")), 1)
+            Vue.createVNode(_component_el_button, { onClick: $options.saveFormData }, {
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.saveFormData")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[18] || (_cache[18] = ($event) => $data.showFormDataDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createElementVNode("div", _hoisted_13, [
-            createVNode(_component_code_editor, {
+        default: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_13, [
+            Vue.createVNode(_component_code_editor, {
               mode: "json",
               readonly: true,
               modelValue: $data.formDataJson,
@@ -49604,9 +49603,9 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".nested-drag-dialog.el-dialog", ".nested-drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showExportSFCDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_15, [
-      $data.showExportSFCDialogFlag ? (openBlock(), createBlock(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showExportSFCDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_15, [
+      $data.showExportSFCDialogFlag ? (Vue.openBlock(), Vue.createBlock(_component_el_dialog, {
         key: 0,
         title: _ctx.i18nt("designer.toolbar.generateSFC"),
         modelValue: $data.showExportSFCDialogFlag,
@@ -49620,66 +49619,66 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_16, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_16, [
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               class: "copy-vue2-sfc-btn",
               "data-clipboard-text": $data.sfcCode,
               onClick: $options.copyV2SFC
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.copyVue2SFC")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.copyVue2SFC")), 1)
               ]),
               _: 1
             }, 8, ["data-clipboard-text", "onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               class: "copy-vue3-sfc-btn",
               "data-clipboard-text": $data.sfcCodeV3,
               onClick: $options.copyV3SFC
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.copyVue3SFC")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.copyVue3SFC")), 1)
               ]),
               _: 1
             }, 8, ["data-clipboard-text", "onClick"]),
-            createVNode(_component_el_button, { onClick: $options.saveV2SFC }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.saveVue2SFC")), 1)
+            Vue.createVNode(_component_el_button, { onClick: $options.saveV2SFC }, {
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.saveVue2SFC")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, { onClick: $options.saveV3SFC }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.saveVue3SFC")), 1)
+            Vue.createVNode(_component_el_button, { onClick: $options.saveV3SFC }, {
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.saveVue3SFC")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[23] || (_cache[23] = ($event) => $data.showExportSFCDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.closePreview")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_el_tabs, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_tabs, {
             type: "border-card",
             class: "no-box-shadow no-padding",
             modelValue: $data.activeSFCTab,
             "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => $data.activeSFCTab = $event)
           }, {
-            default: withCtx(() => [
-              createVNode(_component_el_tab_pane, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_tab_pane, {
                 label: "Vue2",
                 name: "vue2"
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_code_editor, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_code_editor, {
                     mode: "html",
                     readonly: true,
                     modelValue: $data.sfcCode,
@@ -49689,12 +49688,12 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_tab_pane, {
+              Vue.createVNode(_component_el_tab_pane, {
                 label: "Vue3",
                 name: "vue3"
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_code_editor, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_code_editor, {
                     mode: "html",
                     readonly: true,
                     modelValue: $data.sfcCodeV3,
@@ -49709,10 +49708,10 @@ function _sfc_render$2A(_ctx, _cache, $props, $setup, $data, $options) {
           }, 8, ["modelValue"])
         ]),
         _: 1
-      }, 8, ["title", "modelValue"])) : createCommentVNode("", true)
+      }, 8, ["title", "modelValue"])) : Vue.createCommentVNode("", true)
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true)
+    ]) : Vue.createCommentVNode("", true)
   ]);
 }
 var ToolbarPanel = /* @__PURE__ */ _export_sfc$1(_sfc_main$2A, [["render", _sfc_render$2A], ["__scopeId", "data-v-6d26a230"]]);
@@ -49726,13 +49725,13 @@ const _sfc_main$2z = {
   }
 };
 function _sfc_render$2z(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.allowCreate")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.allowCreate,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.allowCreate = $event)
       }, null, 8, ["modelValue"])
@@ -49755,26 +49754,26 @@ const _sfc_main$2y = {
   }
 };
 function _sfc_render$2y(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_switch = resolveComponent("el-switch");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, { "label-width": "0" }, {
-      default: withCtx(() => [
-        createVNode(_component_el_divider, { class: "custom-divider" }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.inputButton")), 1)
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_divider, { class: "custom-divider" }, {
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.inputButton")), 1)
           ]),
           _: 1
         })
       ]),
       _: 1
     }),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.appendButton")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_switch, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_switch, {
           modelValue: $props.optionModel.appendButton,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.appendButton = $event)
         }, null, 8, ["modelValue"])
@@ -49798,13 +49797,13 @@ const _sfc_main$2x = {
   }
 };
 function _sfc_render$2x(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.appendButtonDisabled")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.appendButtonDisabled,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.appendButtonDisabled = $event)
       }, null, 8, ["modelValue"])
@@ -49827,13 +49826,13 @@ const _sfc_main$2w = {
   }
 };
 function _sfc_render$2w(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.autoFullWidth")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.autoFullWidth,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.autoFullWidth = $event)
       }, null, 8, ["modelValue"])
@@ -49856,13 +49855,13 @@ const _sfc_main$2v = {
   }
 };
 function _sfc_render$2v(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.automaticDropdown")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.automaticDropdown,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.automaticDropdown = $event)
       }, null, 8, ["modelValue"])
@@ -49885,13 +49884,13 @@ const _sfc_main$2u = {
   }
 };
 function _sfc_render$2u(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.border")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.border,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.border = $event)
       }, null, 8, ["modelValue"])
@@ -49914,13 +49913,13 @@ const _sfc_main$2t = {
   }
 };
 function _sfc_render$2t(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.appendButtonIcon")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.buttonIcon,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.buttonIcon = $event)
@@ -49944,13 +49943,13 @@ const _sfc_main$2s = {
   }
 };
 function _sfc_render$2s(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.buttonStyle")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.buttonStyle,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.buttonStyle = $event)
       }, null, 8, ["modelValue"])
@@ -49973,13 +49972,13 @@ const _sfc_main$2r = {
   }
 };
 function _sfc_render$2r(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.clearable")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.clearable,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.clearable = $event)
       }, null, 8, ["modelValue"])
@@ -50014,14 +50013,14 @@ const _sfc_main$2q = {
   }
 };
 function _sfc_render$2q(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createElementBlock("div", null, [
-    withDirectives(createVNode(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.withDirectives(Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.widgetColumnWidth")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input, {
           type: "text",
           modelValue: $props.optionModel.columnWidth,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.columnWidth = $event)
@@ -50029,7 +50028,7 @@ function _sfc_render$2q(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 1
     }, 8, ["label"]), [
-      [vShow, !!$data.subFormChildWidgetFlag]
+      [Vue.vShow, !!$data.subFormChildWidgetFlag]
     ])
   ]);
 }
@@ -50060,14 +50059,14 @@ const _sfc_main$2p = {
   }
 };
 function _sfc_render$2p(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.customClass")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.customClass,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.customClass = $event),
         multiple: "",
@@ -50075,9 +50074,9 @@ function _sfc_render$2p(_ctx, _cache, $props, $setup, $data, $options) {
         "allow-create": "",
         "default-first-option": ""
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($data.cssClassList, (item, idx) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.cssClassList, (item, idx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: idx,
               label: item,
               value: item
@@ -50145,14 +50144,14 @@ const _sfc_main$2o = {
   }
 };
 function _sfc_render$2o(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return !_ctx.hasConfig("optionItems") ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return !_ctx.hasConfig("optionItems") ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     key: 0,
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
@@ -50160,7 +50159,7 @@ function _sfc_render$2o(_ctx, _cache, $props, $setup, $data, $options) {
       }, null, 8, ["modelValue", "onChange"])
     ]),
     _: 1
-  }, 8, ["label"])) : createCommentVNode("", true);
+  }, 8, ["label"])) : Vue.createCommentVNode("", true);
 }
 var defaultValueEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$2o, [["render", _sfc_render$2o]]);
 var __glob_0_11 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -50177,13 +50176,13 @@ const _sfc_main$2n = {
   }
 };
 function _sfc_render$2n(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.disabled")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.disabled,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.disabled = $event)
       }, null, 8, ["modelValue"])
@@ -50206,27 +50205,27 @@ const _sfc_main$2m = {
   }
 };
 function _sfc_render$2m(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_radio = resolveComponent("el-radio");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_radio = Vue.resolveComponent("el-radio");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.displayStyle")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_radio_group, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_radio_group, {
         modelValue: $props.optionModel.displayStyle,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.displayStyle = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_radio, { label: "inline" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.inlineLayout")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_radio, { label: "inline" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.inlineLayout")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio, { label: "block" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.blockLayout")), 1)
+          Vue.createVNode(_component_el_radio, { label: "block" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.blockLayout")), 1)
             ]),
             _: 1
           })
@@ -50252,13 +50251,13 @@ const _sfc_main$2l = {
   }
 };
 function _sfc_render$2l(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.editable")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.editable,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.editable = $event)
       }, null, 8, ["modelValue"])
@@ -50281,13 +50280,13 @@ const _sfc_main$2k = {
   }
 };
 function _sfc_render$2k(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.endPlaceholder")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.endPlaceholder,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.endPlaceholder = $event)
@@ -50311,13 +50310,13 @@ const _sfc_main$2j = {
   }
 };
 function _sfc_render$2j(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.fileMaxSize")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.fileMaxSize,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.fileMaxSize = $event),
         min: 1,
@@ -50343,13 +50342,13 @@ const _sfc_main$2i = {
   }
 };
 function _sfc_render$2i(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.filterable")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.filterable,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.filterable = $event)
       }, null, 8, ["modelValue"])
@@ -50372,13 +50371,13 @@ const _sfc_main$2h = {
   }
 };
 function _sfc_render$2h(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.hidden")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.hidden,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.hidden = $event)
       }, null, 8, ["modelValue"])
@@ -50406,21 +50405,21 @@ const _sfc_main$2g = {
   }
 };
 function _sfc_render$2g(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return !$options.noLabelSetting ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return !$options.noLabelSetting ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     key: 0,
     label: _ctx.i18nt("designer.setting.label")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.label,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.label = $event)
       }, null, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["label"])) : createCommentVNode("", true);
+  }, 8, ["label"])) : Vue.createCommentVNode("", true);
 }
 var labelEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$2g, [["render", _sfc_render$2g]]);
 var __glob_0_19 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -50443,35 +50442,35 @@ const _sfc_main$2f = {
   }
 };
 function _sfc_render$2f(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_radio_button = resolveComponent("el-radio-button");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return !$options.noLabelSetting && $props.selectedWidget.type !== "button" ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_radio_button = Vue.resolveComponent("el-radio-button");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return !$options.noLabelSetting && $props.selectedWidget.type !== "button" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     key: 0,
     label: _ctx.i18nt("designer.setting.labelAlign")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_radio_group, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_radio_group, {
         modelValue: $props.optionModel.labelAlign,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelAlign = $event),
         class: "radio-group-custom"
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_radio_button, { label: "label-left-align" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_radio_button, { label: "label-left-align" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio_button, { label: "label-center-align" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
+          Vue.createVNode(_component_el_radio_button, { label: "label-center-align" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio_button, { label: "label-right-align" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
+          Vue.createVNode(_component_el_radio_button, { label: "label-right-align" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
             ]),
             _: 1
           })
@@ -50480,7 +50479,7 @@ function _sfc_render$2f(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["label"])) : createCommentVNode("", true);
+  }, 8, ["label"])) : Vue.createCommentVNode("", true);
 }
 var labelAlignEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$2f, [["render", _sfc_render$2f], ["__scopeId", "data-v-fcb445c6"]]);
 var __glob_0_20 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -50497,13 +50496,13 @@ const _sfc_main$2e = {
   }
 };
 function _sfc_render$2e(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.labelHidden")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.labelHidden,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelHidden = $event)
       }, null, 8, ["modelValue"])
@@ -50526,26 +50525,26 @@ const _sfc_main$2d = {
   }
 };
 function _sfc_render$2d(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_input = resolveComponent("el-input");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, { "label-width": "0" }, {
-      default: withCtx(() => [
-        createVNode(_component_el_divider, { class: "custom-divider" }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.customLabelIcon")), 1)
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_divider, { class: "custom-divider" }, {
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.customLabelIcon")), 1)
           ]),
           _: 1
         })
       ]),
       _: 1
     }),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.labelIconClass")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input, {
           type: "text",
           modelValue: $props.optionModel.labelIconClass,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelIconClass = $event)
@@ -50578,20 +50577,20 @@ const _sfc_main$2c = {
   }
 };
 function _sfc_render$2c(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.labelIconPosition")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.labelIconPosition,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelIconPosition = $event)
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($data.labelIconPosition, (item) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.labelIconPosition, (item) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: item.value,
               label: item.label,
               value: item.value
@@ -50619,13 +50618,13 @@ const _sfc_main$2b = {
   }
 };
 function _sfc_render$2b(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.labelTooltip")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.labelTooltip,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelTooltip = $event)
@@ -50649,13 +50648,13 @@ const _sfc_main$2a = {
   }
 };
 function _sfc_render$2a(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.labelWidth")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "number",
         modelValue: $props.optionModel.labelWidth,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelWidth = $event),
@@ -50682,13 +50681,13 @@ const _sfc_main$29 = {
   }
 };
 function _sfc_render$29(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.limit")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.limit,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.limit = $event),
         min: 1,
@@ -50728,13 +50727,13 @@ const _sfc_main$28 = {
   }
 };
 function _sfc_render$28(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.maxValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $options.maxValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $options.maxValue = $event),
         class: "hide-spin-button",
@@ -50773,13 +50772,13 @@ const _sfc_main$27 = {
   }
 };
 function _sfc_render$27(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.maxLength")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "number",
         onInput: _ctx.inputNumberHandler,
         class: "hide-spin-button",
@@ -50821,13 +50820,13 @@ const _sfc_main$26 = {
   }
 };
 function _sfc_render$26(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.minValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $options.minValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $options.minValue = $event),
         class: "hide-spin-button",
@@ -50866,13 +50865,13 @@ const _sfc_main$25 = {
   }
 };
 function _sfc_render$25(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.minLength")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "number",
         onInput: _ctx.inputNumberHandler,
         class: "hide-spin-button",
@@ -50900,13 +50899,13 @@ const _sfc_main$24 = {
   }
 };
 function _sfc_render$24(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.multiple")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.multiple,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.multiple = $event),
         onChange: _ctx.onMultipleSelected
@@ -50930,13 +50929,13 @@ const _sfc_main$23 = {
   }
 };
 function _sfc_render$23(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.multipleLimit")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.multipleLimit,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.multipleLimit = $event),
         min: 0,
@@ -50962,13 +50961,13 @@ const _sfc_main$22 = {
   }
 };
 function _sfc_render$22(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.multipleSelect")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.multipleSelect,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.multipleSelect = $event)
       }, null, 8, ["modelValue"])
@@ -51040,39 +51039,39 @@ const _sfc_main$21 = {
   }
 };
 function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_tooltip = resolveComponent("el-tooltip");
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_tooltip = Vue.resolveComponent("el-tooltip");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     prop: "name",
     rules: $data.nameRequiredRule
   }, {
-    label: withCtx(() => [
-      createElementVNode("span", null, [
-        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.uniqueName")) + " ", 1),
-        createVNode(_component_el_tooltip, {
+    label: Vue.withCtx(() => [
+      Vue.createElementVNode("span", null, [
+        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.uniqueName")) + " ", 1),
+        Vue.createVNode(_component_el_tooltip, {
           effect: "light",
           content: _ctx.i18nt("designer.setting.editNameHelp")
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "el-info" })
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-info" })
           ]),
           _: 1
         }, 8, ["content"])
       ])
     ]),
-    default: withCtx(() => [
-      !!$props.selectedWidget.category || $options.noFieldList ? (openBlock(), createBlock(_component_el_input, {
+    default: Vue.withCtx(() => [
+      !!$props.selectedWidget.category || $options.noFieldList ? (Vue.openBlock(), Vue.createBlock(_component_el_input, {
         key: 0,
         type: "text",
         modelValue: $props.optionModel.name,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.name = $event),
         readonly: $options.widgetNameReadonly,
         onChange: $options.updateWidgetNameAndRef
-      }, null, 8, ["modelValue", "readonly", "onChange"])) : (openBlock(), createBlock(_component_el_select, {
+      }, null, 8, ["modelValue", "readonly", "onChange"])) : (Vue.openBlock(), Vue.createBlock(_component_el_select, {
         key: 1,
         modelValue: $props.optionModel.name,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $props.optionModel.name = $event),
@@ -51082,9 +51081,9 @@ function _sfc_render$21(_ctx, _cache, $props, $setup, $data, $options) {
         onChange: $options.updateWidgetNameAndRef,
         title: _ctx.i18nt("designer.setting.editNameHelp")
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($options.serverFieldList, (sf, sfIdx) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($options.serverFieldList, (sf, sfIdx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: sfIdx,
               label: sf.label,
               value: sf.name
@@ -51231,51 +51230,51 @@ const _hoisted_7$2 = {
 };
 const _hoisted_8$1 = { class: "dialog-footer" };
 function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_radio = resolveComponent("el-radio");
-  const _component_draggable = resolveComponent("draggable");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_el_checkbox = resolveComponent("el-checkbox");
-  const _component_el_checkbox_group = resolveComponent("el-checkbox-group");
-  const _component_el_cascader = resolveComponent("el-cascader");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_dialog = resolveComponent("el-dialog");
-  const _component_code_editor = resolveComponent("code-editor");
-  const _directive_drag = resolveDirective("drag");
-  return openBlock(), createElementBlock("div", _hoisted_1$p, [
-    $props.selectedWidget.type === "radio" || $props.selectedWidget.type === "select" && !$props.selectedWidget.options.multiple ? (openBlock(), createBlock(_component_el_radio_group, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_radio = Vue.resolveComponent("el-radio");
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_el_checkbox = Vue.resolveComponent("el-checkbox");
+  const _component_el_checkbox_group = Vue.resolveComponent("el-checkbox-group");
+  const _component_el_cascader = Vue.resolveComponent("el-cascader");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_dialog = Vue.resolveComponent("el-dialog");
+  const _component_code_editor = Vue.resolveComponent("code-editor");
+  const _directive_drag = Vue.resolveDirective("drag");
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$p, [
+    $props.selectedWidget.type === "radio" || $props.selectedWidget.type === "select" && !$props.selectedWidget.options.multiple ? (Vue.openBlock(), Vue.createBlock(_component_el_radio_group, {
       key: 0,
       modelValue: $options.optionModel.defaultValue,
       "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $options.optionModel.defaultValue = $event),
       onChange: $options.emitDefaultValueChange
     }, {
-      default: withCtx(() => [
-        createVNode(_component_draggable, mergeProps({
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_draggable, Vue.mergeProps({
           tag: "ul",
           list: $options.optionModel.optionItems,
           "item-key": "id"
         }, { group: "optionsGroup", ghostClass: "ghost", handle: ".drag-option" }), {
-          item: withCtx(({ element: option2, index: idx }) => [
-            createElementVNode("li", null, [
-              createVNode(_component_el_radio, {
+          item: Vue.withCtx(({ element: option2, index: idx }) => [
+            Vue.createElementVNode("li", null, [
+              Vue.createVNode(_component_el_radio, {
                 label: option2.value
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_el_input, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_el_input, {
                     modelValue: option2.value,
                     "onUpdate:modelValue": ($event) => option2.value = $event,
                     size: "small",
                     style: { "width": "100px" }
                   }, null, 8, ["modelValue", "onUpdate:modelValue"]),
-                  createVNode(_component_el_input, {
+                  Vue.createVNode(_component_el_input, {
                     modelValue: option2.label,
                     "onUpdate:modelValue": ($event) => option2.label = $event,
                     size: "small",
                     style: { "width": "100px" }
                   }, null, 8, ["modelValue", "onUpdate:modelValue"]),
-                  _cache[9] || (_cache[9] = createElementVNode("i", { class: "iconfont icon-drag drag-option" }, null, -1)),
-                  createVNode(_component_el_button, {
+                  _cache[9] || (_cache[9] = Vue.createElementVNode("i", { class: "iconfont icon-drag drag-option" }, null, -1)),
+                  Vue.createVNode(_component_el_button, {
                     circle: "",
                     plain: "",
                     size: "small",
@@ -51293,38 +51292,38 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
         }, 16, ["list"])
       ]),
       _: 1
-    }, 8, ["modelValue", "onChange"])) : $props.selectedWidget.type === "checkbox" || $props.selectedWidget.type === "select" && $props.selectedWidget.options.multiple ? (openBlock(), createBlock(_component_el_checkbox_group, {
+    }, 8, ["modelValue", "onChange"])) : $props.selectedWidget.type === "checkbox" || $props.selectedWidget.type === "select" && $props.selectedWidget.options.multiple ? (Vue.openBlock(), Vue.createBlock(_component_el_checkbox_group, {
       key: 1,
       modelValue: $options.optionModel.defaultValue,
       "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $options.optionModel.defaultValue = $event),
       onChange: $options.emitDefaultValueChange
     }, {
-      default: withCtx(() => [
-        createVNode(_component_draggable, mergeProps({
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_draggable, Vue.mergeProps({
           tag: "ul",
           list: $options.optionModel.optionItems,
           "item-key": "id"
         }, { group: "optionsGroup", ghostClass: "ghost", handle: ".drag-option" }), {
-          item: withCtx(({ element: option2, index: idx }) => [
-            createElementVNode("li", null, [
-              createVNode(_component_el_checkbox, {
+          item: Vue.withCtx(({ element: option2, index: idx }) => [
+            Vue.createElementVNode("li", null, [
+              Vue.createVNode(_component_el_checkbox, {
                 label: option2.value
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_el_input, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_el_input, {
                     modelValue: option2.value,
                     "onUpdate:modelValue": ($event) => option2.value = $event,
                     size: "small",
                     style: { "width": "100px" }
                   }, null, 8, ["modelValue", "onUpdate:modelValue"]),
-                  createVNode(_component_el_input, {
+                  Vue.createVNode(_component_el_input, {
                     modelValue: option2.label,
                     "onUpdate:modelValue": ($event) => option2.label = $event,
                     size: "small",
                     style: { "width": "100px" }
                   }, null, 8, ["modelValue", "onUpdate:modelValue"]),
-                  _cache[10] || (_cache[10] = createElementVNode("i", { class: "iconfont icon-drag drag-option" }, null, -1)),
-                  createVNode(_component_el_button, {
+                  _cache[10] || (_cache[10] = Vue.createElementVNode("i", { class: "iconfont icon-drag drag-option" }, null, -1)),
+                  Vue.createVNode(_component_el_button, {
                     circle: "",
                     plain: "",
                     size: "small",
@@ -51342,71 +51341,71 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
         }, 16, ["list"])
       ]),
       _: 1
-    }, 8, ["modelValue", "onChange"])) : $props.selectedWidget.type === "cascader" ? (openBlock(), createElementBlock("div", _hoisted_2$g, [
-      createVNode(_component_el_cascader, {
+    }, 8, ["modelValue", "onChange"])) : $props.selectedWidget.type === "cascader" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_2$g, [
+      Vue.createVNode(_component_el_cascader, {
         modelValue: $options.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $options.optionModel.defaultValue = $event),
         options: $options.optionModel.optionItems,
         onChange: $options.emitDefaultValueChange,
         placeholder: _ctx.i18nt("render.hint.selectPlaceholder")
       }, null, 8, ["modelValue", "options", "onChange", "placeholder"])
-    ])) : createCommentVNode("", true),
-    $props.selectedWidget.type === "cascader" ? (openBlock(), createElementBlock("div", _hoisted_3$e, [
-      createVNode(_component_el_button, {
+    ])) : Vue.createCommentVNode("", true),
+    $props.selectedWidget.type === "cascader" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_3$e, [
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         onClick: $options.importCascaderOptions
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.importOptions")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.importOptions")), 1)
         ]),
         _: 1
       }, 8, ["onClick"]),
-      createVNode(_component_el_button, {
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         onClick: $options.resetDefault
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.resetDefault")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.resetDefault")), 1)
         ]),
         _: 1
       }, 8, ["onClick"])
-    ])) : createCommentVNode("", true),
-    $props.selectedWidget.type === "radio" || $props.selectedWidget.type === "checkbox" || $props.selectedWidget.type === "select" ? (openBlock(), createElementBlock("div", _hoisted_4$7, [
-      createVNode(_component_el_button, {
+    ])) : Vue.createCommentVNode("", true),
+    $props.selectedWidget.type === "radio" || $props.selectedWidget.type === "checkbox" || $props.selectedWidget.type === "select" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_4$7, [
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         onClick: $options.addOption
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addOption")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addOption")), 1)
         ]),
         _: 1
       }, 8, ["onClick"]),
-      createVNode(_component_el_button, {
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         onClick: $options.importOptions
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.importOptions")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.importOptions")), 1)
         ]),
         _: 1
       }, 8, ["onClick"]),
-      createVNode(_component_el_button, {
+      Vue.createVNode(_component_el_button, {
         link: "",
         type: "primary",
         onClick: $options.resetDefault
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.resetDefault")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.resetDefault")), 1)
         ]),
         _: 1
       }, 8, ["onClick"])
-    ])) : createCommentVNode("", true),
-    $data.showImportDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_5$5, [
-      createVNode(_component_el_dialog, {
+    ])) : Vue.createCommentVNode("", true),
+    $data.showImportDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_5$5, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.setting.importOptions"),
         modelValue: $data.showImportDialogFlag,
         "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.showImportDialogFlag = $event),
@@ -51417,33 +51416,33 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_6$4, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_6$4, [
+            Vue.createVNode(_component_el_button, {
               size: "large",
               type: "primary",
               onClick: $options.saveOptions
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               size: "large",
               onClick: _cache[4] || (_cache[4] = ($event) => $data.showImportDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_el_form_item, null, {
-            default: withCtx(() => [
-              createVNode(_component_el_input, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_form_item, null, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_input, {
                 type: "textarea",
                 rows: "10",
                 modelValue: $data.optionLines,
@@ -51457,9 +51456,9 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showImportCascaderDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_7$2, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showImportCascaderDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_7$2, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.setting.importOptions"),
         modelValue: $data.showImportCascaderDialogFlag,
         "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => $data.showImportCascaderDialogFlag = $event),
@@ -51470,31 +51469,31 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_8$1, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_8$1, [
+            Vue.createVNode(_component_el_button, {
               size: "large",
               type: "primary",
               onClick: $options.saveCascaderOptions
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               size: "large",
               onClick: _cache[7] || (_cache[7] = ($event) => $data.showImportCascaderDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
               ]),
               _: 1
             })
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_code_editor, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_code_editor, {
             modelValue: $data.cascaderOptions,
             "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $data.cascaderOptions = $event),
             mode: "json",
@@ -51505,7 +51504,7 @@ function _sfc_render$20(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true)
+    ]) : Vue.createCommentVNode("", true)
   ]);
 }
 var OptionItemsSetting = /* @__PURE__ */ _export_sfc$1(_sfc_main$20, [["render", _sfc_render$20], ["__scopeId", "data-v-7ee8ebb1"]]);
@@ -51522,18 +51521,18 @@ const _sfc_main$1$ = {
   }
 };
 function _sfc_render$1$(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_option_items_setting = resolveComponent("option-items-setting");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, { "label-width": "0" }, {
-    default: withCtx(() => [
-      createVNode(_component_el_divider, { class: "custom-divider-margin-top" }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.optionsSetting")), 1)
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_option_items_setting = Vue.resolveComponent("option-items-setting");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, { "label-width": "0" }, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_divider, { class: "custom-divider-margin-top" }, {
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.optionsSetting")), 1)
         ]),
         _: 1
       }),
-      createVNode(_component_option_items_setting, {
+      Vue.createVNode(_component_option_items_setting, {
         designer: $props.designer,
         "selected-widget": $props.selectedWidget
       }, null, 8, ["designer", "selected-widget"])
@@ -51556,13 +51555,13 @@ const _sfc_main$1_ = {
   }
 };
 function _sfc_render$1_(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.placeholder")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.placeholder,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.placeholder = $event)
@@ -51586,13 +51585,13 @@ const _sfc_main$1Z = {
   }
 };
 function _sfc_render$1Z(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.precision")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.precision,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.precision = $event),
         min: 0,
@@ -51618,13 +51617,13 @@ const _sfc_main$1Y = {
   }
 };
 function _sfc_render$1Y(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.prefixIcon")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.prefixIcon,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.prefixIcon = $event)
@@ -51648,13 +51647,13 @@ const _sfc_main$1X = {
   }
 };
 function _sfc_render$1X(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.readonly")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.readonly,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.readonly = $event)
       }, null, 8, ["modelValue"])
@@ -51677,13 +51676,13 @@ const _sfc_main$1W = {
   }
 };
 function _sfc_render$1W(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.remote")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.remote,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.remote = $event),
         onChange: _ctx.onRemoteChange
@@ -51707,13 +51706,13 @@ const _sfc_main$1V = {
   }
 };
 function _sfc_render$1V(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.required")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.required,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.required = $event)
       }, null, 8, ["modelValue"])
@@ -51736,13 +51735,13 @@ const _sfc_main$1U = {
   }
 };
 function _sfc_render$1U(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.requiredHint")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.requiredHint,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.requiredHint = $event)
@@ -51766,13 +51765,13 @@ const _sfc_main$1T = {
   }
 };
 function _sfc_render$1T(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.rows")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.rows,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.rows = $event),
         style: { "width": "100%" }
@@ -51796,13 +51795,13 @@ const _sfc_main$1S = {
   }
 };
 function _sfc_render$1S(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showFileList")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showFileList,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showFileList = $event)
       }, null, 8, ["modelValue"])
@@ -51825,20 +51824,20 @@ const _sfc_main$1R = {
   }
 };
 function _sfc_render$1R(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return $props.optionModel.type === "password" ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return $props.optionModel.type === "password" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     key: 0,
     label: _ctx.i18nt("designer.setting.showPassword")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showPassword,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showPassword = $event)
       }, null, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["label"])) : createCommentVNode("", true);
+  }, 8, ["label"])) : Vue.createCommentVNode("", true);
 }
 var showPasswordEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$1R, [["render", _sfc_render$1R]]);
 var __glob_0_45 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -51855,13 +51854,13 @@ const _sfc_main$1Q = {
   }
 };
 function _sfc_render$1Q(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showWordLimit")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showWordLimit,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showWordLimit = $event)
       }, null, 8, ["modelValue"])
@@ -51893,20 +51892,20 @@ const _sfc_main$1P = {
   }
 };
 function _sfc_render$1P(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.widgetSize")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.size,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.size = $event)
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($data.widgetSizes, (item) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.widgetSizes, (item) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: item.value,
               label: item.label,
               value: item.value
@@ -51934,13 +51933,13 @@ const _sfc_main$1O = {
   }
 };
 function _sfc_render$1O(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.startPlaceholder")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.startPlaceholder,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.startPlaceholder = $event)
@@ -51964,13 +51963,13 @@ const _sfc_main$1N = {
   }
 };
 function _sfc_render$1N(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.step")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.step,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.step = $event),
         class: "hide-spin-button",
@@ -51995,13 +51994,13 @@ const _sfc_main$1M = {
   }
 };
 function _sfc_render$1M(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.suffixIcon")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.suffixIcon,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.suffixIcon = $event)
@@ -52026,35 +52025,35 @@ const _sfc_main$1L = {
   }
 };
 function _sfc_render$1L(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_radio_button = resolveComponent("el-radio-button");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return $props.selectedWidget.type === "static-text" ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_radio_button = Vue.resolveComponent("el-radio-button");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return $props.selectedWidget.type === "static-text" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     key: 0,
     label: _ctx.i18nt("designer.setting.textAlign")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_radio_group, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_radio_group, {
         modelValue: $props.optionModel.textAlign,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.textAlign = $event),
         class: "radio-group-custom"
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_radio_button, { label: "left" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_radio_button, { label: "left" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio_button, { label: "center" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
+          Vue.createVNode(_component_el_radio_button, { label: "center" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio_button, { label: "right" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
+          Vue.createVNode(_component_el_radio_button, { label: "right" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
             ]),
             _: 1
           })
@@ -52063,7 +52062,7 @@ function _sfc_render$1L(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["label"])) : createCommentVNode("", true);
+  }, 8, ["label"])) : Vue.createCommentVNode("", true);
 }
 var textAlignEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$1L, [["render", _sfc_render$1L], ["__scopeId", "data-v-f9cc7378"]]);
 var __glob_0_51 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -52081,24 +52080,24 @@ const _sfc_main$1K = {
   computed: {}
 };
 function _sfc_render$1K(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return $props.selectedWidget.type === "input" ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return $props.selectedWidget.type === "input" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     key: 0,
     label: _ctx.i18nt("designer.setting.displayType")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.type,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.type = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "text",
             value: "text"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "password",
             value: "password"
           })
@@ -52107,7 +52106,7 @@ function _sfc_render$1K(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["modelValue"])
     ]),
     _: 1
-  }, 8, ["label"])) : createCommentVNode("", true);
+  }, 8, ["label"])) : Vue.createCommentVNode("", true);
 }
 var typeEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$1K, [["render", _sfc_render$1K]]);
 var __glob_0_52 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -52124,13 +52123,13 @@ const _sfc_main$1J = {
   }
 };
 function _sfc_render$1J(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.uploadTip")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.uploadTip,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.uploadTip = $event)
@@ -52154,26 +52153,26 @@ const _sfc_main$1I = {
   }
 };
 function _sfc_render$1I(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_input = resolveComponent("el-input");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, { "label-width": "0" }, {
-      default: withCtx(() => [
-        createVNode(_component_el_divider, { class: "custom-divider" }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.uploadSetting")), 1)
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_divider, { class: "custom-divider" }, {
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.uploadSetting")), 1)
           ]),
           _: 1
         })
       ]),
       _: 1
     }),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.uploadURL")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input, {
           type: "text",
           modelValue: $props.optionModel.uploadURL,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.uploadURL = $event)
@@ -52215,28 +52214,28 @@ const _sfc_main$1H = {
   }
 };
 function _sfc_render$1H(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_tooltip = resolveComponent("el-tooltip");
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, null, {
-    label: withCtx(() => [
-      createElementVNode("span", null, [
-        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.validation")) + " ", 1),
-        createVNode(_component_el_tooltip, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_tooltip = Vue.resolveComponent("el-tooltip");
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, null, {
+    label: Vue.withCtx(() => [
+      Vue.createElementVNode("span", null, [
+        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.validation")) + " ", 1),
+        Vue.createVNode(_component_el_tooltip, {
           effect: "light",
           content: _ctx.i18nt("designer.setting.validationHelp")
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "el-info" })
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-info" })
           ]),
           _: 1
         }, 8, ["content"])
       ])
     ]),
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.validation,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.validation = $event),
         filterable: "",
@@ -52244,9 +52243,9 @@ function _sfc_render$1H(_ctx, _cache, $props, $setup, $data, $options) {
         "allow-create": "",
         "default-first-option": ""
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($data.fieldValidators, (fv, fvIdx) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.fieldValidators, (fv, fvIdx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: fvIdx,
               label: fv.label,
               value: fv.value
@@ -52274,13 +52273,13 @@ const _sfc_main$1G = {
   }
 };
 function _sfc_render$1G(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.validationHint")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.validationHint,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.validationHint = $event)
@@ -52304,13 +52303,13 @@ const _sfc_main$1F = {
   }
 };
 function _sfc_render$1F(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.withCredentials")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.withCredentials,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.withCredentials = $event)
       }, null, 8, ["modelValue"])
@@ -52333,14 +52332,14 @@ const _sfc_main$1E = {
   }
 };
 function _sfc_render$1E(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.gridColHeight")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input, {
           type: "number",
           modelValue: $props.optionModel.colHeight,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.colHeight = $event),
@@ -52390,27 +52389,27 @@ const _sfc_main$1D = {
 };
 const _hoisted_1$o = { class: "col-span-title" };
 function _sfc_render$1D(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_button = resolveComponent("el-button");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, { "label-width": "0" }, {
-      default: withCtx(() => [
-        createVNode(_component_el_divider, { class: "custom-divider" }, {
-          default: withCtx(() => [
-            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.columnSetting")), 1)
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_divider, { class: "custom-divider" }, {
+          default: Vue.withCtx(() => [
+            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.columnSetting")), 1)
           ]),
           _: 1
         })
       ]),
       _: 1
     }),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.gutter")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input_number, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input_number, {
           modelValue: $props.optionModel.gutter,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.gutter = $event),
           style: { "width": "100%" }
@@ -52418,18 +52417,18 @@ function _sfc_render$1D(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 1
     }, 8, ["label"]),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.colsOfGrid")
     }, null, 8, ["label"]),
-    createVNode(_component_el_form_item, { "label-width": "0" }, {
-      default: withCtx(() => [
-        (openBlock(true), createElementBlock(Fragment, null, renderList($props.selectedWidget.cols, (colItem, colIdx) => {
-          return openBlock(), createElementBlock("li", {
+    Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+      default: Vue.withCtx(() => [
+        (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.selectedWidget.cols, (colItem, colIdx) => {
+          return Vue.openBlock(), Vue.createElementBlock("li", {
             key: colIdx,
             class: "col-item"
           }, [
-            createElementVNode("span", _hoisted_1$o, toDisplayString(_ctx.i18nt("designer.setting.colSpanTitle")) + toDisplayString(colIdx + 1), 1),
-            createVNode(_component_el_input_number, {
+            Vue.createElementVNode("span", _hoisted_1$o, Vue.toDisplayString(_ctx.i18nt("designer.setting.colSpanTitle")) + Vue.toDisplayString(colIdx + 1), 1),
+            Vue.createVNode(_component_el_input_number, {
               modelValue: colItem.options.span,
               "onUpdate:modelValue": ($event) => colItem.options.span = $event,
               modelModifiers: { number: true },
@@ -52438,7 +52437,7 @@ function _sfc_render$1D(_ctx, _cache, $props, $setup, $data, $options) {
               onChange: (newValue, oldValue) => $options.spanChanged($props.selectedWidget, colItem, colIdx, newValue, oldValue),
               class: "cell-span-input"
             }, null, 8, ["modelValue", "onUpdate:modelValue", "onChange"]),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               circle: "",
               plain: "",
               size: "small",
@@ -52449,14 +52448,14 @@ function _sfc_render$1D(_ctx, _cache, $props, $setup, $data, $options) {
             }, null, 8, ["onClick"])
           ]);
         }), 128)),
-        createElementVNode("div", null, [
-          createVNode(_component_el_button, {
+        Vue.createElementVNode("div", null, [
+          Vue.createVNode(_component_el_button, {
             link: "",
             type: "primary",
             onClick: _cache[1] || (_cache[1] = ($event) => $options.addNewCol($props.selectedWidget))
           }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addColumn")), 1)
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addColumn")), 1)
             ]),
             _: 1
           })
@@ -52481,13 +52480,13 @@ const _sfc_main$1C = {
   }
 };
 function _sfc_render$1C(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.colOffsetTitle")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.offset,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.offset = $event),
         modelModifiers: { number: true },
@@ -52514,13 +52513,13 @@ const _sfc_main$1B = {
   }
 };
 function _sfc_render$1B(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.colPullTitle")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.pull,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.pull = $event),
         modelModifiers: { number: true },
@@ -52547,13 +52546,13 @@ const _sfc_main$1A = {
   }
 };
 function _sfc_render$1A(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.colPushTitle")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.push,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.push = $event),
         modelModifiers: { number: true },
@@ -52580,13 +52579,13 @@ const _sfc_main$1z = {
   }
 };
 function _sfc_render$1z(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.responsive")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.responsive,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.responsive = $event)
       }, null, 8, ["modelValue"])
@@ -52614,15 +52613,15 @@ const _sfc_main$1y = {
   }
 };
 function _sfc_render$1y(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createElementBlock("div", null, [
-    !$props.optionModel.responsive ? (openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    !$props.optionModel.responsive ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
       key: 0,
       label: _ctx.i18nt("designer.setting.colSpanTitle")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input_number, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input_number, {
           modelValue: $props.optionModel.span,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.span = $event),
           modelModifiers: { number: true },
@@ -52632,13 +52631,13 @@ function _sfc_render$1y(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue"])
       ]),
       _: 1
-    }, 8, ["label"])) : createCommentVNode("", true),
-    !!$props.optionModel.responsive && $options.formConfig.layoutType === "PC" ? (openBlock(), createBlock(_component_el_form_item, {
+    }, 8, ["label"])) : Vue.createCommentVNode("", true),
+    !!$props.optionModel.responsive && $options.formConfig.layoutType === "PC" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
       key: 1,
       label: _ctx.i18nt("designer.setting.colSpanTitle") + "(PC)"
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input_number, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input_number, {
           modelValue: $props.optionModel.md,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $props.optionModel.md = $event),
           modelModifiers: { number: true },
@@ -52648,13 +52647,13 @@ function _sfc_render$1y(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue"])
       ]),
       _: 1
-    }, 8, ["label"])) : createCommentVNode("", true),
-    !!$props.optionModel.responsive && $options.formConfig.layoutType === "Pad" ? (openBlock(), createBlock(_component_el_form_item, {
+    }, 8, ["label"])) : Vue.createCommentVNode("", true),
+    !!$props.optionModel.responsive && $options.formConfig.layoutType === "Pad" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
       key: 2,
       label: _ctx.i18nt("designer.setting.colSpanTitle") + "(Pad)"
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input_number, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input_number, {
           modelValue: $props.optionModel.sm,
           "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $props.optionModel.sm = $event),
           modelModifiers: { number: true },
@@ -52664,13 +52663,13 @@ function _sfc_render$1y(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue"])
       ]),
       _: 1
-    }, 8, ["label"])) : createCommentVNode("", true),
-    !!$props.optionModel.responsive && $options.formConfig.layoutType === "H5" ? (openBlock(), createBlock(_component_el_form_item, {
+    }, 8, ["label"])) : Vue.createCommentVNode("", true),
+    !!$props.optionModel.responsive && $options.formConfig.layoutType === "H5" ? (Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
       key: 3,
       label: _ctx.i18nt("designer.setting.colSpanTitle") + "(H5)"
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input_number, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input_number, {
           modelValue: $props.optionModel.xs,
           "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $props.optionModel.xs = $event),
           modelModifiers: { number: true },
@@ -52680,7 +52679,7 @@ function _sfc_render$1y(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["modelValue"])
       ]),
       _: 1
-    }, 8, ["label"])) : createCommentVNode("", true)
+    }, 8, ["label"])) : Vue.createCommentVNode("", true)
   ]);
 }
 var gridColSpanEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$1y, [["render", _sfc_render$1y]]);
@@ -52698,13 +52697,13 @@ const _sfc_main$1x = {
   }
 };
 function _sfc_render$1x(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showBlankRow")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showBlankRow,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showBlankRow = $event)
       }, null, 8, ["modelValue"])
@@ -52727,13 +52726,13 @@ const _sfc_main$1w = {
   }
 };
 function _sfc_render$1w(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showRowNumber")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showRowNumber,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showRowNumber = $event)
       }, null, 8, ["modelValue"])
@@ -52757,34 +52756,34 @@ const _sfc_main$1v = {
   }
 };
 function _sfc_render$1v(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_radio_button = resolveComponent("el-radio-button");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_radio_button = Vue.resolveComponent("el-radio-button");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.labelAlign")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_radio_group, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_radio_group, {
         modelValue: $props.optionModel.labelAlign,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.labelAlign = $event),
         class: "radio-group-custom"
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_radio_button, { label: "label-left-align" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_radio_button, { label: "label-left-align" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio_button, { label: "label-center-align" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
+          Vue.createVNode(_component_el_radio_button, { label: "label-center-align" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
             ]),
             _: 1
           }),
-          createVNode(_component_el_radio_button, { label: "label-right-align" }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
+          Vue.createVNode(_component_el_radio_button, { label: "label-right-align" }, {
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
             ]),
             _: 1
           })
@@ -52841,19 +52840,19 @@ const _sfc_main$1u = {
 };
 const _hoisted_1$n = { class: "col-item" };
 function _sfc_render$1u(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_checkbox = resolveComponent("el-checkbox");
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_draggable = resolveComponent("draggable");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_checkbox = Vue.resolveComponent("el-checkbox");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_draggable = Vue.resolveComponent("draggable");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.customClass")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_select, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_select, {
           modelValue: $props.optionModel.customClass,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.customClass = $event),
           multiple: "",
@@ -52861,9 +52860,9 @@ function _sfc_render$1u(_ctx, _cache, $props, $setup, $data, $options) {
           "allow-create": "",
           "default-first-option": ""
         }, {
-          default: withCtx(() => [
-            (openBlock(true), createElementBlock(Fragment, null, renderList($data.cssClassList, (item, idx) => {
-              return openBlock(), createBlock(_component_el_option, {
+          default: Vue.withCtx(() => [
+            (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.cssClassList, (item, idx) => {
+              return Vue.openBlock(), Vue.createBlock(_component_el_option, {
                 key: idx,
                 label: item,
                 value: item
@@ -52875,42 +52874,42 @@ function _sfc_render$1u(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 1
     }, 8, ["label"]),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.tabPaneSetting")
     }, null, 8, ["label"]),
-    createVNode(_component_el_form_item, {
+    Vue.createVNode(_component_el_form_item, {
       "label-width": "0",
       class: "panes-setting"
     }, {
-      default: withCtx(() => [
-        createVNode(_component_draggable, mergeProps({
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_draggable, Vue.mergeProps({
           tag: "ul",
           list: $props.selectedWidget.tabs,
           "item-key": "id"
         }, { group: "panesGroup", ghostClass: "ghost", handle: ".drag-option" }), {
-          item: withCtx(({ element: tpItem, index: tpIdx }) => [
-            createElementVNode("li", _hoisted_1$n, [
-              createVNode(_component_el_checkbox, {
+          item: Vue.withCtx(({ element: tpItem, index: tpIdx }) => [
+            Vue.createElementVNode("li", _hoisted_1$n, [
+              Vue.createVNode(_component_el_checkbox, {
                 modelValue: tpItem.options.active,
                 "onUpdate:modelValue": ($event) => tpItem.options.active = $event,
                 disabled: "",
                 onChange: (evt) => $options.onTabPaneActiveChange(evt, tpItem),
                 style: { "margin-right": "8px" }
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.paneActive")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.paneActive")), 1)
                 ]),
                 _: 2
               }, 1032, ["modelValue", "onUpdate:modelValue", "onChange"]),
-              createVNode(_component_el_input, {
+              Vue.createVNode(_component_el_input, {
                 link: "",
                 type: "primary",
                 modelValue: tpItem.options.label,
                 "onUpdate:modelValue": ($event) => tpItem.options.label = $event,
                 style: { "width": "155px" }
               }, null, 8, ["modelValue", "onUpdate:modelValue"]),
-              _cache[2] || (_cache[2] = createElementVNode("i", { class: "iconfont icon-drag drag-option" }, null, -1)),
-              createVNode(_component_el_button, {
+              _cache[2] || (_cache[2] = Vue.createElementVNode("i", { class: "iconfont icon-drag drag-option" }, null, -1)),
+              Vue.createVNode(_component_el_button, {
                 circle: "",
                 plain: "",
                 size: "small",
@@ -52923,14 +52922,14 @@ function _sfc_render$1u(_ctx, _cache, $props, $setup, $data, $options) {
           ]),
           _: 1
         }, 16, ["list"]),
-        createElementVNode("div", null, [
-          createVNode(_component_el_button, {
+        Vue.createElementVNode("div", null, [
+          Vue.createVNode(_component_el_button, {
             link: "",
             type: "primary",
             onClick: _cache[1] || (_cache[1] = ($event) => $options.addTabPane($props.selectedWidget))
           }, {
-            default: withCtx(() => [
-              createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addTabPane")), 1)
+            default: Vue.withCtx(() => [
+              Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addTabPane")), 1)
             ]),
             _: 1
           })
@@ -52955,13 +52954,13 @@ const _sfc_main$1t = {
   }
 };
 function _sfc_render$1t(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.cellHeight")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.cellHeight,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.cellHeight = $event)
@@ -52985,13 +52984,13 @@ const _sfc_main$1s = {
   }
 };
 function _sfc_render$1s(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.cellWidth")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.cellWidth,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.cellWidth = $event)
@@ -53015,13 +53014,13 @@ const _sfc_main$1r = {
   }
 };
 function _sfc_render$1r(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.wordBreak")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.wordBreak,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.wordBreak = $event)
       }, null, 8, ["modelValue"])
@@ -53059,22 +53058,22 @@ const _sfc_main$1q = {
   }
 };
 function _sfc_render$1q(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onAppendButtonClick",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onAppendButtonClick", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53102,22 +53101,22 @@ const _sfc_main$1p = {
   }
 };
 function _sfc_render$1p(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onBeforeUpload",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onBeforeUpload", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53145,22 +53144,22 @@ const _sfc_main$1o = {
   }
 };
 function _sfc_render$1o(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onBlur",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onBlur", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53188,22 +53187,22 @@ const _sfc_main$1n = {
   }
 };
 function _sfc_render$1n(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onChange",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onChange", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53231,22 +53230,22 @@ const _sfc_main$1m = {
   }
 };
 function _sfc_render$1m(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onClick",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onClick", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53274,22 +53273,22 @@ const _sfc_main$1l = {
   }
 };
 function _sfc_render$1l(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onCreated",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onCreated", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53317,22 +53316,22 @@ const _sfc_main$1k = {
   }
 };
 function _sfc_render$1k(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onFileRemove",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onFileRemove", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53360,22 +53359,22 @@ const _sfc_main$1j = {
   }
 };
 function _sfc_render$1j(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onFocus",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onFocus", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53403,22 +53402,22 @@ const _sfc_main$1i = {
   }
 };
 function _sfc_render$1i(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onInput",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onInput", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53446,22 +53445,22 @@ const _sfc_main$1h = {
   }
 };
 function _sfc_render$1h(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onMounted",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onMounted", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53489,22 +53488,22 @@ const _sfc_main$1g = {
   }
 };
 function _sfc_render$1g(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onRemoteQuery",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onRemoteQuery", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53532,22 +53531,22 @@ const _sfc_main$1f = {
   }
 };
 function _sfc_render$1f(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onSubFormRowAdd",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onSubFormRowAdd", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53575,22 +53574,22 @@ const _sfc_main$1e = {
   }
 };
 function _sfc_render$1e(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onSubFormRowChange",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onSubFormRowChange", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53618,22 +53617,22 @@ const _sfc_main$1d = {
   }
 };
 function _sfc_render$1d(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onSubFormRowDelete",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onSubFormRowDelete", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53661,22 +53660,22 @@ const _sfc_main$1c = {
   }
 };
 function _sfc_render$1c(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onSubFormRowInsert",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onSubFormRowInsert", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53704,22 +53703,22 @@ const _sfc_main$1b = {
   }
 };
 function _sfc_render$1b(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onUploadError",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onUploadError", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53747,22 +53746,22 @@ const _sfc_main$1a = {
   }
 };
 function _sfc_render$1a(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onUploadSuccess",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onUploadSuccess", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53790,22 +53789,22 @@ const _sfc_main$19 = {
   }
 };
 function _sfc_render$19(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: "onValidate",
     "label-width": "150px"
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_button, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_button, {
         type: "info",
         icon: "el-icon-edit",
         plain: "",
         round: "",
         onClick: _cache[0] || (_cache[0] = ($event) => _ctx.editEventHandler("onValidate", $data.eventParams))
       }, {
-        default: withCtx(() => [
-          createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+        default: Vue.withCtx(() => [
+          Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
         ]),
         _: 1
       })
@@ -53828,43 +53827,43 @@ const _sfc_main$18 = {
   }
 };
 function _sfc_render$18(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.displayType")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.type,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.type = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "default",
             value: ""
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "primary",
             value: "primary"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "success",
             value: "success"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "warning",
             value: "warning"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "danger",
             value: "danger"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "info",
             value: "info"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "text",
             value: "text"
           })
@@ -53890,13 +53889,13 @@ const _sfc_main$17 = {
   }
 };
 function _sfc_render$17(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.circle")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.circle,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.circle = $event)
       }, null, 8, ["modelValue"])
@@ -53919,13 +53918,13 @@ const _sfc_main$16 = {
   }
 };
 function _sfc_render$16(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.buttonIcon")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         type: "text",
         modelValue: $props.optionModel.icon,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.icon = $event)
@@ -53949,13 +53948,13 @@ const _sfc_main$15 = {
   }
 };
 function _sfc_render$15(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.plain")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.plain,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.plain = $event)
       }, null, 8, ["modelValue"])
@@ -53978,13 +53977,13 @@ const _sfc_main$14 = {
   }
 };
 function _sfc_render$14(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.round")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.round,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.round = $event)
       }, null, 8, ["modelValue"])
@@ -54007,7 +54006,7 @@ const _sfc_main$13 = {
 };
 const _hoisted_1$m = { style: { "display": "none" } };
 function _sfc_render$13(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$m);
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$m);
 }
 var cascaderDefaultValueEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$13, [["render", _sfc_render$13]]);
 var __glob_0_95 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -54024,13 +54023,13 @@ const _sfc_main$12 = {
   }
 };
 function _sfc_render$12(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.multiple")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.multiple,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.multiple = $event)
       }, null, 8, ["modelValue"])
@@ -54053,13 +54052,13 @@ const _sfc_main$11 = {
   }
 };
 function _sfc_render$11(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.checkStrictly")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.checkStrictly,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.checkStrictly = $event)
       }, null, 8, ["modelValue"])
@@ -54082,13 +54081,13 @@ const _sfc_main$10 = {
   }
 };
 function _sfc_render$10(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showAllLevels")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showAllLevels,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showAllLevels = $event)
       }, null, 8, ["modelValue"])
@@ -54111,7 +54110,7 @@ const _sfc_main$$ = {
 };
 const _hoisted_1$l = { style: { "display": "none" } };
 function _sfc_render$$(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$l);
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$l);
 }
 var checkboxDefaultValueEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$$, [["render", _sfc_render$$]]);
 var __glob_0_99 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -54128,13 +54127,13 @@ const _sfc_main$_ = {
   }
 };
 function _sfc_render$_(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_color_picker = resolveComponent("el-color-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_color_picker = Vue.resolveComponent("el-color-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_color_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_color_picker, {
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
         onChange: _ctx.emitDefaultValueChange
@@ -54158,13 +54157,13 @@ const _sfc_main$Z = {
   }
 };
 function _sfc_render$Z(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_date_picker = resolveComponent("el-date-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_date_picker = Vue.resolveComponent("el-date-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_date_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_date_picker, {
         type: $props.optionModel.type,
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
@@ -54192,37 +54191,37 @@ const _sfc_main$Y = {
   }
 };
 function _sfc_render$Y(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.format")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.format,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.format = $event),
         filterable: "",
         "allow-create": ""
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD",
             value: "YYYY-MM-DD"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY/MM/DD",
             value: "YYYY/MM/DD"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY\u5E74MM\u6708DD\u65E5",
             value: "YYYY\u5E74MM\u6708DD\u65E5"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD HH:mm:ss",
             value: "YYYY-MM-DD HH:mm:ss"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD hh:mm:ss",
             value: "YYYY-MM-DD hh:mm:ss"
           })
@@ -54248,39 +54247,39 @@ const _sfc_main$X = {
   }
 };
 function _sfc_render$X(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.displayType")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.type,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.type = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "datetime",
             value: "datetime"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "date",
             value: "date"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "dates",
             value: "dates"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "year",
             value: "year"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "month",
             value: "month"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "week",
             value: "week"
           })
@@ -54306,25 +54305,25 @@ const _sfc_main$W = {
   }
 };
 function _sfc_render$W(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.valueFormat")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.valueFormat,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.valueFormat = $event),
         filterable: "",
         "allow-create": ""
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD",
             value: "YYYY-MM-DD"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD HH:mm:ss",
             value: "YYYY-MM-DD HH:mm:ss"
           })
@@ -54350,13 +54349,13 @@ const _sfc_main$V = {
   }
 };
 function _sfc_render$V(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_date_picker = resolveComponent("el-date-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_date_picker = Vue.resolveComponent("el-date-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_date_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_date_picker, {
         type: $props.optionModel.type,
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
@@ -54384,37 +54383,37 @@ const _sfc_main$U = {
   }
 };
 function _sfc_render$U(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.format")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.format,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.format = $event),
         filterable: "",
         "allow-create": ""
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD",
             value: "YYYY-MM-DD"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY/MM/DD",
             value: "YYYY/MM/DD"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY\u5E74MM\u6708DD\u65E5",
             value: "YYYY\u5E74MM\u6708DD\u65E5"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD HH:mm:ss",
             value: "YYYY-MM-DD HH:mm:ss"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD hh:mm:ss",
             value: "YYYY-MM-DD hh:mm:ss"
           })
@@ -54440,27 +54439,27 @@ const _sfc_main$T = {
   }
 };
 function _sfc_render$T(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.displayType")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.type,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.type = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "daterange",
             value: "daterange"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "datetimerange",
             value: "datetimerange"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "monthrange",
             value: "monthrange"
           })
@@ -54486,25 +54485,25 @@ const _sfc_main$S = {
   }
 };
 function _sfc_render$S(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.valueFormat")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.valueFormat,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.valueFormat = $event),
         filterable: "",
         "allow-create": ""
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD",
             value: "YYYY-MM-DD"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "YYYY-MM-DD HH:mm:ss",
             value: "YYYY-MM-DD HH:mm:ss"
           })
@@ -54530,27 +54529,27 @@ const _sfc_main$R = {
   }
 };
 function _sfc_render$R(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.contentPosition")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.contentPosition,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.contentPosition = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "center",
             value: "center"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "left",
             value: "left"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "right",
             value: "right"
           })
@@ -54589,28 +54588,28 @@ const _sfc_main$Q = {
   }
 };
 function _sfc_render$Q(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_tooltip = resolveComponent("el-tooltip");
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, null, {
-    label: withCtx(() => [
-      createElementVNode("span", null, [
-        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.fileTypes")) + " ", 1),
-        createVNode(_component_el_tooltip, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_tooltip = Vue.resolveComponent("el-tooltip");
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, null, {
+    label: Vue.withCtx(() => [
+      Vue.createElementVNode("span", null, [
+        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.fileTypes")) + " ", 1),
+        Vue.createVNode(_component_el_tooltip, {
           effect: "light",
           content: _ctx.i18nt("designer.setting.fileTypesHelp")
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "el-info" })
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-info" })
           ]),
           _: 1
         }, 8, ["content"])
       ])
     ]),
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         multiple: "",
         "allow-create": "",
         filterable: "",
@@ -54619,9 +54618,9 @@ function _sfc_render$Q(_ctx, _cache, $props, $setup, $data, $options) {
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.fileTypes = $event),
         style: { "width": "100%" }
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($data.uploadFileTypes, (ft, ftIdx) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.uploadFileTypes, (ft, ftIdx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: ftIdx,
               label: ft.label,
               value: ft.value
@@ -54650,15 +54649,15 @@ const _sfc_main$P = {
   }
 };
 function _sfc_render$P(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_input = resolveComponent("el-input");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, {
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.htmlContent")
     }, null, 8, ["label"]),
-    createVNode(_component_el_form_item, { "label-width": "0" }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input, {
+    Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input, {
           type: "textarea",
           modelValue: $props.optionModel.htmlContent,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.htmlContent = $event),
@@ -54685,23 +54684,23 @@ const _sfc_main$O = {
   }
 };
 function _sfc_render$O(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.controlsPosition")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.controlsPosition,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.controlsPosition = $event)
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "default",
             value: ""
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "right",
             value: "right"
           })
@@ -54727,20 +54726,20 @@ const _sfc_main$N = {
   }
 };
 function _sfc_render$N(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      !_ctx.hasConfig("optionItems") ? (openBlock(), createBlock(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      !_ctx.hasConfig("optionItems") ? (Vue.openBlock(), Vue.createBlock(_component_el_input_number, {
         key: 0,
         type: "text",
         style: { "width": "100%" },
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
         onChange: _ctx.emitDefaultValueChange
-      }, null, 8, ["modelValue", "onChange"])) : createCommentVNode("", true)
+      }, null, 8, ["modelValue", "onChange"])) : Vue.createCommentVNode("", true)
     ]),
     _: 1
   }, 8, ["label"]);
@@ -54773,28 +54772,28 @@ const _sfc_main$M = {
   }
 };
 function _sfc_render$M(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_tooltip = resolveComponent("el-tooltip");
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, null, {
-    label: withCtx(() => [
-      createElementVNode("span", null, [
-        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.fileTypes")) + " ", 1),
-        createVNode(_component_el_tooltip, {
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_tooltip = Vue.resolveComponent("el-tooltip");
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, null, {
+    label: Vue.withCtx(() => [
+      Vue.createElementVNode("span", null, [
+        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.fileTypes")) + " ", 1),
+        Vue.createVNode(_component_el_tooltip, {
           effect: "light",
           content: _ctx.i18nt("designer.setting.fileTypesHelp")
         }, {
-          default: withCtx(() => [
-            createVNode(_component_svg_icon, { "icon-class": "el-info" })
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-info" })
           ]),
           _: 1
         }, 8, ["content"])
       ])
     ]),
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         multiple: "",
         "allow-create": "",
         filterable: "",
@@ -54803,9 +54802,9 @@ function _sfc_render$M(_ctx, _cache, $props, $setup, $data, $options) {
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.fileTypes = $event),
         style: { "width": "100%" }
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($data.uploadPictureTypes, (ft, ftIdx) => {
-            return openBlock(), createBlock(_component_el_option, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.uploadPictureTypes, (ft, ftIdx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_el_option, {
               key: ftIdx,
               label: ft.label,
               value: ft.value
@@ -54833,7 +54832,7 @@ const _sfc_main$L = {
 };
 const _hoisted_1$k = { style: { "display": "none" } };
 function _sfc_render$L(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$k);
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$k);
 }
 var radioDefaultValueEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$L, [["render", _sfc_render$L]]);
 var __glob_0_115 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -54850,13 +54849,13 @@ const _sfc_main$K = {
   }
 };
 function _sfc_render$K(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.allowHalf")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.allowHalf,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.allowHalf = $event)
       }, null, 8, ["modelValue"])
@@ -54879,13 +54878,13 @@ const _sfc_main$J = {
   }
 };
 function _sfc_render$J(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.highThreshold")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.highThreshold,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.highThreshold = $event),
         min: $props.optionModel.lowThreshold,
@@ -54912,13 +54911,13 @@ const _sfc_main$I = {
   }
 };
 function _sfc_render$I(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.lowThreshold")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.lowThreshold,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.lowThreshold = $event),
         min: 1,
@@ -54945,13 +54944,13 @@ const _sfc_main$H = {
   }
 };
 function _sfc_render$H(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
         min: 0,
@@ -54978,13 +54977,13 @@ const _sfc_main$G = {
   }
 };
 function _sfc_render$G(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.maxStars")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.max,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.max = $event),
         min: 1,
@@ -55011,13 +55010,13 @@ const _sfc_main$F = {
   }
 };
 function _sfc_render$F(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showScore")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showScore,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showScore = $event)
       }, null, 8, ["modelValue"])
@@ -55040,13 +55039,13 @@ const _sfc_main$E = {
   }
 };
 function _sfc_render$E(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showText")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showText,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showText = $event)
       }, null, 8, ["modelValue"])
@@ -55069,14 +55068,14 @@ const _sfc_main$D = {
   }
 };
 function _sfc_render$D(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form_item, {
       label: _ctx.i18nt("designer.setting.contentHeight")
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_input, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_input, {
           type: "text",
           modelValue: $props.optionModel.contentHeight,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.contentHeight = $event)
@@ -55101,7 +55100,7 @@ const _sfc_main$C = {
 };
 const _hoisted_1$j = { style: { "display": "none" } };
 function _sfc_render$C(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$j);
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$j);
 }
 var selectDefaultValueEditor = /* @__PURE__ */ _export_sfc$1(_sfc_main$C, [["render", _sfc_render$C]]);
 var __glob_0_124 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -55118,13 +55117,13 @@ const _sfc_main$B = {
   }
 };
 function _sfc_render$B(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.range")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.range,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.range = $event)
       }, null, 8, ["modelValue"])
@@ -55147,13 +55146,13 @@ const _sfc_main$A = {
   }
 };
 function _sfc_render$A(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.showStops")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.showStops,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.showStops = $event)
       }, null, 8, ["modelValue"])
@@ -55176,13 +55175,13 @@ const _sfc_main$z = {
   }
 };
 function _sfc_render$z(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.vertical")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.vertical,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.vertical = $event)
       }, null, 8, ["modelValue"])
@@ -55205,13 +55204,13 @@ const _sfc_main$y = {
   }
 };
 function _sfc_render$y(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.fontSize")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         modelValue: $props.optionModel.fontSize,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.fontSize = $event)
       }, null, 8, ["modelValue"])
@@ -55234,13 +55233,13 @@ const _sfc_main$x = {
   }
 };
 function _sfc_render$x(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.preWrap")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.preWrap,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.preWrap = $event)
       }, null, 8, ["modelValue"])
@@ -55263,13 +55262,13 @@ const _sfc_main$w = {
   }
 };
 function _sfc_render$w(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.textContent")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         modelValue: $props.optionModel.textContent,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.textContent = $event),
         type: "textarea",
@@ -55294,13 +55293,13 @@ const _sfc_main$v = {
   }
 };
 function _sfc_render$v(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_color_picker = resolveComponent("el-color-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_color_picker = Vue.resolveComponent("el-color-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.activeColor")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_color_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_color_picker, {
         modelValue: $props.optionModel.activeColor,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.activeColor = $event)
       }, null, 8, ["modelValue"])
@@ -55323,13 +55322,13 @@ const _sfc_main$u = {
   }
 };
 function _sfc_render$u(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.activeText")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         modelValue: $props.optionModel.activeText,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.activeText = $event)
       }, null, 8, ["modelValue"])
@@ -55352,13 +55351,13 @@ const _sfc_main$t = {
   }
 };
 function _sfc_render$t(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_color_picker = resolveComponent("el-color-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_color_picker = Vue.resolveComponent("el-color-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.inactiveColor")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_color_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_color_picker, {
         modelValue: $props.optionModel.inactiveColor,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.inactiveColor = $event)
       }, null, 8, ["modelValue"])
@@ -55381,13 +55380,13 @@ const _sfc_main$s = {
   }
 };
 function _sfc_render$s(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.inactiveText")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input, {
         modelValue: $props.optionModel.inactiveText,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.inactiveText = $event)
       }, null, 8, ["modelValue"])
@@ -55410,13 +55409,13 @@ const _sfc_main$r = {
   }
 };
 function _sfc_render$r(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_switch = resolveComponent("el-switch");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_switch = Vue.resolveComponent("el-switch");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_switch, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_switch, {
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
         onChange: _ctx.emitDefaultValueChange,
@@ -55442,13 +55441,13 @@ const _sfc_main$q = {
   }
 };
 function _sfc_render$q(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.switchWidth")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_input_number, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_input_number, {
         modelValue: $props.optionModel.switchWidth,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.switchWidth = $event),
         style: { "width": "100%" }
@@ -55472,13 +55471,13 @@ const _sfc_main$p = {
   }
 };
 function _sfc_render$p(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_time_picker = resolveComponent("el-time-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_time_picker = Vue.resolveComponent("el-time-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_time_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_time_picker, {
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
         onChange: _ctx.emitDefaultValueChange,
@@ -55505,29 +55504,29 @@ const _sfc_main$o = {
   }
 };
 function _sfc_render$o(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.format")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.format,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.format = $event),
         filterable: "",
         "allow-create": ""
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "HH:mm:ss",
             value: "HH:mm:ss"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "HH\u65F6mm\u5206ss\u79D2",
             value: "HH\u65F6mm\u5206ss\u79D2"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "hh:mm:ss",
             value: "hh:mm:ss"
           })
@@ -55553,13 +55552,13 @@ const _sfc_main$n = {
   }
 };
 function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_time_picker = resolveComponent("el-time-picker");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_time_picker = Vue.resolveComponent("el-time-picker");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.defaultValue")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_time_picker, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_time_picker, {
         modelValue: $props.optionModel.defaultValue,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.defaultValue = $event),
         "is-range": "",
@@ -55587,29 +55586,29 @@ const _sfc_main$m = {
   }
 };
 function _sfc_render$m(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  return openBlock(), createBlock(_component_el_form_item, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  return Vue.openBlock(), Vue.createBlock(_component_el_form_item, {
     label: _ctx.i18nt("designer.setting.format")
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_select, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_select, {
         modelValue: $props.optionModel.format,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.optionModel.format = $event),
         filterable: "",
         "allow-create": ""
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_option, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_option, {
             label: "HH:mm:ss",
             value: "HH:mm:ss"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "HH\u65F6mm\u5206ss\u79D2",
             value: "HH\u65F6mm\u5206ss\u79D2"
           }),
-          createVNode(_component_el_option, {
+          Vue.createVNode(_component_el_option, {
             label: "hh:mm:ss",
             value: "hh:mm:ss"
           })
@@ -55799,55 +55798,55 @@ const _hoisted_5$4 = {
 };
 const _hoisted_6$3 = { class: "dialog-footer" };
 function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_form_item = resolveComponent("el-form-item");
-  const _component_el_radio_button = resolveComponent("el-radio-button");
-  const _component_el_radio_group = resolveComponent("el-radio-group");
-  const _component_el_input_number = resolveComponent("el-input-number");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_divider = resolveComponent("el-divider");
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_collapse_item = resolveComponent("el-collapse-item");
-  const _component_el_collapse = resolveComponent("el-collapse");
-  const _component_el_form = resolveComponent("el-form");
-  const _component_el_alert = resolveComponent("el-alert");
-  const _component_code_editor = resolveComponent("code-editor");
-  const _component_el_dialog = resolveComponent("el-dialog");
-  const _directive_drag = resolveDirective("drag");
-  return openBlock(), createElementBlock("div", null, [
-    createVNode(_component_el_form, {
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_form_item = Vue.resolveComponent("el-form-item");
+  const _component_el_radio_button = Vue.resolveComponent("el-radio-button");
+  const _component_el_radio_group = Vue.resolveComponent("el-radio-group");
+  const _component_el_input_number = Vue.resolveComponent("el-input-number");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_divider = Vue.resolveComponent("el-divider");
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_collapse_item = Vue.resolveComponent("el-collapse-item");
+  const _component_el_collapse = Vue.resolveComponent("el-collapse");
+  const _component_el_form = Vue.resolveComponent("el-form");
+  const _component_el_alert = Vue.resolveComponent("el-alert");
+  const _component_code_editor = Vue.resolveComponent("code-editor");
+  const _component_el_dialog = Vue.resolveComponent("el-dialog");
+  const _directive_drag = Vue.resolveDirective("drag");
+  return Vue.openBlock(), Vue.createElementBlock("div", null, [
+    Vue.createVNode(_component_el_form, {
       model: $props.formConfig,
       size: "small",
       "label-position": "left",
       "label-width": "120px",
       class: "setting-form",
-      onSubmit: _cache[12] || (_cache[12] = withModifiers(() => {
+      onSubmit: _cache[12] || (_cache[12] = Vue.withModifiers(() => {
       }, ["prevent"]))
     }, {
-      default: withCtx(() => [
-        createVNode(_component_el_collapse, {
+      default: Vue.withCtx(() => [
+        Vue.createVNode(_component_el_collapse, {
           modelValue: $data.formActiveCollapseNames,
           "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => $data.formActiveCollapseNames = $event),
           class: "setting-collapse"
         }, {
-          default: withCtx(() => [
-            createVNode(_component_el_collapse_item, {
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_el_collapse_item, {
               name: "1",
               title: _ctx.i18nt("designer.setting.basicSetting")
             }, {
-              default: withCtx(() => [
-                createVNode(_component_el_form_item, {
+              default: Vue.withCtx(() => [
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.formSize")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_select, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_select, {
                       modelValue: $props.formConfig.size,
                       "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.formConfig.size = $event)
                     }, {
-                      default: withCtx(() => [
-                        (openBlock(true), createElementBlock(Fragment, null, renderList($data.formSizes, (item) => {
-                          return openBlock(), createBlock(_component_el_option, {
+                      default: Vue.withCtx(() => [
+                        (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.formSizes, (item) => {
+                          return Vue.openBlock(), Vue.createBlock(_component_el_option, {
                             key: item.value,
                             label: item.label,
                             value: item.value
@@ -55859,25 +55858,25 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.labelPosition")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_radio_group, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_radio_group, {
                       modelValue: $props.formConfig.labelPosition,
                       "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $props.formConfig.labelPosition = $event),
                       class: "radio-group-custom"
                     }, {
-                      default: withCtx(() => [
-                        createVNode(_component_el_radio_button, { label: "left" }, {
-                          default: withCtx(() => [
-                            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.leftPosition")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createVNode(_component_el_radio_button, { label: "left" }, {
+                          default: Vue.withCtx(() => [
+                            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.leftPosition")), 1)
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_radio_button, { label: "top" }, {
-                          default: withCtx(() => [
-                            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.topPosition")), 1)
+                        Vue.createVNode(_component_el_radio_button, { label: "top" }, {
+                          default: Vue.withCtx(() => [
+                            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.topPosition")), 1)
                           ]),
                           _: 1
                         })
@@ -55887,31 +55886,31 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.labelAlign")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_radio_group, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_radio_group, {
                       modelValue: $props.formConfig.labelAlign,
                       "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $props.formConfig.labelAlign = $event),
                       class: "radio-group-custom"
                     }, {
-                      default: withCtx(() => [
-                        createVNode(_component_el_radio_button, { label: "label-left-align" }, {
-                          default: withCtx(() => [
-                            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createVNode(_component_el_radio_button, { label: "label-left-align" }, {
+                          default: Vue.withCtx(() => [
+                            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.leftAlign")), 1)
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_radio_button, { label: "label-center-align" }, {
-                          default: withCtx(() => [
-                            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
+                        Vue.createVNode(_component_el_radio_button, { label: "label-center-align" }, {
+                          default: Vue.withCtx(() => [
+                            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.centerAlign")), 1)
                           ]),
                           _: 1
                         }),
-                        createVNode(_component_el_radio_button, { label: "label-right-align" }, {
-                          default: withCtx(() => [
-                            createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
+                        Vue.createVNode(_component_el_radio_button, { label: "label-right-align" }, {
+                          default: Vue.withCtx(() => [
+                            Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.rightAlign")), 1)
                           ]),
                           _: 1
                         })
@@ -55921,11 +55920,11 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.labelWidth")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_input_number, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_input_number, {
                       modelValue: $props.formConfig.labelWidth,
                       "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => $props.formConfig.labelWidth = $event),
                       min: 0,
@@ -55934,30 +55933,30 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.formCss")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_button, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_button, {
                       type: "info",
                       icon: "el-icon-edit",
                       plain: "",
                       round: "",
                       onClick: $options.editFormCss
                     }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addCss")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addCss")), 1)
                       ]),
                       _: 1
                     }, 8, ["onClick"])
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.customClass")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_select, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_select, {
                       modelValue: $props.formConfig.customClass,
                       "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $props.formConfig.customClass = $event),
                       multiple: "",
@@ -55965,9 +55964,9 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                       "allow-create": "",
                       "default-first-option": ""
                     }, {
-                      default: withCtx(() => [
-                        (openBlock(true), createElementBlock(Fragment, null, renderList($data.cssClassList, (item, idx) => {
-                          return openBlock(), createBlock(_component_el_option, {
+                      default: Vue.withCtx(() => [
+                        (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.cssClassList, (item, idx) => {
+                          return Vue.openBlock(), Vue.createBlock(_component_el_option, {
                             key: idx,
                             label: item,
                             value: item
@@ -55979,41 +55978,41 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.globalFunctions")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_button, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_button, {
                       type: "info",
                       icon: "el-icon-edit",
                       plain: "",
                       round: "",
                       onClick: $options.editGlobalFunctions
                     }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
                       ]),
                       _: 1
                     }, 8, ["onClick"])
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, { "label-width": "0" }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_divider, { class: "custom-divider" }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.formSFCSetting")), 1)
+                Vue.createVNode(_component_el_form_item, { "label-width": "0" }, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_divider, { class: "custom-divider" }, {
+                      default: Vue.withCtx(() => [
+                        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.formSFCSetting")), 1)
                       ]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.formModelName")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_input, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_input, {
                       type: "text",
                       modelValue: $props.formConfig.modelName,
                       "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $props.formConfig.modelName = $event)
@@ -56021,11 +56020,11 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.formRefName")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_input, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_input, {
                       type: "text",
                       modelValue: $props.formConfig.refName,
                       "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => $props.formConfig.refName = $event)
@@ -56033,11 +56032,11 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                   ]),
                   _: 1
                 }, 8, ["label"]),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: _ctx.i18nt("designer.setting.formRulesName")
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_input, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_input, {
                       type: "text",
                       modelValue: $props.formConfig.rulesName,
                       "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $props.formConfig.rulesName = $event)
@@ -56048,66 +56047,66 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
               ]),
               _: 1
             }, 8, ["title"]),
-            $options.showEventCollapse() ? (openBlock(), createBlock(_component_el_collapse_item, {
+            $options.showEventCollapse() ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
               key: 0,
               name: "2",
               title: _ctx.i18nt("designer.setting.eventSetting")
             }, {
-              default: withCtx(() => [
-                createVNode(_component_el_form_item, {
+              default: Vue.withCtx(() => [
+                Vue.createVNode(_component_el_form_item, {
                   label: "onFormCreated",
                   "label-width": "150px"
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_button, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_button, {
                       type: "info",
                       icon: "el-icon-edit",
                       plain: "",
                       round: "",
                       onClick: _cache[8] || (_cache[8] = ($event) => $options.editFormEventHandler("onFormCreated"))
                     }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
                       ]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: "onFormMounted",
                   "label-width": "150px"
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_button, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_button, {
                       type: "info",
                       icon: "el-icon-edit",
                       plain: "",
                       round: "",
                       onClick: _cache[9] || (_cache[9] = ($event) => $options.editFormEventHandler("onFormMounted"))
                     }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
                       ]),
                       _: 1
                     })
                   ]),
                   _: 1
                 }),
-                createVNode(_component_el_form_item, {
+                Vue.createVNode(_component_el_form_item, {
                   label: "onFormDataChange",
                   "label-width": "150px"
                 }, {
-                  default: withCtx(() => [
-                    createVNode(_component_el_button, {
+                  default: Vue.withCtx(() => [
+                    Vue.createVNode(_component_el_button, {
                       type: "info",
                       icon: "el-icon-edit",
                       plain: "",
                       round: "",
                       onClick: _cache[10] || (_cache[10] = ($event) => $options.editFormEventHandler("onFormDataChange"))
                     }, {
-                      default: withCtx(() => [
-                        createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
+                      default: Vue.withCtx(() => [
+                        Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.addEventHandler")), 1)
                       ]),
                       _: 1
                     })
@@ -56116,15 +56115,15 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
                 })
               ]),
               _: 1
-            }, 8, ["title"])) : createCommentVNode("", true)
+            }, 8, ["title"])) : Vue.createCommentVNode("", true)
           ]),
           _: 1
         }, 8, ["modelValue"])
       ]),
       _: 1
     }, 8, ["model"]),
-    $data.showFormEventDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_1$i, [
-      createVNode(_component_el_dialog, {
+    $data.showFormEventDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$i, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.setting.editFormEventHandler"),
         modelValue: $data.showFormEventDialogFlag,
         "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => $data.showFormEventDialogFlag = $event),
@@ -56135,41 +56134,41 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_2$f, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_2$f, [
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[14] || (_cache[14] = ($event) => $data.showFormEventDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
               ]),
               _: 1
             }),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.saveFormEventHandler
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"])
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_el_alert, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_alert, {
             type: "info",
             closable: false,
             title: "form." + $data.eventParamsMap[$data.curEventName]
           }, null, 8, ["title"]),
-          createVNode(_component_code_editor, {
+          Vue.createVNode(_component_code_editor, {
             mode: "javascript",
             readonly: false,
             modelValue: $data.formEventHandlerCode,
             "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => $data.formEventHandlerCode = $event),
             ref: "ecEditor"
           }, null, 8, ["modelValue"]),
-          createVNode(_component_el_alert, {
+          Vue.createVNode(_component_el_alert, {
             type: "info",
             closable: false,
             title: "}"
@@ -56179,9 +56178,9 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showEditFormCssDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_3$d, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showEditFormCssDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_3$d, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.setting.formCss"),
         modelValue: $data.showEditFormCssDialogFlag,
         "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => $data.showEditFormCssDialogFlag = $event),
@@ -56192,29 +56191,29 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_4$6, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_4$6, [
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[17] || (_cache[17] = ($event) => $data.showEditFormCssDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
               ]),
               _: 1
             }),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.saveFormCss
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"])
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_code_editor, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_code_editor, {
             mode: "css",
             readonly: false,
             modelValue: $data.formCssCode,
@@ -56225,9 +56224,9 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true),
-    $data.showEditFunctionsDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_5$4, [
-      createVNode(_component_el_dialog, {
+    ]) : Vue.createCommentVNode("", true),
+    $data.showEditFunctionsDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_5$4, [
+      Vue.createVNode(_component_el_dialog, {
         title: _ctx.i18nt("designer.setting.globalFunctions"),
         modelValue: $data.showEditFunctionsDialogFlag,
         "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => $data.showEditFunctionsDialogFlag = $event),
@@ -56238,29 +56237,29 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
         "close-on-press-escape": false,
         "destroy-on-close": true
       }, {
-        footer: withCtx(() => [
-          createElementVNode("div", _hoisted_6$3, [
-            createVNode(_component_el_button, {
+        footer: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_6$3, [
+            Vue.createVNode(_component_el_button, {
               onClick: _cache[20] || (_cache[20] = ($event) => $data.showEditFunctionsDialogFlag = false)
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
               ]),
               _: 1
             }),
-            createVNode(_component_el_button, {
+            Vue.createVNode(_component_el_button, {
               type: "primary",
               onClick: $options.saveGlobalFunctions
             }, {
-              default: withCtx(() => [
-                createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
+              default: Vue.withCtx(() => [
+                Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
               ]),
               _: 1
             }, 8, ["onClick"])
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_code_editor, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_code_editor, {
             mode: "javascript",
             readonly: false,
             modelValue: $data.functionsCode,
@@ -56272,7 +56271,7 @@ function _sfc_render$l(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8, ["title", "modelValue"])
     ])), [
       [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-    ]) : createCommentVNode("", true)
+    ]) : Vue.createCommentVNode("", true)
   ]);
 }
 var FormSetting = /* @__PURE__ */ _export_sfc$1(_sfc_main$l, [["render", _sfc_render$l], ["__scopeId", "data-v-79cf111c"]]);
@@ -56584,215 +56583,215 @@ const _hoisted_1$h = {
 };
 const _hoisted_2$e = { class: "dialog-footer" };
 function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_collapse_item = resolveComponent("el-collapse-item");
-  const _component_el_collapse = resolveComponent("el-collapse");
-  const _component_el_form = resolveComponent("el-form");
-  const _component_el_scrollbar = resolveComponent("el-scrollbar");
-  const _component_el_tab_pane = resolveComponent("el-tab-pane");
-  const _component_form_setting = resolveComponent("form-setting");
-  const _component_el_tabs = resolveComponent("el-tabs");
-  const _component_el_alert = resolveComponent("el-alert");
-  const _component_code_editor = resolveComponent("code-editor");
-  const _component_el_button = resolveComponent("el-button");
-  const _component_el_dialog = resolveComponent("el-dialog");
-  const _component_el_container = resolveComponent("el-container");
-  const _directive_drag = resolveDirective("drag");
-  return openBlock(), createBlock(_component_el_container, { class: "panel-container" }, {
-    default: withCtx(() => [
-      createVNode(_component_el_tabs, {
+  const _component_el_collapse_item = Vue.resolveComponent("el-collapse-item");
+  const _component_el_collapse = Vue.resolveComponent("el-collapse");
+  const _component_el_form = Vue.resolveComponent("el-form");
+  const _component_el_scrollbar = Vue.resolveComponent("el-scrollbar");
+  const _component_el_tab_pane = Vue.resolveComponent("el-tab-pane");
+  const _component_form_setting = Vue.resolveComponent("form-setting");
+  const _component_el_tabs = Vue.resolveComponent("el-tabs");
+  const _component_el_alert = Vue.resolveComponent("el-alert");
+  const _component_code_editor = Vue.resolveComponent("code-editor");
+  const _component_el_button = Vue.resolveComponent("el-button");
+  const _component_el_dialog = Vue.resolveComponent("el-dialog");
+  const _component_el_container = Vue.resolveComponent("el-container");
+  const _directive_drag = Vue.resolveDirective("drag");
+  return Vue.openBlock(), Vue.createBlock(_component_el_container, { class: "panel-container" }, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_tabs, {
         modelValue: $data.activeTab,
         "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => $data.activeTab = $event),
         style: { "height": "100%", "width": "100%", "overflow": "hidden" }
       }, {
-        default: withCtx(() => [
-          createVNode(_component_el_tab_pane, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_tab_pane, {
             label: _ctx.i18nt("designer.hint.widgetSetting"),
             name: "1"
           }, {
-            default: withCtx(() => [
-              createVNode(_component_el_scrollbar, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_scrollbar, {
                 class: "setting-scrollbar",
-                style: normalizeStyle({ height: $data.scrollerHeight })
+                style: Vue.normalizeStyle({ height: $data.scrollerHeight })
               }, {
-                default: withCtx(() => [
-                  !!$props.designer.selectedWidget && !$props.designer.selectedWidget.category ? (openBlock(), createBlock(_component_el_form, {
+                default: Vue.withCtx(() => [
+                  !!$props.designer.selectedWidget && !$props.designer.selectedWidget.category ? (Vue.openBlock(), Vue.createBlock(_component_el_form, {
                     key: 0,
                     model: $options.optionModel,
                     size: "small",
                     "label-position": "left",
                     "label-width": "120px",
                     class: "setting-form",
-                    onSubmit: _cache[1] || (_cache[1] = withModifiers(() => {
+                    onSubmit: _cache[1] || (_cache[1] = Vue.withModifiers(() => {
                     }, ["prevent"]))
                   }, {
-                    default: withCtx(() => [
-                      createVNode(_component_el_collapse, {
+                    default: Vue.withCtx(() => [
+                      Vue.createVNode(_component_el_collapse, {
                         modelValue: $data.widgetActiveCollapseNames,
                         "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $data.widgetActiveCollapseNames = $event),
                         class: "setting-collapse"
                       }, {
-                        default: withCtx(() => [
-                          $options.showCollapse($data.commonProps) ? (openBlock(), createBlock(_component_el_collapse_item, {
+                        default: Vue.withCtx(() => [
+                          $options.showCollapse($data.commonProps) ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
                             key: 0,
                             name: "1",
                             title: _ctx.i18nt("designer.setting.commonSetting")
                           }, {
-                            default: withCtx(() => [
-                              (openBlock(true), createElementBlock(Fragment, null, renderList($data.commonProps, (editorName, propName) => {
-                                return openBlock(), createElementBlock(Fragment, null, [
-                                  $options.hasPropEditor(propName, editorName) ? (openBlock(), createBlock(resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
+                            default: Vue.withCtx(() => [
+                              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.commonProps, (editorName, propName) => {
+                                return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                                  $options.hasPropEditor(propName, editorName) ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
                                     key: 0,
                                     designer: $props.designer,
                                     "selected-widget": $props.selectedWidget,
                                     "option-model": $options.optionModel
-                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : createCommentVNode("", true)
+                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : Vue.createCommentVNode("", true)
                                 ], 64);
                               }), 256))
                             ]),
                             _: 1
-                          }, 8, ["title"])) : createCommentVNode("", true),
-                          $options.showCollapse($data.advProps) ? (openBlock(), createBlock(_component_el_collapse_item, {
+                          }, 8, ["title"])) : Vue.createCommentVNode("", true),
+                          $options.showCollapse($data.advProps) ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
                             key: 1,
                             name: "2",
                             title: _ctx.i18nt("designer.setting.advancedSetting")
                           }, {
-                            default: withCtx(() => [
-                              (openBlock(true), createElementBlock(Fragment, null, renderList($data.advProps, (editorName, propName) => {
-                                return openBlock(), createElementBlock(Fragment, null, [
-                                  $options.hasPropEditor(propName, editorName) ? (openBlock(), createBlock(resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
+                            default: Vue.withCtx(() => [
+                              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.advProps, (editorName, propName) => {
+                                return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                                  $options.hasPropEditor(propName, editorName) ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
                                     key: 0,
                                     designer: $props.designer,
                                     "selected-widget": $props.selectedWidget,
                                     "option-model": $options.optionModel
-                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : createCommentVNode("", true)
+                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : Vue.createCommentVNode("", true)
                                 ], 64);
                               }), 256))
                             ]),
                             _: 1
-                          }, 8, ["title"])) : createCommentVNode("", true),
-                          $options.showEventCollapse() && $options.showCollapse($data.eventProps) ? (openBlock(), createBlock(_component_el_collapse_item, {
+                          }, 8, ["title"])) : Vue.createCommentVNode("", true),
+                          $options.showEventCollapse() && $options.showCollapse($data.eventProps) ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
                             key: 2,
                             name: "3",
                             title: _ctx.i18nt("designer.setting.eventSetting")
                           }, {
-                            default: withCtx(() => [
-                              (openBlock(true), createElementBlock(Fragment, null, renderList($data.eventProps, (editorName, propName) => {
-                                return openBlock(), createElementBlock(Fragment, null, [
-                                  $options.hasPropEditor(propName, editorName) ? (openBlock(), createBlock(resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
+                            default: Vue.withCtx(() => [
+                              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.eventProps, (editorName, propName) => {
+                                return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                                  $options.hasPropEditor(propName, editorName) ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
                                     key: 0,
                                     designer: $props.designer,
                                     "selected-widget": $props.selectedWidget,
                                     "option-model": $options.optionModel
-                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : createCommentVNode("", true)
+                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : Vue.createCommentVNode("", true)
                                 ], 64);
                               }), 256))
                             ]),
                             _: 1
-                          }, 8, ["title"])) : createCommentVNode("", true)
+                          }, 8, ["title"])) : Vue.createCommentVNode("", true)
                         ]),
                         _: 1
                       }, 8, ["modelValue"])
                     ]),
                     _: 1
-                  }, 8, ["model"])) : createCommentVNode("", true),
-                  !!$props.designer.selectedWidget && !!$props.designer.selectedWidget.category ? (openBlock(), createBlock(_component_el_form, {
+                  }, 8, ["model"])) : Vue.createCommentVNode("", true),
+                  !!$props.designer.selectedWidget && !!$props.designer.selectedWidget.category ? (Vue.openBlock(), Vue.createBlock(_component_el_form, {
                     key: 1,
                     model: $options.optionModel,
                     size: "small",
                     "label-position": "left",
                     "label-width": "120px",
                     class: "setting-form",
-                    onSubmit: _cache[3] || (_cache[3] = withModifiers(() => {
+                    onSubmit: _cache[3] || (_cache[3] = Vue.withModifiers(() => {
                     }, ["prevent"]))
                   }, {
-                    default: withCtx(() => [
-                      createVNode(_component_el_collapse, {
+                    default: Vue.withCtx(() => [
+                      Vue.createVNode(_component_el_collapse, {
                         modelValue: $data.widgetActiveCollapseNames,
                         "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => $data.widgetActiveCollapseNames = $event),
                         class: "setting-collapse"
                       }, {
-                        default: withCtx(() => [
-                          $options.showCollapse($data.commonProps) ? (openBlock(), createBlock(_component_el_collapse_item, {
+                        default: Vue.withCtx(() => [
+                          $options.showCollapse($data.commonProps) ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
                             key: 0,
                             name: "1",
                             title: _ctx.i18nt("designer.setting.commonSetting")
                           }, {
-                            default: withCtx(() => [
-                              (openBlock(true), createElementBlock(Fragment, null, renderList($data.commonProps, (editorName, propName) => {
-                                return openBlock(), createElementBlock(Fragment, null, [
-                                  $options.hasPropEditor(propName, editorName) ? (openBlock(), createBlock(resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
+                            default: Vue.withCtx(() => [
+                              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.commonProps, (editorName, propName) => {
+                                return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                                  $options.hasPropEditor(propName, editorName) ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
                                     key: 0,
                                     designer: $props.designer,
                                     "selected-widget": $props.selectedWidget,
                                     "option-model": $options.optionModel
-                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : createCommentVNode("", true)
+                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : Vue.createCommentVNode("", true)
                                 ], 64);
                               }), 256))
                             ]),
                             _: 1
-                          }, 8, ["title"])) : createCommentVNode("", true),
-                          $options.showCollapse($data.advProps) ? (openBlock(), createBlock(_component_el_collapse_item, {
+                          }, 8, ["title"])) : Vue.createCommentVNode("", true),
+                          $options.showCollapse($data.advProps) ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
                             key: 1,
                             name: "2",
                             title: _ctx.i18nt("designer.setting.advancedSetting")
                           }, {
-                            default: withCtx(() => [
-                              (openBlock(true), createElementBlock(Fragment, null, renderList($data.advProps, (editorName, propName) => {
-                                return openBlock(), createElementBlock(Fragment, null, [
-                                  $options.hasPropEditor(propName, editorName) ? (openBlock(), createBlock(resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
+                            default: Vue.withCtx(() => [
+                              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.advProps, (editorName, propName) => {
+                                return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                                  $options.hasPropEditor(propName, editorName) ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
                                     key: 0,
                                     designer: $props.designer,
                                     "selected-widget": $props.selectedWidget,
                                     "option-model": $options.optionModel
-                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : createCommentVNode("", true)
+                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : Vue.createCommentVNode("", true)
                                 ], 64);
                               }), 256))
                             ]),
                             _: 1
-                          }, 8, ["title"])) : createCommentVNode("", true),
-                          $options.showEventCollapse() && $options.showCollapse($data.eventProps) ? (openBlock(), createBlock(_component_el_collapse_item, {
+                          }, 8, ["title"])) : Vue.createCommentVNode("", true),
+                          $options.showEventCollapse() && $options.showCollapse($data.eventProps) ? (Vue.openBlock(), Vue.createBlock(_component_el_collapse_item, {
                             key: 2,
                             name: "3",
                             title: _ctx.i18nt("designer.setting.eventSetting")
                           }, {
-                            default: withCtx(() => [
-                              (openBlock(true), createElementBlock(Fragment, null, renderList($data.eventProps, (editorName, propName) => {
-                                return openBlock(), createElementBlock(Fragment, null, [
-                                  $options.hasPropEditor(propName, editorName) ? (openBlock(), createBlock(resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
+                            default: Vue.withCtx(() => [
+                              (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($data.eventProps, (editorName, propName) => {
+                                return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                                  $options.hasPropEditor(propName, editorName) ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getPropEditor(propName, editorName)), {
                                     key: 0,
                                     designer: $props.designer,
                                     "selected-widget": $props.selectedWidget,
                                     "option-model": $options.optionModel
-                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : createCommentVNode("", true)
+                                  }, null, 8, ["designer", "selected-widget", "option-model"])) : Vue.createCommentVNode("", true)
                                 ], 64);
                               }), 256))
                             ]),
                             _: 1
-                          }, 8, ["title"])) : createCommentVNode("", true)
+                          }, 8, ["title"])) : Vue.createCommentVNode("", true)
                         ]),
                         _: 1
                       }, 8, ["modelValue"])
                     ]),
                     _: 1
-                  }, 8, ["model"])) : createCommentVNode("", true)
+                  }, 8, ["model"])) : Vue.createCommentVNode("", true)
                 ]),
                 _: 1
               }, 8, ["style"])
             ]),
             _: 1
           }, 8, ["label"]),
-          !!$props.designer ? (openBlock(), createBlock(_component_el_tab_pane, {
+          !!$props.designer ? (Vue.openBlock(), Vue.createBlock(_component_el_tab_pane, {
             key: 0,
             label: _ctx.i18nt("designer.hint.formSetting"),
             name: "2"
           }, {
-            default: withCtx(() => [
-              createVNode(_component_el_scrollbar, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_scrollbar, {
                 class: "setting-scrollbar",
-                style: normalizeStyle({ height: $data.scrollerHeight })
+                style: Vue.normalizeStyle({ height: $data.scrollerHeight })
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_form_setting, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_form_setting, {
                     designer: $props.designer,
                     "form-config": $props.formConfig
                   }, null, 8, ["designer", "form-config"])
@@ -56801,12 +56800,12 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
               }, 8, ["style"])
             ]),
             _: 1
-          }, 8, ["label"])) : createCommentVNode("", true)
+          }, 8, ["label"])) : Vue.createCommentVNode("", true)
         ]),
         _: 1
       }, 8, ["modelValue"]),
-      $data.showWidgetEventDialogFlag ? withDirectives((openBlock(), createElementBlock("div", _hoisted_1$h, [
-        createVNode(_component_el_dialog, {
+      $data.showWidgetEventDialogFlag ? Vue.withDirectives((Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$h, [
+        Vue.createVNode(_component_el_dialog, {
           title: _ctx.i18nt("designer.setting.editWidgetEventHandler"),
           modelValue: $data.showWidgetEventDialogFlag,
           "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => $data.showWidgetEventDialogFlag = $event),
@@ -56817,41 +56816,41 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
           "close-on-press-escape": false,
           "destroy-on-close": true
         }, {
-          footer: withCtx(() => [
-            createElementVNode("div", _hoisted_2$e, [
-              createVNode(_component_el_button, {
+          footer: Vue.withCtx(() => [
+            Vue.createElementVNode("div", _hoisted_2$e, [
+              Vue.createVNode(_component_el_button, {
                 onClick: _cache[6] || (_cache[6] = ($event) => $data.showWidgetEventDialogFlag = false)
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.cancel")), 1)
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_button, {
+              Vue.createVNode(_component_el_button, {
                 type: "primary",
                 onClick: $options.saveEventHandler
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.hint.confirm")), 1)
                 ]),
                 _: 1
               }, 8, ["onClick"])
             ])
           ]),
-          default: withCtx(() => [
-            createVNode(_component_el_alert, {
+          default: Vue.withCtx(() => [
+            Vue.createVNode(_component_el_alert, {
               type: "info",
               closable: false,
               title: $data.eventHeader
             }, null, 8, ["title"]),
-            createVNode(_component_code_editor, {
+            Vue.createVNode(_component_code_editor, {
               mode: "javascript",
               readonly: false,
               modelValue: $data.eventHandlerCode,
               "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => $data.eventHandlerCode = $event),
               ref: "ecEditor"
             }, null, 8, ["modelValue"]),
-            createVNode(_component_el_alert, {
+            Vue.createVNode(_component_el_alert, {
               type: "info",
               closable: false,
               title: "}"
@@ -56861,7 +56860,7 @@ function _sfc_render$k(_ctx, _cache, $props, $setup, $data, $options) {
         }, 8, ["title", "modelValue"])
       ])), [
         [_directive_drag, [".drag-dialog.el-dialog", ".drag-dialog .el-dialog__header"]]
-      ]) : createCommentVNode("", true)
+      ]) : Vue.createCommentVNode("", true)
     ]),
     _: 1
   });
@@ -56986,71 +56985,71 @@ const _hoisted_9 = {
 const _hoisted_10 = ["title"];
 const _hoisted_11 = { key: 0 };
 function _sfc_render$j(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_svg_icon = resolveComponent("svg-icon");
-  return openBlock(), createElementBlock("div", {
-    class: normalizeClass(["container-wrapper", [$options.customClass]])
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  return Vue.openBlock(), Vue.createElementBlock("div", {
+    class: Vue.normalizeClass(["container-wrapper", [$options.customClass]])
   }, [
-    renderSlot(_ctx.$slots, "default", {}, void 0, true),
-    $props.designer.selectedId === $props.widget.id && !$props.widget.internal ? (openBlock(), createElementBlock("div", _hoisted_1$g, [
-      createElementVNode("i", {
+    Vue.renderSlot(_ctx.$slots, "default", {}, void 0, true),
+    $props.designer.selectedId === $props.widget.id && !$props.widget.internal ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$g, [
+      Vue.createElementVNode("i", {
         title: _ctx.i18nt("designer.hint.selectParentWidget"),
-        onClick: _cache[0] || (_cache[0] = withModifiers(($event) => _ctx.selectParentWidget($props.widget), ["stop"]))
+        onClick: _cache[0] || (_cache[0] = Vue.withModifiers(($event) => _ctx.selectParentWidget($props.widget), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-back" })
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-back" })
       ], 8, _hoisted_2$d),
-      !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+      !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
         key: 0,
         title: _ctx.i18nt("designer.hint.moveUpWidget"),
-        onClick: _cache[1] || (_cache[1] = withModifiers(($event) => _ctx.moveUpWidget(), ["stop"]))
+        onClick: _cache[1] || (_cache[1] = Vue.withModifiers(($event) => _ctx.moveUpWidget(), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-move-up" })
-      ], 8, _hoisted_3$c)) : createCommentVNode("", true),
-      !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-move-up" })
+      ], 8, _hoisted_3$c)) : Vue.createCommentVNode("", true),
+      !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
         key: 1,
         title: _ctx.i18nt("designer.hint.moveDownWidget"),
-        onClick: _cache[2] || (_cache[2] = withModifiers(($event) => _ctx.moveDownWidget(), ["stop"]))
+        onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => _ctx.moveDownWidget(), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-move-down" })
-      ], 8, _hoisted_4$5)) : createCommentVNode("", true),
-      $props.widget.type === "table" ? (openBlock(), createElementBlock("i", {
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-move-down" })
+      ], 8, _hoisted_4$5)) : Vue.createCommentVNode("", true),
+      $props.widget.type === "table" ? (Vue.openBlock(), Vue.createElementBlock("i", {
         key: 2,
         title: _ctx.i18nt("designer.hint.insertRow"),
-        onClick: _cache[3] || (_cache[3] = withModifiers(($event) => _ctx.appendTableRow($props.widget), ["stop"]))
+        onClick: _cache[3] || (_cache[3] = Vue.withModifiers(($event) => _ctx.appendTableRow($props.widget), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-insert-row" })
-      ], 8, _hoisted_5$3)) : createCommentVNode("", true),
-      $props.widget.type === "table" ? (openBlock(), createElementBlock("i", {
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-insert-row" })
+      ], 8, _hoisted_5$3)) : Vue.createCommentVNode("", true),
+      $props.widget.type === "table" ? (Vue.openBlock(), Vue.createElementBlock("i", {
         key: 3,
         title: _ctx.i18nt("designer.hint.insertColumn"),
-        onClick: _cache[4] || (_cache[4] = withModifiers(($event) => _ctx.appendTableCol($props.widget), ["stop"]))
+        onClick: _cache[4] || (_cache[4] = Vue.withModifiers(($event) => _ctx.appendTableCol($props.widget), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-insert-column" })
-      ], 8, _hoisted_6$2)) : createCommentVNode("", true),
-      $props.widget.type === "grid" || $props.widget.type === "table" ? (openBlock(), createElementBlock("i", {
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-insert-column" })
+      ], 8, _hoisted_6$2)) : Vue.createCommentVNode("", true),
+      $props.widget.type === "grid" || $props.widget.type === "table" ? (Vue.openBlock(), Vue.createElementBlock("i", {
         key: 4,
         title: _ctx.i18nt("designer.hint.cloneWidget"),
-        onClick: _cache[5] || (_cache[5] = withModifiers(($event) => _ctx.cloneContainer($props.widget), ["stop"]))
+        onClick: _cache[5] || (_cache[5] = Vue.withModifiers(($event) => _ctx.cloneContainer($props.widget), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-clone" })
-      ], 8, _hoisted_7$1)) : createCommentVNode("", true),
-      createElementVNode("i", {
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-clone" })
+      ], 8, _hoisted_7$1)) : Vue.createCommentVNode("", true),
+      Vue.createElementVNode("i", {
         title: _ctx.i18nt("designer.hint.remove"),
-        onClick: _cache[6] || (_cache[6] = withModifiers((...args) => _ctx.removeWidget && _ctx.removeWidget(...args), ["stop"]))
+        onClick: _cache[6] || (_cache[6] = Vue.withModifiers((...args) => _ctx.removeWidget && _ctx.removeWidget(...args), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
       ], 8, _hoisted_8)
-    ])) : createCommentVNode("", true),
-    $props.designer.selectedId === $props.widget.id && !$props.widget.internal ? (openBlock(), createElementBlock("div", _hoisted_9, [
-      createElementVNode("i", {
+    ])) : Vue.createCommentVNode("", true),
+    $props.designer.selectedId === $props.widget.id && !$props.widget.internal ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_9, [
+      Vue.createElementVNode("i", {
         title: _ctx.i18nt("designer.hint.dragHandler")
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-drag-move" })
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-drag-move" })
       ], 8, _hoisted_10),
-      createElementVNode("i", null, toDisplayString(_ctx.i18n2t(`designer.widgetLabel.${$props.widget.type}`, `extension.widgetLabel.${$props.widget.type}`)), 1),
-      $props.widget.options.hidden === true ? (openBlock(), createElementBlock("i", _hoisted_11, [
-        createVNode(_component_svg_icon, { "icon-class": "el-hide" })
-      ])) : createCommentVNode("", true)
-    ])) : createCommentVNode("", true)
+      Vue.createElementVNode("i", null, Vue.toDisplayString(_ctx.i18n2t(`designer.widgetLabel.${$props.widget.type}`, `extension.widgetLabel.${$props.widget.type}`)), 1),
+      $props.widget.options.hidden === true ? (Vue.openBlock(), Vue.createElementBlock("i", _hoisted_11, [
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-hide" })
+      ])) : Vue.createCommentVNode("", true)
+    ])) : Vue.createCommentVNode("", true)
   ], 2);
 }
 var ContainerWrapper = /* @__PURE__ */ _export_sfc$1(_sfc_main$j, [["render", _sfc_render$j], ["__scopeId", "data-v-dc661e70"]]);
@@ -57291,23 +57290,23 @@ const _hoisted_7 = {
   class: "grid-col-handler"
 };
 function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_draggable = resolveComponent("draggable");
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_dropdown_item = resolveComponent("el-dropdown-item");
-  const _component_el_dropdown_menu = resolveComponent("el-dropdown-menu");
-  const _component_el_dropdown = resolveComponent("el-dropdown");
-  const _component_el_col = resolveComponent("el-col");
-  return $props.widget.type === "grid-col" ? (openBlock(), createBlock(_component_el_col, mergeProps({
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_dropdown_item = Vue.resolveComponent("el-dropdown-item");
+  const _component_el_dropdown_menu = Vue.resolveComponent("el-dropdown-menu");
+  const _component_el_dropdown = Vue.resolveComponent("el-dropdown");
+  const _component_el_col = Vue.resolveComponent("el-col");
+  return $props.widget.type === "grid-col" ? (Vue.openBlock(), Vue.createBlock(_component_el_col, Vue.mergeProps({
     key: 0,
     class: "grid-cell"
   }, $data.layoutProps, {
     class: [$options.selected ? "selected" : "", $options.customClass],
     style: $options.colHeightStyle,
     key: $props.widget.id,
-    onClick: _cache[6] || (_cache[6] = withModifiers(($event) => $options.selectWidget($props.widget), ["stop"]))
+    onClick: _cache[6] || (_cache[6] = Vue.withModifiers(($event) => $options.selectWidget($props.widget), ["stop"]))
   }), {
-    default: withCtx(() => [
-      createVNode(_component_draggable, mergeProps({
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_draggable, Vue.mergeProps({
         list: $props.widget.widgetList,
         "item-key": "id"
       }, { group: "dragGroup", ghostClass: "ghost", animation: 200 }, {
@@ -57319,16 +57318,16 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
         onUpdate: $options.onGridDragUpdate,
         move: $options.checkContainerMove
       }), {
-        item: withCtx(({ element: subWidget, index: swIdx }) => [
-          createElementVNode("div", _hoisted_1$f, [
-            subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+        item: Vue.withCtx(({ element: subWidget, index: swIdx }) => [
+          Vue.createElementVNode("div", _hoisted_1$f, [
+            subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
               widget: subWidget,
               designer: $props.designer,
               key: subWidget.id,
               "parent-list": $props.widget.widgetList,
               "index-of-parent-list": swIdx,
               "parent-widget": $props.widget
-            }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+            }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
               field: subWidget,
               designer: $props.designer,
               key: subWidget.id,
@@ -57341,84 +57340,84 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 1
       }, 16, ["list", "onUpdate", "move"]),
-      $props.designer.selectedId === $props.widget.id && $props.widget.type === "grid-col" ? (openBlock(), createElementBlock("div", _hoisted_2$c, [
-        createElementVNode("i", {
+      $props.designer.selectedId === $props.widget.id && $props.widget.type === "grid-col" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_2$c, [
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.selectParentWidget"),
-          onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $options.selectParentWidget($props.widget), ["stop"]))
+          onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => $options.selectParentWidget($props.widget), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-back" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-back" })
         ], 8, _hoisted_3$b),
-        !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+        !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
           key: 0,
           title: _ctx.i18nt("designer.hint.moveUpWidget"),
-          onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $options.moveUpWidget(), ["stop"]))
-        }, "\u5DE6\u79FB", 8, _hoisted_4$4)) : createCommentVNode("", true),
-        !!$props.parentList && $props.parentList.length > 1 ? (openBlock(), createElementBlock("i", {
+          onClick: _cache[3] || (_cache[3] = Vue.withModifiers(($event) => $options.moveUpWidget(), ["stop"]))
+        }, "\u5DE6\u79FB", 8, _hoisted_4$4)) : Vue.createCommentVNode("", true),
+        !!$props.parentList && $props.parentList.length > 1 ? (Vue.openBlock(), Vue.createElementBlock("i", {
           key: 1,
           title: _ctx.i18nt("designer.hint.moveDownWidget"),
-          onClick: _cache[4] || (_cache[4] = withModifiers(($event) => $options.moveDownWidget(), ["stop"]))
-        }, "\u53F3\u79FB", 8, _hoisted_5$2)) : createCommentVNode("", true),
-        createVNode(_component_el_dropdown, {
+          onClick: _cache[4] || (_cache[4] = Vue.withModifiers(($event) => $options.moveDownWidget(), ["stop"]))
+        }, "\u53F3\u79FB", 8, _hoisted_5$2)) : Vue.createCommentVNode("", true),
+        Vue.createVNode(_component_el_dropdown, {
           placement: "right-start",
           trigger: "click",
           onCommand: $options.cloneGridColWithWidth
         }, {
-          dropdown: withCtx(() => [
-            createVNode(_component_el_dropdown_menu, { slot: "dropdown" }, {
-              default: withCtx(() => [
-                createVNode(_component_el_dropdown_item, {
+          dropdown: Vue.withCtx(() => [
+            Vue.createVNode(_component_el_dropdown_menu, { slot: "dropdown" }, {
+              default: Vue.withCtx(() => [
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(3, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[7] || (_cache[7] = [
-                    createTextVNode("1\u5217")
+                  default: Vue.withCtx(() => _cache[7] || (_cache[7] = [
+                    Vue.createTextVNode("1\u5217")
                   ])),
                   _: 1
                 }, 8, ["command"]),
-                createVNode(_component_el_dropdown_item, {
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(6, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[8] || (_cache[8] = [
-                    createTextVNode("2\u5217")
+                  default: Vue.withCtx(() => _cache[8] || (_cache[8] = [
+                    Vue.createTextVNode("2\u5217")
                   ])),
                   _: 1
                 }, 8, ["command"]),
-                createVNode(_component_el_dropdown_item, {
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(9, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[9] || (_cache[9] = [
-                    createTextVNode("3\u5217")
+                  default: Vue.withCtx(() => _cache[9] || (_cache[9] = [
+                    Vue.createTextVNode("3\u5217")
                   ])),
                   _: 1
                 }, 8, ["command"]),
-                createVNode(_component_el_dropdown_item, {
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(12, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[10] || (_cache[10] = [
-                    createTextVNode("4\u5217")
+                  default: Vue.withCtx(() => _cache[10] || (_cache[10] = [
+                    Vue.createTextVNode("4\u5217")
                   ])),
                   _: 1
                 }, 8, ["command"]),
-                createVNode(_component_el_dropdown_item, {
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(24, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[11] || (_cache[11] = [
-                    createTextVNode("8\u5217")
+                  default: Vue.withCtx(() => _cache[11] || (_cache[11] = [
+                    Vue.createTextVNode("8\u5217")
                   ])),
                   _: 1
                 }, 8, ["command"]),
-                createVNode(_component_el_dropdown_item, {
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(8, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[12] || (_cache[12] = [
-                    createTextVNode("1/3")
+                  default: Vue.withCtx(() => _cache[12] || (_cache[12] = [
+                    Vue.createTextVNode("1/3")
                   ])),
                   _: 1
                 }, 8, ["command"]),
-                createVNode(_component_el_dropdown_item, {
+                Vue.createVNode(_component_el_dropdown_item, {
                   command: $options.beforeHandleCommond(16, $props.widget)
                 }, {
-                  default: withCtx(() => _cache[13] || (_cache[13] = [
-                    createTextVNode("2/3")
+                  default: Vue.withCtx(() => _cache[13] || (_cache[13] = [
+                    Vue.createTextVNode("2/3")
                   ])),
                   _: 1
                 }, 8, ["command"])
@@ -57426,24 +57425,24 @@ function _sfc_render$i(_ctx, _cache, $props, $setup, $data, $options) {
               _: 1
             })
           ]),
-          default: withCtx(() => [
-            _cache[14] || (_cache[14] = createElementVNode("i", { style: { "line-height": "20px" } }, "\u6DFB\u52A0", -1))
+          default: Vue.withCtx(() => [
+            _cache[14] || (_cache[14] = Vue.createElementVNode("i", { style: { "line-height": "20px" } }, "\u6DFB\u52A0", -1))
           ]),
           _: 1
         }, 8, ["onCommand"]),
-        createElementVNode("i", {
+        Vue.createElementVNode("i", {
           title: _ctx.i18nt("designer.hint.remove"),
-          onClick: _cache[5] || (_cache[5] = withModifiers((...args) => $options.removeWidget && $options.removeWidget(...args), ["stop"]))
+          onClick: _cache[5] || (_cache[5] = Vue.withModifiers((...args) => $options.removeWidget && $options.removeWidget(...args), ["stop"]))
         }, [
-          createVNode(_component_svg_icon, { "icon-class": "el-delete" })
+          Vue.createVNode(_component_svg_icon, { "icon-class": "el-delete" })
         ], 8, _hoisted_6$1)
-      ])) : createCommentVNode("", true),
-      $props.designer.selectedId === $props.widget.id && $props.widget.type === "grid-col" ? (openBlock(), createElementBlock("div", _hoisted_7, [
-        createElementVNode("i", null, toDisplayString(_ctx.i18nt("designer.widgetLabel." + $props.widget.type)), 1)
-      ])) : createCommentVNode("", true)
+      ])) : Vue.createCommentVNode("", true),
+      $props.designer.selectedId === $props.widget.id && $props.widget.type === "grid-col" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_7, [
+        Vue.createElementVNode("i", null, Vue.toDisplayString(_ctx.i18nt("designer.widgetLabel." + $props.widget.type)), 1)
+      ])) : Vue.createCommentVNode("", true)
     ]),
     _: 1
-  }, 16, ["class", "style"])) : createCommentVNode("", true);
+  }, 16, ["class", "style"])) : Vue.createCommentVNode("", true);
 }
 var GridColWidget = /* @__PURE__ */ _export_sfc$1(_sfc_main$i, [["render", _sfc_render$i], ["__scopeId", "data-v-2995daef"]]);
 var __glob_0_1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -57484,39 +57483,39 @@ const _sfc_main$h = {
   methods: {}
 };
 function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_input = resolveComponent("el-input");
-  const _component_el_option = resolveComponent("el-option");
-  const _component_el_select = resolveComponent("el-select");
-  const _component_el_row = resolveComponent("el-row");
-  const _component_grid_col_widget = resolveComponent("grid-col-widget");
-  const _component_container_wrapper = resolveComponent("container-wrapper");
-  return openBlock(), createBlock(_component_container_wrapper, {
+  const _component_el_input = Vue.resolveComponent("el-input");
+  const _component_el_option = Vue.resolveComponent("el-option");
+  const _component_el_select = Vue.resolveComponent("el-select");
+  const _component_el_row = Vue.resolveComponent("el-row");
+  const _component_grid_col_widget = Vue.resolveComponent("grid-col-widget");
+  const _component_container_wrapper = Vue.resolveComponent("container-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_wrapper, {
     designer: $props.designer,
     widget: $props.widget,
     "parent-widget": $props.parentWidget,
     "parent-list": $props.parentList,
     "index-of-parent-list": $props.indexOfParentList
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_row, null, {
-        default: withCtx(() => [
-          createVNode(_component_el_input, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_row, null, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_input, {
             modelValue: $props.widget.options.label,
             "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => $props.widget.options.label = $event),
             placeholder: "\u9009\u9879\u7EC4\u540D\u79F0",
             style: { "width": "200px" }
           }, null, 8, ["modelValue"]),
-          createVNode(_component_el_select, {
+          Vue.createVNode(_component_el_select, {
             modelValue: $props.widget.options.hidden,
             "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $props.widget.options.hidden = $event),
             style: { "width": "110px" }
           }, {
-            default: withCtx(() => [
-              createVNode(_component_el_option, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_option, {
                 label: "\u9ED8\u8BA4\u5C55\u5F00",
                 value: false
               }),
-              createVNode(_component_el_option, {
+              Vue.createVNode(_component_el_option, {
                 label: "\u9ED8\u8BA4\u6536\u8D77",
                 value: true
               })
@@ -57526,15 +57525,15 @@ function _sfc_render$h(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 1
       }),
-      (openBlock(), createBlock(_component_el_row, {
+      (Vue.openBlock(), Vue.createBlock(_component_el_row, {
         key: $props.widget.id,
         gutter: $props.widget.options.gutter,
-        class: normalizeClass(["grid-container", [$options.selected ? "selected" : "", $options.customClass]]),
-        onClick: _cache[2] || (_cache[2] = withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
+        class: Vue.normalizeClass(["grid-container", [$options.selected ? "selected" : "", $options.customClass]]),
+        onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
       }, {
-        default: withCtx(() => [
-          (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.cols, (colWidget, colIdx) => {
-            return openBlock(), createBlock(_component_grid_col_widget, {
+        default: Vue.withCtx(() => [
+          (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.cols, (colWidget, colIdx) => {
+            return Vue.openBlock(), Vue.createBlock(_component_grid_col_widget, {
               key: colWidget.id,
               widget: colWidget,
               designer: $props.designer,
@@ -57602,39 +57601,39 @@ const _sfc_main$g = {
 };
 const _hoisted_1$e = { class: "form-widget-list" };
 function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_draggable = resolveComponent("draggable");
-  const _component_el_tab_pane = resolveComponent("el-tab-pane");
-  const _component_el_tabs = resolveComponent("el-tabs");
-  const _component_container_wrapper = resolveComponent("container-wrapper");
-  return openBlock(), createBlock(_component_container_wrapper, {
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_el_tab_pane = Vue.resolveComponent("el-tab-pane");
+  const _component_el_tabs = Vue.resolveComponent("el-tabs");
+  const _component_container_wrapper = Vue.resolveComponent("container-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_wrapper, {
     designer: $props.designer,
     widget: $props.widget,
     "parent-widget": $props.parentWidget,
     "parent-list": $props.parentList,
     "index-of-parent-list": $props.indexOfParentList
   }, {
-    default: withCtx(() => [
-      (openBlock(), createElementBlock("div", {
+    default: Vue.withCtx(() => [
+      (Vue.openBlock(), Vue.createElementBlock("div", {
         key: $props.widget.id,
-        class: normalizeClass(["tab-container", { "selected": $options.selected }]),
-        onClick: _cache[2] || (_cache[2] = withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
+        class: Vue.normalizeClass(["tab-container", { "selected": $options.selected }]),
+        onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
       }, [
-        createVNode(_component_el_tabs, {
+        Vue.createVNode(_component_el_tabs, {
           type: $props.widget.displayType,
           modelValue: $data.activeTab,
           "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => $data.activeTab = $event),
           onTabClick: $options.onTabClick
         }, {
-          default: withCtx(() => [
-            (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.tabs, (tab, index2) => {
-              return openBlock(), createBlock(_component_el_tab_pane, {
+          default: Vue.withCtx(() => [
+            (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.tabs, (tab, index2) => {
+              return Vue.openBlock(), Vue.createBlock(_component_el_tab_pane, {
                 key: index2,
                 label: tab.options.label,
                 name: tab.options.name,
-                onClick: _cache[0] || (_cache[0] = withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
+                onClick: _cache[0] || (_cache[0] = Vue.withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
               }, {
-                default: withCtx(() => [
-                  createVNode(_component_draggable, mergeProps({
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_draggable, Vue.mergeProps({
                     list: tab.widgetList,
                     "item-key": "id",
                     ref_for: true
@@ -57646,16 +57645,16 @@ function _sfc_render$g(_ctx, _cache, $props, $setup, $data, $options) {
                     onUpdate: _ctx.onContainerDragUpdate,
                     move: _ctx.checkContainerMove
                   }), {
-                    item: withCtx(({ element: subWidget, index: swIdx }) => [
-                      createElementVNode("div", _hoisted_1$e, [
-                        subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+                    item: Vue.withCtx(({ element: subWidget, index: swIdx }) => [
+                      Vue.createElementVNode("div", _hoisted_1$e, [
+                        subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                           widget: subWidget,
                           designer: $props.designer,
                           key: subWidget.id,
                           "parent-list": tab.widgetList,
                           "index-of-parent-list": swIdx,
                           "parent-widget": $props.widget
-                        }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+                        }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                           field: subWidget,
                           designer: $props.designer,
                           key: subWidget.id,
@@ -57864,19 +57863,19 @@ const _hoisted_6 = {
   class: "table-cell-handler"
 };
 function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_draggable = resolveComponent("draggable");
-  const _component_svg_icon = resolveComponent("svg-icon");
-  const _component_el_dropdown_item = resolveComponent("el-dropdown-item");
-  const _component_el_dropdown_menu = resolveComponent("el-dropdown-menu");
-  const _component_el_dropdown = resolveComponent("el-dropdown");
-  return openBlock(), createElementBlock("td", {
-    class: normalizeClass(["table-cell", [$options.selected ? "selected" : "", $options.customClass]]),
-    style: normalizeStyle({ width: $props.widget.options.cellWidth + "!important" || "", height: $props.widget.options.cellHeight + "!important" || "", "word-break": !!$props.widget.options.wordBreak ? "break-all" : "normal" }),
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_svg_icon = Vue.resolveComponent("svg-icon");
+  const _component_el_dropdown_item = Vue.resolveComponent("el-dropdown-item");
+  const _component_el_dropdown_menu = Vue.resolveComponent("el-dropdown-menu");
+  const _component_el_dropdown = Vue.resolveComponent("el-dropdown");
+  return Vue.openBlock(), Vue.createElementBlock("td", {
+    class: Vue.normalizeClass(["table-cell", [$options.selected ? "selected" : "", $options.customClass]]),
+    style: Vue.normalizeStyle({ width: $props.widget.options.cellWidth + "!important" || "", height: $props.widget.options.cellHeight + "!important" || "", "word-break": !!$props.widget.options.wordBreak ? "break-all" : "normal" }),
     colspan: $props.widget.options.colspan || 1,
     rowspan: $props.widget.options.rowspan || 1,
-    onClick: _cache[3] || (_cache[3] = withModifiers(($event) => $options.selectWidget($props.widget), ["stop"]))
+    onClick: _cache[3] || (_cache[3] = Vue.withModifiers(($event) => $options.selectWidget($props.widget), ["stop"]))
   }, [
-    createVNode(_component_draggable, mergeProps({
+    Vue.createVNode(_component_draggable, Vue.mergeProps({
       list: $props.widget.widgetList,
       "item-key": "id"
     }, { group: "dragGroup", ghostClass: "ghost", animation: 200 }, {
@@ -57888,16 +57887,16 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
       onUpdate: $options.onTableDragUpdate,
       move: $options.checkContainerMove
     }), {
-      item: withCtx(({ element: subWidget, index: swIdx }) => [
-        createElementVNode("div", _hoisted_2$b, [
-          subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+      item: Vue.withCtx(({ element: subWidget, index: swIdx }) => [
+        Vue.createElementVNode("div", _hoisted_2$b, [
+          subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
             widget: subWidget,
             designer: $props.designer,
             key: subWidget.id,
             "parent-list": $props.widget.widgetList,
             "index-of-parent-list": swIdx,
             "parent-widget": $props.widget
-          }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+          }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
             field: subWidget,
             designer: $props.designer,
             key: subWidget.id,
@@ -57910,136 +57909,136 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
       ]),
       _: 1
     }, 16, ["list", "onUpdate", "move"]),
-    $props.designer.selectedId === $props.widget.id && $props.widget.type === "table-cell" ? (openBlock(), createElementBlock("div", _hoisted_3$a, [
-      createElementVNode("i", {
+    $props.designer.selectedId === $props.widget.id && $props.widget.type === "table-cell" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_3$a, [
+      Vue.createElementVNode("i", {
         title: _ctx.i18nt("designer.hint.selectParentWidget"),
-        onClick: _cache[2] || (_cache[2] = withModifiers(($event) => $options.selectParentWidget(), ["stop"]))
+        onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => $options.selectParentWidget(), ["stop"]))
       }, [
-        createVNode(_component_svg_icon, { "icon-class": "el-back" })
+        Vue.createVNode(_component_svg_icon, { "icon-class": "el-back" })
       ], 8, _hoisted_4$3),
-      createVNode(_component_el_dropdown, {
+      Vue.createVNode(_component_el_dropdown, {
         trigger: "click",
         onCommand: $options.handleTableCellCommand,
         size: "small"
       }, {
-        dropdown: withCtx(() => [
-          createVNode(_component_el_dropdown_menu, null, {
-            default: withCtx(() => [
-              createVNode(_component_el_dropdown_item, { command: "insertLeftCol" }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.insertColumnToLeft")), 1)
+        dropdown: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_dropdown_menu, null, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_el_dropdown_item, { command: "insertLeftCol" }, {
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.insertColumnToLeft")), 1)
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_dropdown_item, { command: "insertRightCol" }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.insertColumnToRight")), 1)
+              Vue.createVNode(_component_el_dropdown_item, { command: "insertRightCol" }, {
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.insertColumnToRight")), 1)
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_dropdown_item, { command: "insertAboveRow" }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.insertRowAbove")), 1)
+              Vue.createVNode(_component_el_dropdown_item, { command: "insertAboveRow" }, {
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.insertRowAbove")), 1)
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_dropdown_item, { command: "insertBelowRow" }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.insertRowBelow")), 1)
+              Vue.createVNode(_component_el_dropdown_item, { command: "insertBelowRow" }, {
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.insertRowBelow")), 1)
                 ]),
                 _: 1
               }),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "mergeLeftCol",
                 disabled: $options.mergeLeftColDisabled,
                 divided: ""
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.mergeLeftColumn")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.mergeLeftColumn")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "mergeRightCol",
                 disabled: $options.mergeRightColDisabled
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.mergeRightColumn")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.mergeRightColumn")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "mergeWholeRow",
                 disabled: $options.mergeWholeRowDisabled
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.mergeEntireRow")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.mergeEntireRow")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "mergeAboveRow",
                 disabled: $options.mergeAboveRowDisabled,
                 divided: ""
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.mergeRowAbove")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.mergeRowAbove")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "mergeBelowRow",
                 disabled: $options.mergeBelowRowDisabled
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.mergeRowBelow")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.mergeRowBelow")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "mergeWholeCol",
                 disabled: $options.mergeWholeColDisabled
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.mergeEntireColumn")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.mergeEntireColumn")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "undoMergeRow",
                 disabled: $options.undoMergeRowDisabled,
                 divided: ""
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.undoMergeRow")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.undoMergeRow")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "undoMergeCol",
                 disabled: $options.undoMergeColDisabled
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.undoMergeCol")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.undoMergeCol")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "deleteWholeCol",
                 disabled: $options.deleteWholeColDisabled,
                 divided: ""
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.deleteEntireCol")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.deleteEntireCol")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_dropdown_item, {
+              Vue.createVNode(_component_el_dropdown_item, {
                 command: "deleteWholeRow",
                 disabled: $options.deleteWholeRowDisabled
               }, {
-                default: withCtx(() => [
-                  createTextVNode(toDisplayString(_ctx.i18nt("designer.setting.deleteEntireRow")), 1)
+                default: Vue.withCtx(() => [
+                  Vue.createTextVNode(Vue.toDisplayString(_ctx.i18nt("designer.setting.deleteEntireRow")), 1)
                 ]),
                 _: 1
               }, 8, ["disabled"])
@@ -58047,19 +58046,19 @@ function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
             _: 1
           })
         ]),
-        default: withCtx(() => [
-          createElementVNode("i", {
+        default: Vue.withCtx(() => [
+          Vue.createElementVNode("i", {
             title: _ctx.i18nt("designer.hint.cellSetting")
           }, [
-            createVNode(_component_svg_icon, { "icon-class": "el-menu" })
+            Vue.createVNode(_component_svg_icon, { "icon-class": "el-menu" })
           ], 8, _hoisted_5$1)
         ]),
         _: 1
       }, 8, ["onCommand"])
-    ])) : createCommentVNode("", true),
-    $props.designer.selectedId === $props.widget.id && $props.widget.type === "table-cell" ? (openBlock(), createElementBlock("div", _hoisted_6, [
-      createElementVNode("i", null, toDisplayString(_ctx.i18nt("designer.widgetLabel." + $props.widget.type)), 1)
-    ])) : createCommentVNode("", true)
+    ])) : Vue.createCommentVNode("", true),
+    $props.designer.selectedId === $props.widget.id && $props.widget.type === "table-cell" ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_6, [
+      Vue.createElementVNode("i", null, Vue.toDisplayString(_ctx.i18nt("designer.widgetLabel." + $props.widget.type)), 1)
+    ])) : Vue.createCommentVNode("", true)
   ], 14, _hoisted_1$d);
 }
 var TableCellWidget = /* @__PURE__ */ _export_sfc$1(_sfc_main$f, [["render", _sfc_render$f], ["__scopeId", "data-v-5cb283bf"]]);
@@ -58102,30 +58101,30 @@ const _sfc_main$e = {
 };
 const _hoisted_1$c = { class: "table-layout" };
 function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_table_cell_widget = resolveComponent("table-cell-widget");
-  const _component_container_wrapper = resolveComponent("container-wrapper");
-  return openBlock(), createBlock(_component_container_wrapper, {
+  const _component_table_cell_widget = Vue.resolveComponent("table-cell-widget");
+  const _component_container_wrapper = Vue.resolveComponent("container-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_wrapper, {
     designer: $props.designer,
     widget: $props.widget,
     "parent-widget": $props.parentWidget,
     "parent-list": $props.parentList,
     "index-of-parent-list": $props.indexOfParentList
   }, {
-    default: withCtx(() => [
-      (openBlock(), createElementBlock("div", {
+    default: Vue.withCtx(() => [
+      (Vue.openBlock(), Vue.createElementBlock("div", {
         key: $props.widget.id,
-        class: normalizeClass(["table-container", [$options.selected ? "selected" : "", $options.customClass]]),
-        onClick: _cache[0] || (_cache[0] = withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
+        class: Vue.normalizeClass(["table-container", [$options.selected ? "selected" : "", $options.customClass]]),
+        onClick: _cache[0] || (_cache[0] = Vue.withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"]))
       }, [
-        createElementVNode("table", _hoisted_1$c, [
-          createElementVNode("tbody", null, [
-            (openBlock(true), createElementBlock(Fragment, null, renderList($props.widget.rows, (row, rowIdx) => {
-              return openBlock(), createElementBlock("tr", {
+        Vue.createElementVNode("table", _hoisted_1$c, [
+          Vue.createElementVNode("tbody", null, [
+            (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList($props.widget.rows, (row, rowIdx) => {
+              return Vue.openBlock(), Vue.createElementBlock("tr", {
                 key: row.id
               }, [
-                (openBlock(true), createElementBlock(Fragment, null, renderList(row.cols, (colWidget, colIdx) => {
-                  return openBlock(), createElementBlock(Fragment, null, [
-                    !colWidget.merged ? (openBlock(), createBlock(_component_table_cell_widget, {
+                (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList(row.cols, (colWidget, colIdx) => {
+                  return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+                    !colWidget.merged ? (Vue.openBlock(), Vue.createBlock(_component_table_cell_widget, {
                       widget: colWidget,
                       designer: $props.designer,
                       key: colWidget.id,
@@ -58137,7 +58136,7 @@ function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
                       "col-array": row.cols,
                       "row-array": $props.widget.rows,
                       "parent-widget": $props.widget
-                    }, null, 8, ["widget", "designer", "parent-list", "row-index", "row-length", "col-index", "col-length", "col-array", "row-array", "parent-widget"])) : createCommentVNode("", true)
+                    }, null, 8, ["widget", "designer", "parent-list", "row-index", "row-length", "col-index", "col-length", "col-array", "row-array", "parent-widget"])) : Vue.createCommentVNode("", true)
                   ], 64);
                 }), 256))
               ]);
@@ -58301,19 +58300,19 @@ const _hoisted_2$a = {
 const _hoisted_3$9 = { class: "form-widget-list" };
 const _hoisted_4$2 = { class: "transition-group-el" };
 function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_draggable = resolveComponent("draggable");
-  const _component_el_form = resolveComponent("el-form");
-  return openBlock(), createElementBlock("div", _hoisted_1$b, [
-    createVNode(_component_el_form, {
-      class: normalizeClass(["full-height-width widget-form", [$options.customClass, $options.layoutType + "-layout"]]),
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_el_form = Vue.resolveComponent("el-form");
+  return Vue.openBlock(), Vue.createElementBlock("div", _hoisted_1$b, [
+    Vue.createVNode(_component_el_form, {
+      class: Vue.normalizeClass(["full-height-width widget-form", [$options.customClass, $options.layoutType + "-layout"]]),
       "label-position": $options.labelPosition,
       size: $options.size,
       "validate-on-rule-change": false
     }, {
-      default: withCtx(() => [
-        $props.designer.widgetList.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_2$a, toDisplayString(_ctx.i18nt("designer.noWidgetHint")), 1)) : createCommentVNode("", true),
-        createElementVNode("div", _hoisted_3$9, [
-          createVNode(_component_draggable, mergeProps({
+      default: Vue.withCtx(() => [
+        $props.designer.widgetList.length === 0 ? (Vue.openBlock(), Vue.createElementBlock("div", _hoisted_2$a, Vue.toDisplayString(_ctx.i18nt("designer.noWidgetHint")), 1)) : Vue.createCommentVNode("", true),
+        Vue.createElementVNode("div", _hoisted_3$9, [
+          Vue.createVNode(_component_draggable, Vue.mergeProps({
             list: $props.designer.widgetList,
             "item-key": "id"
           }, { group: "dragGroup", ghostClass: "ghost", animation: 300 }, {
@@ -58325,16 +58324,16 @@ function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
             onUpdate: $options.onDragUpdate,
             move: $options.checkMove
           }), {
-            item: withCtx(({ element: widget, index: index2 }) => [
-              createElementVNode("div", _hoisted_4$2, [
-                widget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent($options.getWidgetName(widget)), {
+            item: Vue.withCtx(({ element: widget, index: index2 }) => [
+              Vue.createElementVNode("div", _hoisted_4$2, [
+                widget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getWidgetName(widget)), {
                   widget,
                   designer: $props.designer,
                   key: widget.id,
                   "parent-list": $props.designer.widgetList,
                   "index-of-parent-list": index2,
                   "parent-widget": null
-                }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list"])) : (openBlock(), createBlock(resolveDynamicComponent($options.getWidgetName(widget)), {
+                }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent($options.getWidgetName(widget)), {
                   field: widget,
                   designer: $props.designer,
                   key: widget.id,
@@ -58373,7 +58372,6 @@ function createDesigner(vueInstance) {
     initDesigner(resetFormJson) {
       this.widgetList = [];
       this.formConfig = deepClone(defaultFormConfig);
-      console.info(`%cVariantForm %cVer${VARIANT_FORM_VERSION} %chttps://www.yuque.com/visualdev/vform3`, "color:#409EFF;font-size: 22px;font-weight:bolder", "color:#999;font-size: 12px", "color:#333");
       if (!resetFormJson) {
         this.initHistoryData();
       }
@@ -59392,7 +59390,7 @@ const _sfc_main$c = {
       });
     },
     openError(info) {
-      ElMessage.error("\u64CD\u4F5C\u5931\u8D25\uFF0C" + info);
+      ElementPlus.ElMessage.error("\u64CD\u4F5C\u5931\u8D25\uFF0C" + info);
     },
     differenceSet(arr1, arr2) {
       if (JSON.stringify(arr2) === "[]") {
@@ -59558,19 +59556,19 @@ const _sfc_main$c = {
   }
 };
 function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_v_form_widget = resolveComponent("v-form-widget");
-  const _component_el_scrollbar = resolveComponent("el-scrollbar");
-  const _component_el_main = resolveComponent("el-main");
-  const _component_widget_panel = resolveComponent("widget-panel");
-  const _component_el_aside = resolveComponent("el-aside");
-  const _component_el_container = resolveComponent("el-container");
-  return openBlock(), createBlock(_component_el_container, { class: "main-container full-height main-design" }, {
-    default: withCtx(() => [
-      createVNode(_component_el_main, { class: "form-widget-main main-design-left" }, {
-        default: withCtx(() => [
-          createVNode(_component_el_scrollbar, { class: "container-scroll-bar" }, {
-            default: withCtx(() => [
-              createVNode(_component_v_form_widget, {
+  const _component_v_form_widget = Vue.resolveComponent("v-form-widget");
+  const _component_el_scrollbar = Vue.resolveComponent("el-scrollbar");
+  const _component_el_main = Vue.resolveComponent("el-main");
+  const _component_widget_panel = Vue.resolveComponent("widget-panel");
+  const _component_el_aside = Vue.resolveComponent("el-aside");
+  const _component_el_container = Vue.resolveComponent("el-container");
+  return Vue.openBlock(), Vue.createBlock(_component_el_container, { class: "main-container full-height main-design" }, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_main, { class: "form-widget-main main-design-left" }, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_el_scrollbar, { class: "container-scroll-bar" }, {
+            default: Vue.withCtx(() => [
+              Vue.createVNode(_component_v_form_widget, {
                 designer: $data.designer,
                 "form-config": $data.designer.formConfig,
                 "global-dsv": $props.globalDsv,
@@ -59582,9 +59580,9 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 1
       }),
-      createVNode(_component_el_aside, { class: "side-panel main-design-right" }, {
-        default: withCtx(() => [
-          createVNode(_component_widget_panel, {
+      Vue.createVNode(_component_el_aside, { class: "side-panel main-design-right" }, {
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_widget_panel, {
             designer: $data.designer,
             "selected-list": $data.selectedList,
             "no-selected-list": $data.noSelectedList
@@ -59598,6 +59596,7 @@ function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
 }
 var FormDesign = /* @__PURE__ */ _export_sfc$1(_sfc_main$c, [["render", _sfc_render$c], ["__scopeId", "data-v-03ef212d"]]);
 var vuedraggable_umd = { exports: {} };
+const _global_Vue = Vue;
 /**!
  * Sortable 1.14.0
  * @author	RubaXa   <trash@rubaxa.org>
@@ -61728,7 +61727,7 @@ Sortable.mount(new AutoScrollPlugin());
 Sortable.mount(Remove, Revert);
 (function(module, exports) {
   (function webpackUniversalModuleDefinition(root, factory) {
-    module.exports = factory(require$$0$1, Sortable);
+    module.exports = factory(_global_Vue, Sortable);
   })(typeof self !== "undefined" ? self : commonjsGlobal, function(__WEBPACK_EXTERNAL_MODULE__8bbf__, __WEBPACK_EXTERNAL_MODULE_a352__) {
     return function(modules2) {
       var installedModules = {};
@@ -65302,7 +65301,7 @@ var _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _sfc_main$b = defineComponent({
+const _sfc_main$b = Vue.defineComponent({
   name: "ArrowDown"
 });
 const _hoisted_1$a = {
@@ -65312,7 +65311,7 @@ const _hoisted_1$a = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$9 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$9 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M831.872 340.864L512 652.672 192.128 340.864a30.592 30.592 0 00-42.752 0 29.12 29.12 0 000 41.6L489.664 714.24a32 32 0 0044.672 0l340.288-331.712a29.12 29.12 0 000-41.728 30.592 30.592 0 00-42.752 0z"
 }, null, -1);
@@ -65320,10 +65319,10 @@ const _hoisted_3$8 = [
   _hoisted_2$9
 ];
 function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$a, _hoisted_3$8);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$a, _hoisted_3$8);
 }
 var arrowDown = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$b]]);
-const _sfc_main$a = defineComponent({
+const _sfc_main$a = Vue.defineComponent({
   name: "ArrowUp"
 });
 const _hoisted_1$9 = {
@@ -65333,7 +65332,7 @@ const _hoisted_1$9 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$8 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$8 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M488.832 344.32l-339.84 356.672a32 32 0 000 44.16l.384.384a29.44 29.44 0 0042.688 0l320-335.872 319.872 335.872a29.44 29.44 0 0042.688 0l.384-.384a32 32 0 000-44.16L535.168 344.32a32 32 0 00-46.336 0z"
 }, null, -1);
@@ -65341,10 +65340,10 @@ const _hoisted_3$7 = [
   _hoisted_2$8
 ];
 function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$9, _hoisted_3$7);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$9, _hoisted_3$7);
 }
 var arrowUp = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["render", _sfc_render$a]]);
-const _sfc_main$9 = defineComponent({
+const _sfc_main$9 = Vue.defineComponent({
   name: "CirclePlus"
 });
 const _hoisted_1$8 = {
@@ -65354,15 +65353,15 @@ const _hoisted_1$8 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$7 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$7 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M352 480h320a32 32 0 110 64H352a32 32 0 010-64z"
 }, null, -1);
-const _hoisted_3$6 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_3$6 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M480 672V352a32 32 0 1164 0v320a32 32 0 01-64 0z"
 }, null, -1);
-const _hoisted_4$1 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_4$1 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M512 896a384 384 0 100-768 384 384 0 000 768zm0 64a448 448 0 110-896 448 448 0 010 896z"
 }, null, -1);
@@ -65372,10 +65371,10 @@ const _hoisted_5 = [
   _hoisted_4$1
 ];
 function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$8, _hoisted_5);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$8, _hoisted_5);
 }
 var circlePlus = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$9]]);
-const _sfc_main$8 = defineComponent({
+const _sfc_main$8 = Vue.defineComponent({
   name: "Delete"
 });
 const _hoisted_1$7 = {
@@ -65385,7 +65384,7 @@ const _hoisted_1$7 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$6 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$6 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M160 256H96a32 32 0 010-64h256V95.936a32 32 0 0132-32h256a32 32 0 0132 32V192h256a32 32 0 110 64h-64v672a32 32 0 01-32 32H192a32 32 0 01-32-32V256zm448-64v-64H416v64h192zM224 896h576V256H224v640zm192-128a32 32 0 01-32-32V416a32 32 0 0164 0v320a32 32 0 01-32 32zm192 0a32 32 0 01-32-32V416a32 32 0 0164 0v320a32 32 0 01-32 32z"
 }, null, -1);
@@ -65393,10 +65392,10 @@ const _hoisted_3$5 = [
   _hoisted_2$6
 ];
 function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$7, _hoisted_3$5);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$7, _hoisted_3$5);
 }
 var _delete = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$8]]);
-const _sfc_main$7 = defineComponent({
+const _sfc_main$7 = Vue.defineComponent({
   name: "Edit"
 });
 const _hoisted_1$6 = {
@@ -65406,11 +65405,11 @@ const _hoisted_1$6 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$5 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$5 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M832 512a32 32 0 1164 0v352a32 32 0 01-32 32H160a32 32 0 01-32-32V160a32 32 0 0132-32h352a32 32 0 010 64H192v640h640V512z"
 }, null, -1);
-const _hoisted_3$4 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_3$4 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M469.952 554.24l52.8-7.552L847.104 222.4a32 32 0 10-45.248-45.248L477.44 501.44l-7.552 52.8zm422.4-422.4a96 96 0 010 135.808l-331.84 331.84a32 32 0 01-18.112 9.088L436.8 623.68a32 32 0 01-36.224-36.224l15.104-105.6a32 32 0 019.024-18.112l331.904-331.84a96 96 0 01135.744 0z"
 }, null, -1);
@@ -65419,10 +65418,10 @@ const _hoisted_4 = [
   _hoisted_3$4
 ];
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$6, _hoisted_4);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$6, _hoisted_4);
 }
 var edit = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$7]]);
-const _sfc_main$6 = defineComponent({
+const _sfc_main$6 = Vue.defineComponent({
   name: "InfoFilled"
 });
 const _hoisted_1$5 = {
@@ -65432,7 +65431,7 @@ const _hoisted_1$5 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$4 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$4 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M512 64a448 448 0 110 896.064A448 448 0 01512 64zm67.2 275.072c33.28 0 60.288-23.104 60.288-57.344s-27.072-57.344-60.288-57.344c-33.28 0-60.16 23.104-60.16 57.344s26.88 57.344 60.16 57.344zM590.912 699.2c0-6.848 2.368-24.64 1.024-34.752l-52.608 60.544c-10.88 11.456-24.512 19.392-30.912 17.28a12.992 12.992 0 01-8.256-14.72l87.68-276.992c7.168-35.136-12.544-67.2-54.336-71.296-44.096 0-108.992 44.736-148.48 101.504 0 6.784-1.28 23.68.064 33.792l52.544-60.608c10.88-11.328 23.552-19.328 29.952-17.152a12.8 12.8 0 017.808 16.128L388.48 728.576c-10.048 32.256 8.96 63.872 55.04 71.04 67.84 0 107.904-43.648 147.456-100.416z"
 }, null, -1);
@@ -65440,10 +65439,10 @@ const _hoisted_3$3 = [
   _hoisted_2$4
 ];
 function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$5, _hoisted_3$3);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$5, _hoisted_3$3);
 }
 var infoFilled = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["render", _sfc_render$6]]);
-const _sfc_main$5 = defineComponent({
+const _sfc_main$5 = Vue.defineComponent({
   name: "Minus"
 });
 const _hoisted_1$4 = {
@@ -65453,7 +65452,7 @@ const _hoisted_1$4 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$3 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$3 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M128 544h768a32 32 0 100-64H128a32 32 0 000 64z"
 }, null, -1);
@@ -65461,10 +65460,10 @@ const _hoisted_3$2 = [
   _hoisted_2$3
 ];
 function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$4, _hoisted_3$2);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$4, _hoisted_3$2);
 }
 var minus = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["render", _sfc_render$5]]);
-const _sfc_main$4 = defineComponent({
+const _sfc_main$4 = Vue.defineComponent({
   name: "Plus"
 });
 const _hoisted_1$3 = {
@@ -65474,7 +65473,7 @@ const _hoisted_1$3 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$2 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$2 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M480 480V128a32 32 0 0164 0v352h352a32 32 0 110 64H544v352a32 32 0 11-64 0V544H128a32 32 0 010-64h352z"
 }, null, -1);
@@ -65482,10 +65481,10 @@ const _hoisted_3$1 = [
   _hoisted_2$2
 ];
 function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$3, _hoisted_3$1);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$3, _hoisted_3$1);
 }
 var plus = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$4]]);
-const _sfc_main$3 = defineComponent({
+const _sfc_main$3 = Vue.defineComponent({
   name: "Search"
 });
 const _hoisted_1$2 = {
@@ -65495,7 +65494,7 @@ const _hoisted_1$2 = {
   viewBox: "0 0 1024 1024",
   xmlns: "http://www.w3.org/2000/svg"
 };
-const _hoisted_2$1 = /* @__PURE__ */ createElementVNode("path", {
+const _hoisted_2$1 = /* @__PURE__ */ Vue.createElementVNode("path", {
   fill: "currentColor",
   d: "M795.904 750.72l124.992 124.928a32 32 0 01-45.248 45.248L750.656 795.904a416 416 0 1145.248-45.248zM480 832a352 352 0 100-704 352 352 0 000 704z"
 }, null, -1);
@@ -65503,7 +65502,7 @@ const _hoisted_3 = [
   _hoisted_2$1
 ];
 function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("svg", _hoisted_1$2, _hoisted_3);
+  return Vue.openBlock(), Vue.createElementBlock("svg", _hoisted_1$2, _hoisted_3);
 }
 var search = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$3]]);
 function registerIcon(app) {
@@ -65520,13 +65519,13 @@ function registerIcon(app) {
 if (typeof window !== "undefined") {
   let loadSvg = function() {
     var body = document.body;
-    var svgDom = document.getElementById("__svg__icons__dom__1726284957535__");
+    var svgDom = document.getElementById("__svg__icons__dom__1727165899852__");
     if (!svgDom) {
       svgDom = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svgDom.style.position = "absolute";
       svgDom.style.width = "0";
       svgDom.style.height = "0";
-      svgDom.id = "__svg__icons__dom__1726284957535__";
+      svgDom.id = "__svg__icons__dom__1727165899852__";
       svgDom.setAttribute("xmlns", "http://www.w3.org/2000/svg");
       svgDom.setAttribute("xmlns:link", "http://www.w3.org/1999/xlink");
     }
@@ -65640,7 +65639,7 @@ function addDirective(app) {
   });
 }
 function _isSlot(s) {
-  return typeof s === "function" || Object.prototype.toString.call(s) === "[object Object]" && !isVNode(s);
+  return typeof s === "function" || Object.prototype.toString.call(s) === "[object Object]" && !Vue.isVNode(s);
 }
 const createInputTextEditor = function(propName, propLabelKey) {
   return {
@@ -65648,10 +65647,10 @@ const createInputTextEditor = function(propName, propLabelKey) {
       optionModel: Object
     },
     render(h) {
-      return createVNode(resolveComponent("el-form-item"), {
+      return Vue.createVNode(Vue.resolveComponent("el-form-item"), {
         "label": translate(propLabelKey)
       }, {
-        default: () => [createVNode(resolveComponent("el-input"), {
+        default: () => [Vue.createVNode(Vue.resolveComponent("el-input"), {
           "type": "text",
           "modelValue": this.optionModel[propName],
           "onUpdate:modelValue": ($event) => this.optionModel[propName] = $event
@@ -65666,10 +65665,10 @@ const createBooleanEditor = function(propName, propLabelKey) {
       optionModel: Object
     },
     render(h) {
-      return createVNode(resolveComponent("el-form-item"), {
+      return Vue.createVNode(Vue.resolveComponent("el-form-item"), {
         "label": translate(propLabelKey)
       }, {
-        default: () => [createVNode(resolveComponent("el-switch"), {
+        default: () => [Vue.createVNode(Vue.resolveComponent("el-switch"), {
           "modelValue": this.optionModel[propName],
           "onUpdate:modelValue": ($event) => this.optionModel[propName] = $event
         }, null)]
@@ -65684,14 +65683,14 @@ const createRadioButtonGroupEditor = function(propName, propLabelKey, configs) {
     },
     render(h) {
       let _slot3;
-      return createVNode(resolveComponent("el-form-item"), {
+      return Vue.createVNode(Vue.resolveComponent("el-form-item"), {
         "label": translate(propLabelKey)
       }, {
-        default: () => [createVNode(resolveComponent("el-radio-group"), {
+        default: () => [Vue.createVNode(Vue.resolveComponent("el-radio-group"), {
           "modelValue": this.optionModel[propName],
           "onUpdate:modelValue": ($event) => this.optionModel[propName] = $event
         }, _isSlot(_slot3 = configs.optionItems.map((item) => {
-          return createVNode(resolveComponent("el-radio-button"), {
+          return Vue.createVNode(Vue.resolveComponent("el-radio-button"), {
             "label": item.value
           }, {
             default: () => [item.label]
@@ -65710,14 +65709,14 @@ const createSelectEditor = function(propName, propLabelKey, configs) {
     },
     render(h) {
       let _slot4;
-      return createVNode(resolveComponent("el-form-item"), {
+      return Vue.createVNode(Vue.resolveComponent("el-form-item"), {
         "label": translate(propLabelKey)
       }, {
-        default: () => [createVNode(resolveComponent("el-select"), {
+        default: () => [Vue.createVNode(Vue.resolveComponent("el-select"), {
           "modelValue": this.optionModel[propName],
           "onUpdate:modelValue": ($event) => this.optionModel[propName] = $event
         }, _isSlot(_slot4 = configs.optionItems.map((item) => {
-          return createVNode(resolveComponent("el-option"), {
+          return Vue.createVNode(Vue.resolveComponent("el-option"), {
             "label": item.label,
             "value": item.value
           }, null);
@@ -65741,11 +65740,11 @@ const createEventHandlerEditor = function(eventPropName, eventParams) {
     },
     render(h) {
       let _slot5;
-      return createVNode(resolveComponent("el-form-item"), {
+      return Vue.createVNode(Vue.resolveComponent("el-form-item"), {
         "label": eventPropName,
         "label-width": "150px"
       }, {
-        default: () => [createVNode(resolveComponent("el-button"), {
+        default: () => [Vue.createVNode(Vue.resolveComponent("el-button"), {
           "type": "info",
           "icon": "el-icon-edit",
           "plain": true,
@@ -65838,51 +65837,51 @@ const _sfc_main$2 = {
 const _hoisted_1$1 = { class: "clear-fix" };
 const _hoisted_2 = { class: "form-widget-list" };
 function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_ArrowDown = resolveComponent("ArrowDown");
-  const _component_el_icon = resolveComponent("el-icon");
-  const _component_ArrowUp = resolveComponent("ArrowUp");
-  const _component_draggable = resolveComponent("draggable");
-  const _component_el_card = resolveComponent("el-card");
-  const _component_container_wrapper = resolveComponent("container-wrapper");
-  return openBlock(), createBlock(_component_container_wrapper, {
+  const _component_ArrowDown = Vue.resolveComponent("ArrowDown");
+  const _component_el_icon = Vue.resolveComponent("el-icon");
+  const _component_ArrowUp = Vue.resolveComponent("ArrowUp");
+  const _component_draggable = Vue.resolveComponent("draggable");
+  const _component_el_card = Vue.resolveComponent("el-card");
+  const _component_container_wrapper = Vue.resolveComponent("container-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_wrapper, {
     designer: $props.designer,
     widget: $props.widget,
     "parent-widget": $props.parentWidget,
     "parent-list": $props.parentList,
     "index-of-parent-list": $props.indexOfParentList
   }, {
-    default: withCtx(() => [
-      (openBlock(), createBlock(_component_el_card, {
+    default: Vue.withCtx(() => [
+      (Vue.openBlock(), Vue.createBlock(_component_el_card, {
         key: $props.widget.id,
-        class: normalizeClass(["card-container", [$options.selected ? "selected" : "", !!$props.widget.options.folded ? "folded" : "", $options.customClass]]),
-        onClick: _cache[2] || (_cache[2] = withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"])),
+        class: Vue.normalizeClass(["card-container", [$options.selected ? "selected" : "", !!$props.widget.options.folded ? "folded" : "", $options.customClass]]),
+        onClick: _cache[2] || (_cache[2] = Vue.withModifiers(($event) => _ctx.selectWidget($props.widget), ["stop"])),
         shadow: $props.widget.options.shadow,
-        style: normalizeStyle({ width: $props.widget.options.cardWidth + "!important" || "" })
+        style: Vue.normalizeStyle({ width: $props.widget.options.cardWidth + "!important" || "" })
       }, {
-        header: withCtx(() => [
-          createElementVNode("div", _hoisted_1$1, [
-            createElementVNode("span", null, toDisplayString($props.widget.options.label), 1),
-            $props.widget.options.showFold ? (openBlock(), createElementBlock("i", {
+        header: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_1$1, [
+            Vue.createElementVNode("span", null, Vue.toDisplayString($props.widget.options.label), 1),
+            $props.widget.options.showFold ? (Vue.openBlock(), Vue.createElementBlock("i", {
               key: 0,
               class: "float-right",
               onClick: _cache[0] || (_cache[0] = (...args) => $options.toggleCard && $options.toggleCard(...args))
             }, [
-              !$props.widget.options.folded ? (openBlock(), createBlock(_component_el_icon, { key: 0 }, {
-                default: withCtx(() => [
-                  createVNode(_component_ArrowDown)
+              !$props.widget.options.folded ? (Vue.openBlock(), Vue.createBlock(_component_el_icon, { key: 0 }, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_ArrowDown)
                 ]),
                 _: 1
-              })) : (openBlock(), createBlock(_component_el_icon, { key: 1 }, {
-                default: withCtx(() => [
-                  createVNode(_component_ArrowUp)
+              })) : (Vue.openBlock(), Vue.createBlock(_component_el_icon, { key: 1 }, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_ArrowUp)
                 ]),
                 _: 1
               }))
-            ])) : createCommentVNode("", true)
+            ])) : Vue.createCommentVNode("", true)
           ])
         ]),
-        default: withCtx(() => [
-          createVNode(_component_draggable, mergeProps({
+        default: Vue.withCtx(() => [
+          Vue.createVNode(_component_draggable, Vue.mergeProps({
             list: $props.widget.widgetList,
             "item-key": "id"
           }, { group: "dragGroup", ghostClass: "ghost", animation: 200 }, {
@@ -65893,16 +65892,16 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
             onUpdate: _ctx.onContainerDragUpdate,
             move: $options.checkContainerMove
           }), {
-            item: withCtx(({ element: subWidget, index: swIdx }) => [
-              createElementVNode("div", _hoisted_2, [
-                subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+            item: Vue.withCtx(({ element: subWidget, index: swIdx }) => [
+              Vue.createElementVNode("div", _hoisted_2, [
+                subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                   widget: subWidget,
                   designer: $props.designer,
                   key: subWidget.id,
                   "parent-list": $props.widget.widgetList,
                   "index-of-parent-list": swIdx,
                   "parent-widget": $props.widget
-                }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+                }, null, 8, ["widget", "designer", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                   field: subWidget,
                   designer: $props.designer,
                   key: subWidget.id,
@@ -65957,83 +65956,83 @@ const _sfc_main$1 = {
 };
 const _hoisted_1 = { class: "clear-fix" };
 function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_ArrowDown = resolveComponent("ArrowDown");
-  const _component_el_icon = resolveComponent("el-icon");
-  const _component_ArrowUp = resolveComponent("ArrowUp");
-  const _component_el_card = resolveComponent("el-card");
-  const _component_container_item_wrapper = resolveComponent("container-item-wrapper");
-  return openBlock(), createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
-    default: withCtx(() => [
-      withDirectives((openBlock(), createBlock(_component_el_card, {
+  const _component_ArrowDown = Vue.resolveComponent("ArrowDown");
+  const _component_el_icon = Vue.resolveComponent("el-icon");
+  const _component_ArrowUp = Vue.resolveComponent("ArrowUp");
+  const _component_el_card = Vue.resolveComponent("el-card");
+  const _component_container_item_wrapper = Vue.resolveComponent("container-item-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_container_item_wrapper, { widget: $props.widget }, {
+    default: Vue.withCtx(() => [
+      Vue.withDirectives((Vue.openBlock(), Vue.createBlock(_component_el_card, {
         key: $props.widget.id,
-        class: normalizeClass(["card-container", [!!$props.widget.options.folded ? "folded" : "", $options.customClass]]),
+        class: Vue.normalizeClass(["card-container", [!!$props.widget.options.folded ? "folded" : "", $options.customClass]]),
         shadow: $props.widget.options.shadow,
-        style: normalizeStyle({ width: $props.widget.options.cardWidth + "!important" || "" }),
+        style: Vue.normalizeStyle({ width: $props.widget.options.cardWidth + "!important" || "" }),
         ref: $props.widget.id
       }, {
-        header: withCtx(() => [
-          createElementVNode("div", _hoisted_1, [
-            createElementVNode("span", null, toDisplayString($props.widget.options.label), 1),
-            $props.widget.options.showFold ? (openBlock(), createElementBlock("i", {
+        header: Vue.withCtx(() => [
+          Vue.createElementVNode("div", _hoisted_1, [
+            Vue.createElementVNode("span", null, Vue.toDisplayString($props.widget.options.label), 1),
+            $props.widget.options.showFold ? (Vue.openBlock(), Vue.createElementBlock("i", {
               key: 0,
               class: "float-right",
               onClick: _cache[0] || (_cache[0] = (...args) => $options.toggleCard && $options.toggleCard(...args))
             }, [
-              !$props.widget.options.folded ? (openBlock(), createBlock(_component_el_icon, { key: 0 }, {
-                default: withCtx(() => [
-                  createVNode(_component_ArrowDown)
+              !$props.widget.options.folded ? (Vue.openBlock(), Vue.createBlock(_component_el_icon, { key: 0 }, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_ArrowDown)
                 ]),
                 _: 1
-              })) : (openBlock(), createBlock(_component_el_icon, { key: 1 }, {
-                default: withCtx(() => [
-                  createVNode(_component_ArrowUp)
+              })) : (Vue.openBlock(), Vue.createBlock(_component_el_icon, { key: 1 }, {
+                default: Vue.withCtx(() => [
+                  Vue.createVNode(_component_ArrowUp)
                 ]),
                 _: 1
               }))
-            ])) : createCommentVNode("", true)
+            ])) : Vue.createCommentVNode("", true)
           ])
         ]),
-        default: withCtx(() => [
-          !!$props.widget.widgetList && $props.widget.widgetList.length > 0 ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList($props.widget.widgetList, (subWidget, swIdx) => {
-            return openBlock(), createElementBlock(Fragment, null, [
-              subWidget.category === "container" ? (openBlock(), createBlock(resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
+        default: Vue.withCtx(() => [
+          !!$props.widget.widgetList && $props.widget.widgetList.length > 0 ? (Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, { key: 0 }, Vue.renderList($props.widget.widgetList, (subWidget, swIdx) => {
+            return Vue.openBlock(), Vue.createElementBlock(Vue.Fragment, null, [
+              subWidget.category === "container" ? (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(_ctx.getComponentByContainer(subWidget)), {
                 widget: subWidget,
                 key: swIdx,
                 "parent-list": $props.widget.widgetList,
                 "index-of-parent-list": swIdx,
                 "parent-widget": $props.widget
-              }, createSlots({ _: 2 }, [
-                renderList(Object.keys(_ctx.$slots), (slot) => {
+              }, Vue.createSlots({ _: 2 }, [
+                Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
                   return {
                     name: slot,
-                    fn: withCtx((scope) => [
-                      renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                    fn: Vue.withCtx((scope) => [
+                      Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                     ])
                   };
                 })
-              ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (openBlock(), createBlock(resolveDynamicComponent(subWidget.type + "-widget"), {
+              ]), 1032, ["widget", "parent-list", "index-of-parent-list", "parent-widget"])) : (Vue.openBlock(), Vue.createBlock(Vue.resolveDynamicComponent(subWidget.type + "-widget"), {
                 field: subWidget,
                 designer: null,
                 key: swIdx,
                 "parent-list": $props.widget.widgetList,
                 "index-of-parent-list": swIdx,
                 "parent-widget": $props.widget
-              }, createSlots({ _: 2 }, [
-                renderList(Object.keys(_ctx.$slots), (slot) => {
+              }, Vue.createSlots({ _: 2 }, [
+                Vue.renderList(Object.keys(_ctx.$slots), (slot) => {
                   return {
                     name: slot,
-                    fn: withCtx((scope) => [
-                      renderSlot(_ctx.$slots, slot, mergeProps({ ref_for: true }, scope), void 0, true)
+                    fn: Vue.withCtx((scope) => [
+                      Vue.renderSlot(_ctx.$slots, slot, Vue.mergeProps({ ref_for: true }, scope), void 0, true)
                     ])
                   };
                 })
               ]), 1032, ["field", "parent-list", "index-of-parent-list", "parent-widget"]))
             ], 64);
-          }), 256)) : createCommentVNode("", true)
+          }), 256)) : Vue.createCommentVNode("", true)
         ]),
         _: 3
       }, 8, ["class", "shadow", "style"])), [
-        [vShow, !$props.widget.options.hidden]
+        [Vue.vShow, !$props.widget.options.hidden]
       ])
     ]),
     _: 3
@@ -66127,9 +66126,9 @@ const _sfc_main = {
   }
 };
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_el_alert = resolveComponent("el-alert");
-  const _component_static_content_wrapper = resolveComponent("static-content-wrapper");
-  return openBlock(), createBlock(_component_static_content_wrapper, {
+  const _component_el_alert = Vue.resolveComponent("el-alert");
+  const _component_static_content_wrapper = Vue.resolveComponent("static-content-wrapper");
+  return Vue.openBlock(), Vue.createBlock(_component_static_content_wrapper, {
     designer: $props.designer,
     field: $props.field,
     "design-state": $props.designState,
@@ -66140,8 +66139,8 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
     "sub-form-col-index": $props.subFormColIndex,
     "sub-form-row-id": $props.subFormRowId
   }, {
-    default: withCtx(() => [
-      createVNode(_component_el_alert, {
+    default: Vue.withCtx(() => [
+      Vue.createVNode(_component_el_alert, {
         ref: "fieldEditor",
         title: $props.field.options.title + "123",
         type: $props.field.options.type,

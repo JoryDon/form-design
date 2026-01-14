@@ -3,6 +3,7 @@
 一个基于element plus+vue3的的可拖拽表单组件
 
 ## 1. 安装
+
 ```bash
 npm i ef-design
 yarn add ef-design
@@ -27,24 +28,32 @@ app.mount("#app");
 ```
 
 ### 2.2. 在Vue 3.x模板中使用表单设计器组件
+
 ```bash
 <template>
 <div class="layout-tab-box">
-    <form-design ref="formDesignRef" :form-data-selected="formDataSelected" :form-data-all="formJson"></form-design>
+    <form-design ref="formDesignRef" :form-data="formData" :key="formKey"></form-design>
      <el-button type="primary" @click=" <el-button type="primary" @click="submitForm">Submit</el-button>
 ">Submit</el-button>
 
 </div>
 <script setup>
-const formDesignRef = ref(null)
-const sourceData = {"widgetList":[],"formConfig":{"modelName":"formData","refName":"vForm","rulesName":"rules","labelWidth":80,"labelPosition":"left","size":"","labelAlign":"label-left-align","cssCode":"","customClass":"","functions":"","layoutType":"PC","jsonVersion":3,"onFormCreated":"","onFormMounted":"","onFormDataChange":""}}
-const formDataSelected = reactive(parentTemplate);  //所有模版数据
-const formDataAll = reactive(sourceData.widgetList) // 已选项
+const formDesignRef = ref(null);
+const formData = ref({});
+const jsonData = {"widgetList":[],"formConfig":{"modelName":"formData","refName":"vForm","rulesName":"rules","labelWidth":80,"labelPosition":"left","size":"","labelAlign":"label-left-align","cssCode":"","customClass":"","functions":"","layoutType":"PC","jsonVersion":3,"onFormCreated":"","onFormMounted":"","onFormDataChange":""}}
+
 
 const submitForm = () => {
-    let tempData = formDesignRef.value.getFormJson();
-    console.log('template data:', tempData);
+    let templateData = formDesignRef.value.getFormDesignJson();
+    let formJson = formDesignRef.value.getFormJson();
+    console.log('template data:', templateData, formJson);
 }
+
+onMounted(() => {
+  let parentTemplate = JSON.parse(JSON.stringify(jsonData));
+  formData.value = parentTemplate;
+  formKey.value = !formKey.value;
+})
 </script>
 
 <style lang="scss" scoped>
@@ -57,6 +66,7 @@ const submitForm = () => {
 <br/>
 
 ### 2.3. 在Vue 3.x模板中使用表单渲染器组件
+
 ```html
 <template>
 <div>
@@ -87,6 +97,7 @@ const submitForm = () => {
 ```
 
 ### 2.4 资源链接
+
 <hr>
 
 vForm3：<a href="https://www.vform666.com/" target="_blank">https://www.vform666.com/</a>
@@ -96,7 +107,3 @@ vForm3：<a href="https://www.vform666.com/" target="_blank">https://www.vform66
 ## 3. 注意事项
 
 可能有样式问题，建议在外层包一层div，再覆盖样式
-
-
-
-

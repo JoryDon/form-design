@@ -1,15 +1,20 @@
 {
   "name": "ef-design",
-  "version": "1.0.5",
+  "version": "1.0.10",
   "private": false,
-  "description": "一个基于element plus的的可拖拽表单组件",
+  "description": "A draggable form component based on Element Plus",
   "main": "dist/design.umd.js",
   "author": {
-    "name": "金瑞"
+    "name": "JoryDon"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": ""
   },
-  "keywords": ["ef-design", "form-design", "vue3-form-design", "formDesign"],
+  "keywords": [
+    "ef-design",
+    "form-design",
+    "vue3-form-design",
+    "formDesign"
+  ],
   "license": "ISC"
 }
